@@ -19,9 +19,10 @@ It is a static site with no build step. Netlify publishes the repository root.
 
 ## Security
 
-- **Scripts:** every script is served from this domain, except the Cloudflare Web Analytics beacon. Nothing is loaded from public CDNs.
-- **Content Security Policy:** `_headers` gives each page its own policy. Scripts are allowed from this domain, from the analytics beacon, and from that page's own inline scripts, which are listed by SHA-256 hash. Any other inline script is blocked. **If you edit an inline `<script>`, recompute its hash in `_headers`, or the browser will block it.**
-- **Other headers:** `nosniff`, `X-Frame-Options: DENY` (with `frame-ancestors 'none'`), a strict referrer policy, a locked-down permissions policy, and HSTS.
+- **Scripts:** every script is served from this domain, except the Cloudflare Web Analytics beacon. The only other outside request is the Google Fonts stylesheet.
+- **Content Security Policy:** `_headers` gives each page its own policy (the 404 page carries its own in a meta tag, because Netlify serves it for any unknown path). Scripts are allowed from this domain, from the analytics beacon, and from that page's own inline scripts, which are listed by SHA-256 hash. Any other inline script is blocked. **If you edit an inline `<script>`, recompute its hash in `_headers`, or the browser will block it.** `scripts/check_site.py` fails when a hash is out of date.
+- **Other headers:** `nosniff`, `X-Frame-Options: DENY` (with `frame-ancestors 'none'`), a strict referrer policy, a locked-down permissions policy, and HSTS. Only the versioned files in `assets/vendor/` are cached as immutable.
+- **CI:** the workflow runs with read-only repository permissions and does not keep the checkout token.
 - **Visitor input:** anything typed into the terminal or the ⌘K search is escaped before it is shown.
 - **External links:** every external link opens with `rel="noreferrer"`.
 
@@ -31,7 +32,7 @@ All motion respects the reduced-motion setting, and animations pause when they a
 
 ## Checks
 
-`python scripts/check_site.py` uses only the standard library. It checks every page for a title, working in-page anchors, local files that exist, image alt text, and leftover placeholders.
+`python scripts/check_site.py` uses only the standard library. It checks every page for a title, working in-page anchors, local files that exist, image alt text and leftover placeholders, and that every inline script is allowed by its page's CSP.
 
 In CI, `node scripts/check_browser.cjs` loads every page in Chromium at six widths from 360px to 1692px, with and without reduced motion. It fails on any script error or any sideways scroll.
 

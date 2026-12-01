@@ -151,7 +151,7 @@
     const plateHTML = (i, kicker) => { const j = jobs[i], now = j.current || /present/i.test(j.end || ''); return `${j.logo ? `<img src="${esc(logoSrc(j.logo))}" alt="">` : ''}<div>${kicker ? `<em>${esc(kicker)}</em>` : ''}<b>${esc(j.company)}</b><span>${esc(j.role)} · ${esc(j.start)} – ${esc(j.end || 'present')}${now ? ' · <span class="cg-now">now</span>' : ''}</span></div>`; };
     let plateKey = '';
     const setPlate = (i, flip) => {
-      const kicker = i > 0 && moves[i] && moves[i].type === 'same' ? 'Same city · new role' : '', key = i + kicker; if (key === plateKey) return; plateKey = key;
+      const kicker = i > 0 && moves[i] && moves[i].type === 'same' ? 'Same place · new role' : '', key = i + kicker; if (key === plateKey) return; plateKey = key;
       if (!flip || reduce || !plateIn.animate) { plateIn.innerHTML = plateHTML(i, kicker); return; }
       const a = plateIn.animate([{ transform: 'scaleY(1)', filter: 'brightness(1)' }, { transform: 'scaleY(.02)', filter: 'brightness(1.6)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' });
       a.onfinish = () => { plateIn.innerHTML = plateHTML(i, kicker); plateIn.animate([{ transform: 'scaleY(.02)', filter: 'brightness(1.6)' }, { transform: 'scaleY(1)', filter: 'brightness(1)' }], { duration: 420, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'forwards' }); };
@@ -244,7 +244,7 @@
 
       // globe orientation from the look direction (+ user drag), camera distance
       const f = facing(S.look); globe.rotation.set(f.pitch * pk(S.d) + S.uPitch, f.yaw + S.uYaw, 0, 'XYZ');
-      camera.position.set(0, 0, Math.max(1.25, V.dist * S.d)); camera.lookAt(0, 0, 0); clouds.material.opacity = .3 + .4 * clamp01((S.d - .7) / .3); camDir.copy(camera.position).normalize(); globe.updateMatrixWorld();
+      camera.position.set(0, 0, Math.max(1.25, V.dist * Math.max(S.d, .97))); camera.lookAt(0, 0, 0); clouds.material.opacity = .3 + .4 * clamp01((S.d - .7) / .3); camDir.copy(camera.position).normalize(); globe.updateMatrixWorld();
       clouds.rotation.y += dt * .012;
       const t = now / 1000;
       // contrail

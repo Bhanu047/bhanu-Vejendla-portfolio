@@ -5,11 +5,17 @@ on:
     branches: ["**"]
   pull_request:
 
+# The checks only read the repository.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v6
         with:

@@ -7,6 +7,8 @@ placeholder left in, an image without alt text, and a page without a title.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import re
 import sys
 from html.parser import HTMLParser
@@ -97,6 +99,34 @@ def main() -> int:
 
         for src in parser.imgs_without_alt:
             failures.append(f"<img> without alt text in {page_name}: {src}")
+
+    # Every inline script must be allowed by its page's Content-Security-Policy in _headers,
+    # under both the .html URL and the pretty URL Netlify also serves; otherwise the live page breaks.
+    headers = root / "_headers"
+    if headers.exists():
+        policies: dict[str, str] = {}
+        current = None
+        for raw in headers.read_text(encoding="utf-8").splitlines():
+            if not raw.strip() or raw.startswith("#"):
+                continue
+            if not raw.startswith(" "):
+                current = raw.strip()
+            elif current and raw.strip().startswith("Content-Security-Policy:"):
+                policies[current] = raw.split(":", 1)[1]
+        for page_name in pages:
+            html = (root / page_name).read_text(encoding="utf-8")
+            urls = ["/", "/index.html"] if page_name == "index.html" else ["/" + page_name]
+            if page_name.startswith("blog/"):
+                urls.append("/" + page_name[:-5])
+            for url in urls:
+                policy = policies.get(url)
+                if policy is None:
+                    failures.append(f"_headers has no Content-Security-Policy for {url}")
+                    continue
+                for body in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S):
+                    digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
+                    if f"'sha256-{digest}'" not in policy:
+                        failures.append(f"an inline script in {page_name} is not allowed by the CSP for {url} (sha256-{digest[:12]}...)")
 
     if failures:
         print("Site check failed:")

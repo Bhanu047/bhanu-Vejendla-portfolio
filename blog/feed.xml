@@ -5,47 +5,55 @@
     <link>https://bhanuvejendla.com/#blog</link>
     <description>Engineering notes on data pipelines: streaming, warehouses, infrastructure and data quality.</description>
     <language>en</language>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://bhanuvejendla.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Exactly-once is won in the sink</title>
       <link>https://bhanuvejendla.com/blog/replay-safe-streaming.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/replay-safe-streaming.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on making Spark Structured Streaming writes to Parquet safe to replay.</description>
-    </item>
-    <item>
-      <title>When two teammates save at the same time</title>
-      <link>https://bhanuvejendla.com/blog/conflict-safe-collaboration.html</link>
-      <guid isPermaLink="true">https://bhanuvejendla.com/blog/conflict-safe-collaboration.html</guid>
-      <description>Bhanu Vejendla on stopping silent overwrites when several people edit the same data in a shared portal.</description>
     </item>
     <item>
       <title>A batch is finished only after its output commits</title>
       <link>https://bhanuvejendla.com/blog/retry-safe-monthly-loads.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/retry-safe-monthly-loads.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on making monthly PySpark loads safe to retry, by overwriting only touched partitions and updating the manifest last.</description>
     </item>
     <item>
       <title>Late data is why incremental models need a lookback</title>
       <link>https://bhanuvejendla.com/blog/incremental-model-lookback.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/incremental-model-lookback.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on handling late-arriving orders in a dbt incremental model without creating duplicates.</description>
     </item>
     <item>
       <title>Asking for force-destroy is not the same as receiving it</title>
       <link>https://bhanuvejendla.com/blog/terraform-production-guardrails.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/terraform-production-guardrails.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on Terraform guardrails that block destructive settings in production.</description>
+    </item>
+    <item>
+      <title>When two teammates save at the same time</title>
+      <link>https://bhanuvejendla.com/blog/conflict-safe-collaboration.html</link>
+      <guid isPermaLink="true">https://bhanuvejendla.com/blog/conflict-safe-collaboration.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Bhanu Vejendla on stopping silent overwrites when several people edit the same data in a shared portal.</description>
     </item>
     <item>
       <title>A prediction is only as good as its last reading</title>
       <link>https://bhanuvejendla.com/blog/fresh-data-predictions.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/fresh-data-predictions.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on predicting low glucose on Even G2 glasses without trusting stale data.</description>
     </item>
     <item>
       <title>Every contact export is its own file format</title>
       <link>https://bhanuvejendla.com/blog/messy-contact-imports.html</link>
       <guid isPermaLink="true">https://bhanuvejendla.com/blog/messy-contact-imports.html</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on importing vCards, CSV exports and meeting invites into one small record for Even G2 glasses.</description>
     </item>
   </channel>

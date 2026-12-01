@@ -905,7 +905,7 @@ footer a:hover,footer button:hover{color:var(--text)}
 .sim-toast{position:absolute;left:50%;top:12px;z-index:5;transform:translate(-50%,-6px);padding:6px 12px;border-radius:999px;font:500 12px/1 var(--mono);color:#ffd7c7;background:rgba(40,16,10,.82);border:1px solid rgba(255,138,91,.55);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
 .sim-toast.on{opacity:1;transform:translate(-50%,0)}
 /* ---------- "interactive" notifier: a pill above each thing you can play with, and a soft pulse around it until it is used ---------- */
-.tryme{display:block;width:max-content;max-width:100%;margin:0 0 10px;padding:6px 12px 6px 10px;border-radius:999px;font:500 12px/1.2 var(--mono);color:var(--muted);background:rgba(94,225,255,.06);border:1px solid rgba(94,225,255,.28);transition:opacity .4s,border-color .4s,background .4s}
+.tryme{display:block;width:fit-content;max-width:100%;margin:0 0 10px;padding:6px 12px 6px 10px;border-radius:999px;font:500 12px/1.2 var(--mono);color:var(--muted);background:rgba(94,225,255,.06);border:1px solid rgba(94,225,255,.28);transition:opacity .4s,border-color .4s,background .4s}
 .tryme b{color:var(--a1);font-weight:600}
 .tryme i{display:inline-block;vertical-align:1px;margin-right:8px;width:7px;height:7px;border-radius:50%;background:var(--a1);animation:tryPing 1.8s ease-out infinite}
 .tryme.done{opacity:.55;border-color:var(--line);background:transparent}
@@ -1032,6 +1032,18 @@ footer a:hover,footer button:hover{color:var(--text)}
 .skills-wrap{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:28px}
 .skills-wrap{grid-template-columns:1fr;gap:18px}
 .sk-legend{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;align-items:start}.sk-legend > *{grid-column:1}.sk-legend .sk-card{grid-column:2;grid-row:1 / span 4;margin-top:0}
+
+/* ---------- audit fixes: phone overflow, mid-width job cards, small-screen labels ---------- */
+.career-map{min-width:0}
+@media (max-width:1240px) and (min-width:1001px){.gl .exp-grid:not(.no3d) .card.job{grid-template-columns:1fr;gap:18px}}
+.dbt-graph{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  .dbt-graph svg{width:720px;max-width:none}
+  body .s3d-lab.two small,body .s3d-lab.dag small{display:none}
+  body .s3d-lab.two{font-size:11.5px;padding:4px 8px}
+  body .orbit.phone .o-core-l{display:none}
+  body .folders{min-height:0}
+}
 /* ---------- skills: tool card (tap a logo) ---------- */
 .sk-pop{position:absolute;z-index:900;width:min(360px,calc(100vw - 32px));border:1px solid var(--line-2);border-radius:16px;padding:16px 16px 14px;background:rgba(12,16,26,.94);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:var(--text);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
 .sk-pop.on{opacity:1;transform:none;pointer-events:auto}
@@ -1310,7 +1322,7 @@ body:not(.open-roles) .roles-only{display:none!important}
 }
 
 @media (max-width:1000px){
-  .gl .exp-grid:not(.no3d){grid-template-columns:1fr}
+  .gl .exp-grid:not(.no3d){grid-template-columns:minmax(0,1fr)}
   .gl .exp-grid:not(.no3d) .career-map{position:relative;top:auto;order:-1}
   .dag-side{grid-template-columns:1fr;grid-template-areas:'ctl' 'status' 'info' 'list'}
   .gl .hero-vis:not(.no3d){height:auto;display:grid}
@@ -1365,21 +1377,20 @@ body:not(.open-roles) .roles-only{display:none!important}
 <div class="cursor" aria-hidden="true"><span>Open</span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 
-<script>(()=>{try{const r=document.documentElement,o={failIfMajorPerformanceCaveat:true},c=document.createElement('canvas');if(window.BV_FORCE_3D||c.getContext('webgl2',o)||c.getContext('webgl',o)){r.classList.add('gl');if(innerWidth>=760&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('gl-sim');}}catch(e){}})();</script>
+<script>window.BVesc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));(()=>{try{const r=document.documentElement,o={failIfMajorPerformanceCaveat:true},c=document.createElement('canvas');if(window.BV_FORCE_3D||c.getContext('webgl2',o)||c.getContext('webgl',o)){r.classList.add('gl');if(innerWidth>=760&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('gl-sim');}}catch(e){}})();</script>
 <a class="skip" href="#about">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap bar">
     <a class="brand" href="#top" data-scroll id="brand" aria-label="Bhanu Vejendla, home"><span class="mark bvlogo play"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="bva-t" width="64" height="64" rx="16" fill="#f4f6fa"/><path class="bva-l" d="M9.584500000000002 43.0V22.54H18.419500000000003Q20.341500000000003 22.54 21.876000000000005 22.865499999999997Q23.410500000000003 23.191 24.495500000000003 23.8575Q25.580500000000004 24.524 26.154000000000003 25.5625Q26.727500000000003 26.601 26.727500000000003 28.027Q26.727500000000003 29.236 26.216 30.134999999999998Q25.704500000000003 31.034 24.619500000000002 31.592Q23.5345 32.15 21.736500000000003 32.336V32.863Q24.712500000000002 33.049 26.1385 34.289Q27.564500000000002 35.528999999999996 27.564500000000002 37.637Q27.564500000000002 39.435 26.603500000000004 40.613Q25.642500000000002 41.791 23.782500000000002 42.3955Q21.922500000000003 43.0 19.194500000000005 43.0ZM14.358500000000003 39.032H19.008500000000005Q20.899500000000003 39.032 21.798500000000004 38.4895Q22.697500000000005 37.947 22.697500000000005 36.769Q22.697500000000005 35.467 21.612500000000004 34.816Q20.527500000000003 34.165 18.295500000000004 34.165H14.358500000000003ZM14.358500000000003 31.127000000000002H17.613500000000002Q19.814500000000002 31.127000000000002 20.837500000000002 30.5225Q21.860500000000002 29.918 21.860500000000002 28.709Q21.860500000000002 27.531 20.915000000000003 26.988500000000002Q19.969500000000004 26.446 18.047500000000003 26.446H14.358500000000003ZM34.911500000000004 43.0 28.2465 22.54H33.7025L38.1975 38.815H38.6315L43.1265 22.54H48.5205L41.8555 43.0Z" fill="#0a0d14"/><circle class="bva-r" cx="53.4" cy="39.9" r="3.9" fill="none" stroke="#22c3f0" stroke-width="1.4"/><circle class="bva-d" cx="53.4" cy="39.9" r="3.9" fill="#22c3f0"/></svg></span></a>
     <nav class="links" aria-label="Main">
       <a href="#about" data-scroll><span>About</span><span aria-hidden="true">About</span></a>
-      <a href="#experience" data-scroll><span>Experience</span><span aria-hidden="true">Experience</span></a>
+      <a href="#query" data-scroll><span>Experience</span><span aria-hidden="true">Experience</span></a>
       <a href="#work" data-scroll><span>Projects</span><span aria-hidden="true">Projects</span></a>
       <a href="#blog" data-scroll><span>Writing</span><span aria-hidden="true">Writing</span></a>
       <a href="#contact" data-scroll><span>Contact</span><span aria-hidden="true">Contact</span></a>
       <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
     </nav>
     <div class="right">
-      <a class="nav-status roles-only" href="#contact" data-scroll><span class="dot"></span>Open to senior roles</a>
       <button class="search" id="open-cmdk" type="button"><span class="lbl">Search…</span><kbd class="kbd">⌘K</kbd><span class="sr">command menu</span></button>
       <a class="btn btn-white magnetic" href="#contact" data-scroll>Let’s talk <span class="ar">↗</span></a>
     </div>
@@ -1406,7 +1417,7 @@ body:not(.open-roles) .roles-only{display:none!important}
   <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div class="hero-inner">
-        <span class="pill roles-only" id="pill"><span class="av"><img src="assets/bhanu-portrait-full.webp" alt="" width="640" height="962"></span><span class="dot"></span><b>Open to senior data engineering roles</b></span>
+        
         <h1 id="name"><span class="line">Bhanu</span><span class="line">Vejendla</span></h1>
         <p class="who" id="who"><span>Senior Data Engineer</span> · Azure, AWS, GCP</p>
         <p class="tagline" id="tagline">I build batch and streaming data pipelines that <em>hold up</em> in production.</p>
@@ -1424,7 +1435,7 @@ body:not(.open-roles) .roles-only{display:none!important}
         <p class="h3d-flow"><b>How data moves</b><span class="fl">apps → Kafka → Spark → warehouse → dashboard</span></p>
         <div class="tty beamed">
           <div class="tty-h"><span class="lights"><i></i><i></i><i></i></span><span class="ttabs"><span class="ttab on">pipelines</span><span class="ttab">kafka</span><span class="ttab">dbt</span></span><span class="ttitle">bhanu@dev: ~/pipelines</span><em>illustration</em></div>
-          <div class="tty-b" id="tty" role="log" aria-live="off" aria-label="Terminal output (illustration)"><div class="ln"><span class="pr">❯</span> <span class="cm">whoami</span></div><div class="ln">Bhanu Vejendla · Senior Data Engineer</div><div class="ln mu roles-only">open to senior data engineering roles</div><div class="ln"><span class="pr">❯</span> <span class="cm">airflow dags trigger customer_reporting</span></div><div class="ln">  ingest_adls → validate_schema → cdc_merge</div><div class="ln">  → dedupe → load_synapse → refresh_reports</div><div class="ln">  <span class="ok">6 of 6 tasks success</span></div><div class="ln"><span class="pr">❯</span> <span class="cur"></span></div></div>
+          <div class="tty-b" id="tty" role="log" aria-live="off" aria-label="Terminal output (illustration)"><div class="ln"><span class="pr">❯</span> <span class="cm">whoami</span></div><div class="ln">Bhanu Vejendla · Senior Data Engineer</div><div class="ln"><span class="pr">❯</span> <span class="cm">airflow dags trigger customer_reporting</span></div><div class="ln">  ingest_adls → validate_schema → cdc_merge</div><div class="ln">  → dedupe → load_synapse → refresh_reports</div><div class="ln">  <span class="ok">6 of 6 tasks success</span></div><div class="ln"><span class="pr">❯</span> <span class="cur"></span></div></div>
           <div class="tty-s"><span><i class="dot"></i> main</span><span>✓ clean</span><span class="gap"></span><span>env <b>prod</b></span><span>zsh</span><span>utf-8</span></div>
           <div class="tty-try" role="group" aria-label="Run a pipeline stage in the terminal"><span>run</span><button type="button" data-stage="sources">sources</button><button type="button" data-stage="kafka">kafka</button><button type="button" data-stage="spark">spark</button><button type="button" data-stage="warehouse">warehouse</button><button type="button" data-stage="dashboard">dashboard</button><button type="button" data-stage="bad" class="bad">Send a bad record</button></div>
         </div>
@@ -1507,7 +1518,7 @@ body:not(.open-roles) .roles-only{display:none!important}
           </div>
           <div class="pane" role="tabpanel" id="pane-kafka" aria-labelledby="tab-kafka">
             <div class="win-h"><img loading="lazy" decoding="async" class="logo" src="assets/tools/apachekafka.svg" alt="" width="24" height="24">weblog-stream · topic <b>weblog.events</b><span class="gap"></span><span class="tbar"><button type="button" data-act="replay" aria-label="Replay animation" title="Replay">⟳</button><button type="button" data-act="pause" aria-label="Pause animation" aria-pressed="false" title="Pause">⏸</button></span><span>4 partitions · local broker</span><span class="state" data-s="success">success</span><span class="illu">illustration</span></div>
-            <p class="bench-why">Kafka is the conveyor for live events: apps write to it, pipelines read from it, and nothing is lost in between.</p>
+            <p class="bench-why">Kafka is the conveyor for live events: apps write to it, pipelines read from it, and it keeps events so they can be read again.</p>
             <div class="win-b">
               <div class="meta-l"><span>consumer <b>weblog-ingest</b> (Spark)</span><span>format <b>json</b></span><span>bad events <b>dead_letter/</b></span></div>
               <div><p class="sub-h">partitions</p><div class="parts"><div class="part"><span class="pl">P0</span><div class="lane"><span class="msg read">48212</span><span class="msg read">48213</span><span class="msg read">48214</span><span class="msg read">48215</span><span class="msg read">48216</span><span class="msg read">48217</span></div><span class="off">offset <b>48217</b></span></div><div class="part"><span class="pl">P1</span><div class="lane"><span class="msg read">47961</span><span class="msg read">47962</span><span class="msg read">47963</span><span class="msg read">47964</span><span class="msg read">47965</span><span class="msg read">47966</span></div><span class="off">offset <b>47966</b></span></div><div class="part"><span class="pl">P2</span><div class="lane"><span class="msg read">48103</span><span class="msg read">48104</span><span class="msg read">48105</span><span class="msg read">48106</span><span class="msg read">48107</span><span class="msg read">48108</span></div><span class="off">offset <b>48108</b></span></div><div class="part"><span class="pl">P3</span><div class="lane"><span class="msg read">47830</span><span class="msg read">47831</span><span class="msg read">47832</span><span class="msg read">47833</span><span class="msg read">47834</span><span class="msg read">47835</span></div><span class="off">offset <b>47835</b></span></div></div></div>
@@ -1609,7 +1620,7 @@ body:not(.open-roles) .roles-only{display:none!important}
       <div class="exp-grid" data-host3d>
       <div class="timeline" id="timeline">
         <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
-        <article class="card job" data-co="metlife" data-job-index="3">
+        <article class="card job" data-co="metlife" data-job-index="3" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">Apr 2024 – present</span><div class="co-row"><span class="co" data-logo="metlife" aria-hidden="true">M</span><h3>MetLife<span class="now">now</span></h3></div><p class="role">Azure Data Engineer</p><span class="loc">Cary, NC</span></div>
           <div>
@@ -1622,7 +1633,7 @@ body:not(.open-roles) .roles-only{display:none!important}
             <div class="chips"><span>ADF</span><span>Databricks</span><span>Synapse</span><span>Spark SQL</span></div>
           </div>
         </article>
-        <article class="card job" data-co="epic" data-job-index="2">
+        <article class="card job" data-co="epic" data-job-index="2" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">May 2023 – Mar 2024</span><div class="co-row"><span class="co" data-logo="epic" aria-hidden="true">EG</span><h3>Epic Games</h3></div><p class="role">AWS Data Engineer</p><span class="loc">Cary, NC</span></div>
           <div>
@@ -1634,7 +1645,7 @@ body:not(.open-roles) .roles-only{display:none!important}
             <div class="chips"><span>Glue</span><span>Redshift</span><span>Snowflake</span><span>Terraform</span></div>
           </div>
         </article>
-        <article class="card job" data-co="incred" data-job-index="1">
+        <article class="card job" data-co="incred" data-job-index="1" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">Nov 2020 – Nov 2022</span><div class="co-row"><span class="co" data-logo="incred" aria-hidden="true">IC</span><h3>InCred Financial Services</h3></div><p class="role">GCP Data Engineer</p><span class="loc">Maharashtra, India</span></div>
           <div>
@@ -1646,7 +1657,7 @@ body:not(.open-roles) .roles-only{display:none!important}
             <div class="chips"><span>BigQuery</span><span>Airflow</span><span>PySpark</span><span>Dataproc</span></div>
           </div>
         </article>
-        <article class="card job" data-co="siemens" data-job-index="0">
+        <article class="card job" data-co="siemens" data-job-index="0" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">Oct 2018 – Oct 2020</span><div class="co-row"><span class="co" data-logo="siemens" aria-hidden="true">SH</span><h3>Siemens Healthineers</h3></div><p class="role">Data Engineer</p><span class="loc">Maharashtra, India</span></div>
           <div>
@@ -1696,7 +1707,7 @@ body:not(.open-roles) .roles-only{display:none!important}
             <ol class="dag-list" id="dag-list" aria-label="Tasks in this run"></ol>
           </div>
         </div>
-        <p class="cap">An illustration of the Azure pipelines behind customer reporting, like the ones I run at MetLife. Task names and timings are examples.</p>
+        <p class="cap">An illustration of a customer-reporting pipeline on Azure, drawn here as an Airflow DAG. Task names and timings are examples.</p>
       </div>
     </div>
   </section>
@@ -1705,7 +1716,7 @@ body:not(.open-roles) .roles-only{display:none!important}
     <div class="wrap replay-grid">
       <div class="incident">
         <span class="eyebrow rv">// incident</span>
-        <h2 class="h2 rv" style="font-size:clamp(32px,3.8vw,50px)">The job looked healthy while rows went missing.</h2>
+        <h2 class="h2 rv" style="font-size:clamp(32px,3.8vw,50px)">The job looked healthy while rows went missing</h2>
         <p class="rv">My streaming sink overwrote the whole day’s partition on every micro-batch. The unit test only wrote one batch, so it passed. A row count told the real story.</p>
         <div class="nums rv"><div><b>3,091</b><span>rows in</span></div><div class="arrow">→</div><div><b class="lost">926</b><span>left on disk</span></div></div>
         <div class="lossbar rv" aria-hidden="true"><i id="lossbar"></i></div>
@@ -1749,7 +1760,7 @@ body:not(.open-roles) .roles-only{display:none!important}
       <div class="wrap">
         <div class="sec-head">
           <div><span class="eyebrow">// projects</span><h2 class="h2 rv">Projects</h2></div>
-          <p class="sub rv">A live site with real users, four data engineering projects and two smart-glasses apps, each with tests and a write-up.</p>
+          <p class="sub rv">A live site with real users, four data engineering projects and two smart-glasses apps, each with a write-up, and tests wherever the code is public.</p>
         </div>
         <div class="bento" id="bento">
           <article class="card showcase rv" id="kingdom">
@@ -1860,7 +1871,7 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
     <div class="wrap skills-wrap">
       <div class="orbit" id="orbit" aria-hidden="true"><canvas></canvas><div class="o-core"></div><div class="o-core-l">people</div></div>
       <div class="sk-legend rv">
-        <p class="sk-explain">Data flows inward: tools that ingest data on the outer ring, then process, store, and deliver to people at the center.</p>
+        <p class="sk-explain">Data flows inward: tools that ingest data on the outer ring, then process, store and deliver to people at the center.</p>
         <p class="sk-hint">Drag to turn the rings; names show on the front half. Pick a stage, or tap a logo to see what it is and where I’ve used it.</p>
         <div class="sk-stages" role="group" aria-label="Highlight a stage">
           <button type="button" data-g="0" aria-pressed="false"><i style="--c:#5ee1ff"></i><b class="sk-n">1</b><span>Ingest</span><em>8</em></button>
@@ -1889,7 +1900,7 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
       <h2 id="finale-title">Have a data problem worth solving?<span>Let’s talk.</span></h2>
       <div class="contact-grid">
         <div>
-          <p id="finale-lede">Whether it’s a role, a project or a question about data engineering, send me a note.</p>
+          <p id="finale-lede">Whether it’s a project or a question about data engineering, send me a note.</p>
           <div class="email"><output id="email">bhanumanideepvejendla@gmail.com</output><button class="copy" id="copy" type="button">Copy email</button></div>
           <div class="mailpipe" id="mailpipe" aria-hidden="true"><svg viewBox="0 0 360 54"><path class="mp-line" d="M18 26 C 80 26, 96 12, 150 12 S 230 26, 300 26"/><circle class="mp-src" cx="18" cy="26" r="5"/><text x="18" y="48" text-anchor="middle">you</text><text x="150" y="48" text-anchor="middle">your message</text><g class="mp-box"><rect x="304" y="12" width="40" height="28" rx="6"/><path d="M304 16 L324 30 L344 16"/></g><text x="324" y="52" text-anchor="middle">my inbox</text><g class="mp-tick"><circle cx="344" cy="12" r="8"/><path d="M340 12 l3 3 l5 -6"/></g><circle class="mp-pk" r="4.5" style="offset-path:path('M18 26 C 80 26, 96 12, 150 12 S 230 26, 300 26')"/></svg><span class="mp-cap" id="mp-cap">Your email goes straight to my inbox.</span></div>
         </div>
@@ -1997,7 +2008,7 @@ window.BVlogos = (() => {
   const stopWalk = () => { walkT.forEach(clearTimeout); walkT = []; B.walkI = -1; };
   const update = () => { paintList(); narrate(); const el = info.querySelector('.st'); if (el) { el.dataset.s = st[B.sel].s; el.textContent = stText(B.sel); } };
   const clearAll = () => { timers.forEach(id => { clearTimeout(id); clearInterval(id); }); timers = []; clearInterval(iv); iv = 0; };
-  function reset() { clearAll(); st.forEach(x => { x.s = 'idle'; x.tries = 0; x.wait = 0; }); B.edgeT = {}; setRun('idle'); say('Ready. Run the pipeline or fail a task.'); update(); }
+  function reset() { clearAll(); st.forEach(x => { x.s = 'idle'; x.tries = 0; x.wait = 0; }); B.edgeT = {}; B.resetN = (B.resetN || 0) + 1; setRun('idle'); say('Ready. Run the pipeline or fail a task.'); update(); }
   function start(i) {
     const x = st[i]; x.s = 'running'; x.tries++; update();
     timers.push(setTimeout(() => {
@@ -2187,7 +2198,7 @@ window.BVlogos = (() => {
     const HL = labels(d);
     const STAGE_NAMES = { sources: 'sources', kafka: 'kafka', spark: 'spark', warehouse: 'warehouse', dashboard: 'dashboard', dlq: 'dead letter' };
     const PLAINH = { sources: 'apps & files', kafka: 'event stream', spark: 'cleans & checks', warehouse: 'tested tables', dashboard: 'reports', dlq: 'bad records' };
-    Object.entries(STAGE_NAMES).forEach(([k, t]) => { const st = stages[k]; const HLab = HL.add(t, v => { v.copy(st.top); if (k === 'dlq') { v.y = (st.drop || 0); v.z += .85; } else v.y += .55 + st.lift + (st.drop || 0); root.localToWorld(v); return true; }, { cls: k === 'dlq' ? 'warn two' : 'two', must: true, dy: k === 'dlq' ? 22 : -10 }); HLab.el.innerHTML = `${t}<small>${PLAINH[k]}</small>`; });
+    Object.entries(STAGE_NAMES).forEach(([k, t]) => { const st = stages[k]; const HLab = HL.add(t, v => { v.copy(st.top); if (k === 'dlq') { v.y = (st.drop || 0); v.z += .85; } else v.y += .55 + st.lift + (st.drop || 0); root.localToWorld(v); return true; }, { cls: k === 'dlq' ? 'warn two' : 'two', must: true, dy: k === 'dlq' ? (SMALL ? 10 : 22) : (SMALL ? -16 : -10) }); HLab.el.innerHTML = `${t}<small>${PLAINH[k]}</small>`; });
     Object.values(stages).forEach(s => s.lines.forEach(l => { l.userData.base = l.material.opacity; }));
     // tooltip + picking
     const vis = d.h.closest('.hero-vis'), tip = document.getElementById('h3d-tip');
@@ -2462,7 +2473,7 @@ window.BVlogos = (() => {
     // report packets ride the last stretch of belt from the warehouse to the dashboard
     const pk = []; for (let k = 0; k < 5; k++) { const g = new THREE.Group(); g.add(new THREE.Mesh(rgeo(.3, .08, .3, .03), emi(C.accent, 1.1))); const gl = glow(C.accent, .8); g.add(gl); g.visible = false; scene.add(g); pk.push({ g, x: 0, on: false }); }
     const tmp = new THREE.Object3D(), recs = [];
-    let spawnT = 0, spawnT2 = 0, nextId = 0, lastRun = '', pkT = 0, press = null, repN = 0, wasFresh = false;
+    let spawnT = 0, spawnT2 = 0, nextId = 0, lastRun = '', pkT = 0, press = null, repN = 0, wasFresh = false, seenReset = 0;
     const cnt = { in: 0, rej: 0, dup: 0, chg: 0, load: 0 }, cntEl = {}; ['in', 'rej', 'dup', 'chg', 'fly', 'load'].forEach(k => { cntEl[k] = document.getElementById('as-' + k); });
     const shown = {};
     const paintCount = () => { const fly = cnt.in - cnt.rej - cnt.dup - cnt.load; const v = Object.assign({}, cnt, { fly }); for (const k in cntEl) if (cntEl[k] && shown[k] !== v[k]) { shown[k] = v[k]; cntEl[k].textContent = v[k]; } };
@@ -2476,10 +2487,10 @@ window.BVlogos = (() => {
     stations.forEach((st, i) => {
       const lx = i === 0 ? LX + .3 : i === 5 ? MX - .2 : X[i];
       st.lab = DL.add(B.T[i].name, v => { if (stag && i % 2) v.set(lx, 0, i === 1 ? BINZ + .9 : 2.2); else v.set(lx, st.top + .35, i === 5 ? MZ : 0); return true; }, { cls: 'stn', must: true, prio: 5 });
-      st.lab.el.innerHTML = `<span class="n">${i + 1}</span><span class="t"><b>${B.T[i].name}</b><small>${B.PLAIN[i]}</small></span>`;
+      st.lab.el.innerHTML = `<span class="n">${i + 1}</span><span class="t"><b>${BVesc(B.T[i].name)}</b><small>${BVesc(B.PLAIN[i])}</small></span>`;
     });
     const subs = [['reject bin', BINX, .45, BINZ + .75], ['changed rows', SA.x - .2, .5, SA.z - .2]];
-    const subL = subs.map(([t, x, y, z]) => DL.add(t, v => { v.set(x, y, z); return true; }, { cls: 'sub', prio: 1 }));
+    const subL = subs.map(([t, x, y, z]) => DL.add(t, v => { v.set(x, y, z); return true; }, { cls: 'sub', prio: 1, dy: t === 'changed rows' ? 18 : 0 }));
     const retryL = DL.add('', v => { v.set(X[1], s1.top + .35, 0); return true; }, { cls: 'note', must: true, prio: 9, dy: -40 });
     // pick a station: select its task and ease the camera toward it
     let hover = -1, zoomI = -1, zoomUntil = 0;
@@ -2506,7 +2517,7 @@ window.BVlogos = (() => {
     d.update = (t, dt) => {
       dt = Math.min(dt, .3);
       const now = performance.now(), run = runState(), active = B.st.some(x => x.s !== 'idle'), S = i => (reduce ? 'success' : B.st[i].s);
-      const fresh = B.st.every(x => x.s === 'queued'); if (fresh && !wasFresh) { recs.length = 0; Object.keys(cnt).forEach(k => { cnt[k] = 0; }); layers.forEach(m => m.scale.set(.001, .001, .001)); drawn = -1; repN = 0; press = null; nextId = 0; }
+      const fresh = B.st.every(x => x.s === 'queued'); if ((fresh && !wasFresh) || (B.resetN || 0) !== seenReset) { seenReset = B.resetN || 0; recs.length = 0; Object.keys(cnt).forEach(k => { cnt[k] = 0; }); layers.forEach(m => m.scale.set(.001, .001, .001)); drawn = -1; repN = 0; press = null; nextId = 0; }
       wasFresh = fresh; lastRun = run;
       const moving = !reduce && active && recs.length + (S(5) === 'running' ? 1 : 0) > 0;
       if (moving) { beltTex.offset.x -= dt * 2.1 / 3; }
@@ -2635,7 +2646,7 @@ window.BVlogos = (() => {
     scene.add(new THREE.HemisphereLight(0xa8c8ff, 0x1a2234, .95));
     const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(4, 10, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); scene.add(key);
     const rim = new THREE.DirectionalLight(0x6b8cff, .4); rim.position.set(-6, 3, -5); scene.add(rim);
-    const PAL = [C.accent, C.accent2, C.ok, 0x6b8cff, 0x3ec6e0, 0xb3e05a];   // no warm colours: orange means a lost row
+    const PAL = [0x5ee1ff, 0xa78bfa, 0x41d29e, 0x3b82f6, 0xa3e635, 0xe2e8f0];   // six distinct colours, none warm: orange means a lost row
     const blockGeo = rgeo(.6, .34, .6, .07);
     const slots = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) slots.push([(c - 1) * .78, (r - .5) * .78]);
     const trays = new Map(); const falling = []; const warnCol = new THREE.Color(C.warn);
@@ -2686,7 +2697,7 @@ window.BVlogos = (() => {
       let tr = trays.get(k);
       if (!tr) { tr = mkTray(k); layout(); tr.g.position.copy(tr.pos).add(new THREE.Vector3(0, 0, 0)); }
       if (replay && S.mode === 'after') { tr.liftT0 = t; tr.flash = 1; return; }
-      if (tr.blocks.length) { const n = tr.blocks.length; knock(tr, t); toast(`${n} rows from an earlier batch deleted`); }
+      if (tr.blocks.length) { const n = tr.blocks.length; knock(tr, t); toast(replay ? `Replay wiped the folder: ${n} rows deleted, then rewritten` : `${n} rows from an earlier batch deleted`); }
       for (let j = 0; j < 6; j++) mkBlock(b, tr, j, t + .15, true);
       tr.flash = 1;
     });
@@ -2833,15 +2844,16 @@ if (OPEN_TO_ROLES) {
   };
   /* ---------- contact: a message travels into the inbox ---------- */
   const mp = $('#mailpipe'), mpPk = mp && mp.querySelector('.mp-pk'), mpCap = $('#mp-cap');
-  let mpBusy = 0;
+  let mpBusy = 0, mpCopied = false;
   const sendMail = copied => {
     if (!mp) return;
+    if (copied) mpCopied = true;
     if (copied) mpCap.textContent = 'Paste the address into your email app; it lands in my inbox.';
     if (reduce || !mpPk.animate || mpBusy) { mp.classList.add('got'); return; }
     mpBusy = 1; mp.classList.remove('got');
     // slow enough to follow: leaves "you", passes "your message", lands in "my inbox", then a tick
     const a = mpPk.animate([{ offsetDistance: '0%', opacity: 0 }, { offsetDistance: '4%', opacity: 1, offset: .06 }, { offsetDistance: '50%', opacity: 1, offset: .5 }, { offsetDistance: '100%', opacity: 1 }], { duration: 2600, easing: 'cubic-bezier(.4,0,.25,1)' });
-    a.onfinish = () => { mp.classList.add('got'); setTimeout(() => { mpBusy = 0; if (!copied) mp.classList.remove('got'); }, 2400); };
+    a.onfinish = () => { mp.classList.add('got'); setTimeout(() => { mpBusy = 0; if (!mpCopied) mp.classList.remove('got'); }, 2400); };
   };
   $$('#contact .side .btn').forEach(b => { b.addEventListener('pointerenter', () => sendMail(false)); b.addEventListener('focus', () => sendMail(false)); });
   // plays on its own when Contact comes into view, then repeats every ~7s while it stays on screen
@@ -2922,7 +2934,7 @@ if (OPEN_TO_ROLES) {
   /* ---------- replay simulator ---------- */
   const sim = { mode: 'before', batch: 0, sent: 0, folders: new Map(), last: null, silent: false };
   window.BVsim = sim;
-  const palette = [css('--a1'), css('--a2'), css('--ok'), '#f2b33d', '#ff7aa8', '#3ec6e0'];
+  const palette = ['#5ee1ff', '#a78bfa', '#41d29e', '#3b82f6', '#a3e635', '#e2e8f0'];
   const batchColor = b => palette[b % palette.length];
   const folderEl = $('#folders'), logEl = $('#sim-log');
   const ROWS = 6, DATE = 'event_date=2026-12-01';
@@ -2932,7 +2944,7 @@ if (OPEN_TO_ROLES) {
     if (!sim.folders.size) folderEl.innerHTML = '<p class="sim-log" style="margin:6px 0">Nothing written yet. Press “Write next batch”.</p>';
     for (const [k, rows] of sim.folders) {
       const f = document.createElement('div'); f.className = 'folder' + (k === flashKey ? ' flash' : '');
-      f.innerHTML = `<div class="path"><span>${k}</span><span>${rows.length} rows</span></div><div class="rows"></div>`;
+      f.innerHTML = `<div class="path"><span>${BVesc(k)}</span><span>${rows.length} rows</span></div><div class="rows"></div>`;
       const wrap = f.querySelector('.rows');
       if (k === flashKey && dropped) dropped.forEach(b => { const r = document.createElement('i'); r.className = 'row out'; r.style.background = batchColor(b); r.style.color = batchColor(b); wrap.appendChild(r); setTimeout(() => r.remove(), 520); });
       rows.forEach((b, i) => { const r = document.createElement('i'); r.className = 'row'; r.style.background = batchColor(b); r.style.color = batchColor(b); if (k === flashKey) r.style.animationDelay = ((dropped ? 260 : 0) + i * 45) + 'ms'; else r.style.animation = 'none'; wrap.appendChild(r); });
@@ -2972,7 +2984,7 @@ if (OPEN_TO_ROLES) {
   const jump = id => { const el = id === 'top' ? null : document.getElementById(id); const y = el ? el.getBoundingClientRect().top + scrollY - 70 : 0; if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); };
   const go = id => () => { close(); setTimeout(() => { if (document.startViewTransition && !reduce) document.startViewTransition(() => jump(id)); else scrollToId(id); }, 30); };
   const items = [
-    { g: 'Contact', ic: '★', t: 'Contact me', k: OPEN_TO_ROLES ? 'hire job role recruiter email contact talk' : 'email contact talk message recruiter', hint: OPEN_TO_ROLES ? 'open to senior roles' : 'let’s talk', run: () => { close(); setTimeout(() => scrollToId('contact'), 30); } },
+    { g: 'Contact', ic: '★', t: 'Contact me', k: OPEN_TO_ROLES ? 'hire job role recruiter email contact talk' : 'email contact talk message', hint: OPEN_TO_ROLES ? 'open to senior roles' : 'let’s talk', run: () => { close(); setTimeout(() => scrollToId('contact'), 30); } },
     { g: 'Contact', ic: '@', t: 'Copy email address', k: 'mail contact', hint: EMAIL, run: () => { close(); copyEmail(); } },
     { g: 'Contact', ic: '>_', t: 'Open terminal', k: 'shell console cli easter egg', hint: '`', run: () => { close(); setTimeout(openTerm, 30); } },
     { g: 'Navigate', ic: '↑', t: 'Back to top', k: 'home start hero', run: go('top') },
@@ -3013,7 +3025,7 @@ if (OPEN_TO_ROLES) {
   }
   function mark() { const els = $$('.cmdk-item', list); els.forEach((d, i) => d.setAttribute('aria-selected', String(i === sel))); input.setAttribute('aria-activedescendant', 'opt-' + sel); els[sel] && els[sel].scrollIntoView({ block: 'nearest' }); }
   function openK() { lastFocus = document.activeElement; cmdk.hidden = false; input.value = ''; sel = 0; renderList(); lenis && lenis.stop(); requestAnimationFrame(() => input.focus()); }
-  function close() { if (cmdk.hidden) return; cmdk.hidden = true; lenis && lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
+  function close() { if (cmdk.hidden) return; cmdk.hidden = true; if (lenis && $('#term').hidden) lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
   input.addEventListener('input', () => { sel = 0; renderList(); });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); mark(); }
@@ -3085,7 +3097,7 @@ if (OPEN_TO_ROLES) {
       c.animate([{ transformOrigin: '0 0', transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.7,.1,1)' });
     });
   }
-  filtersEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; renderFilters(); renderPosts(!reduce); });
+  filtersEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; $$('button', filtersEl).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === topic))); renderPosts(!reduce); });
   renderFilters(); renderPosts(false);
   POSTS.forEach(p => items.push({ g: 'Blog', ic: '¶', t: p.title, k: 'post blog ' + p.tags.join(' ') + ' ' + p.summary, hint: p.minutes + ' min', href: p.url }));
 
@@ -3120,6 +3132,14 @@ if (OPEN_TO_ROLES) {
     window.BVcareer = { go: goTo, globe: g, jobs: JOBS };
   })();
 
+
+  // modal dialogs keep keyboard focus inside while open
+  ['#cmdk', '#term'].forEach(sel => { const dlg = $(sel); if (!dlg) return;
+    dlg.addEventListener('keydown', e => { if (e.key !== 'Tab' || dlg.hidden) return;
+      const f = $$('a[href],button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])', dlg).filter(x => x.offsetParent !== null);
+      if (!f.length) return; const first = f[0], last = f[f.length - 1];
+      if (f.length === 1 || (e.shiftKey && document.activeElement === first)) { e.preventDefault(); (f.length === 1 ? first : last).focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }); });
   /* ---------- "interactive" notifier: tell visitors which parts they can play with ---------- */
   (() => {
     const hover = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -3171,7 +3191,7 @@ if (OPEN_TO_ROLES) {
     // logo tiles with their names
     const items = [];
     ST.forEach((s, g) => s.t.forEach(([n, f, li], j) => {
-      const it = el(`<div class="o-item"><div class="o-tile" style="--c:${s.c}"><img src="assets/tools-color/${f}.svg" alt="" width="27" height="27" decoding="async"></div><span class="o-nm">${n}</span></div>`);
+      const it = el(`<div class="o-item"><div class="o-tile" style="--c:${s.c}"><img src="assets/tools-color/${f}.svg" alt="" width="27" height="27" decoding="async"></div><span class="o-nm">${BVesc(n)}</span></div>`);
       it.dataset.i = items.length; root.appendChild(it); items.push({ it, nm: it.querySelector('.o-nm'), li, g, j, n, nw: 0, nh: 0 });
     }));
     const SPD = [.07, -.09, .11, -.13], rot = [0, .4, .8, 1.2], rc = [0, 0, 0, 0], fade = [1, 1, 1, 1];
@@ -3235,7 +3255,7 @@ if (OPEN_TO_ROLES) {
       'Spark': ['An engine that splits big data jobs across many machines so they finish fast.', ['Spark']],
       'Databricks': ['A cloud platform for running Spark and building lakehouses.', ['Databricks']],
       'dbt': ['Turns SQL into tested, version-controlled data models inside the warehouse.', ['dbt']],
-      'SQL': ['The language for asking questions of data in databases and warehouses.', ['SQL', 'SnowSQL']],
+      'SQL': ['The language for asking questions of data in databases and warehouses.', ['Spark SQL', 'SnowSQL']],
       'Dataproc': ['Google Cloud’s managed Spark and Hadoop clusters.', ['Dataproc']],
       'Hadoop': ['The original open-source system for storing and processing big data across many machines.', ['Hadoop']],
       'Java': ['A general-purpose language behind many big-data systems, such as Kafka and Hadoop.', ['Java']],
@@ -3297,6 +3317,7 @@ if (OPEN_TO_ROLES) {
     const pick = (i, anchor, viaKey) => { const o = items[i]; if (!o) return; if (popFor === o) { closePop(); return; } openPop(o, anchor || o.it.querySelector('.o-tile') || o.it, viaKey); };
     document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.o-item') && !e.target.closest('#skills-grid li')) closePop(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
+    pop.addEventListener('focusout', e => { if (!pop.hidden && e.relatedTarget && !pop.contains(e.relatedTarget)) closePop(); });
     let popW = innerWidth; addEventListener('resize', () => { if (innerWidth !== popW) { popW = innerWidth; closePop(); } });
     // the list under the orbit opens the same card, beside the item
     items.forEach((o, i) => { o.li.tabIndex = 0; o.li.setAttribute('role', 'button'); o.li.setAttribute('aria-haspopup', 'dialog');
@@ -3454,7 +3475,8 @@ Next step: send the role and location to ${EMAIL}
     if (!c) return;
     hist.push(c); hi = hist.length;
     const key = c.toLowerCase().replace(/\s+/g, ' ');
-    if (T[key]) T[key]();
+    if (!OPEN_TO_ROLES && key === 'sudo hire bhanu') line('Nice try. No sudo here; type <span class="acc">contact</span> to get in touch.');
+    else if (Object.hasOwn(T, key)) T[key]();
     else if (key.startsWith('sudo')) line(OPEN_TO_ROLES ? 'Nice try. The only sudo command here is <span class="acc">sudo hire bhanu</span>.' : 'Nice try. No sudo here; type <span class="acc">contact</span> to get in touch.');
     else if (key === 'cd' || key.startsWith('cd ')) { const id = key.slice(3).trim(); if (document.getElementById(id)) { closeTerm(); setTimeout(() => scrollToId(id), 30); } else line(`cd: no such section: ${esc(id)}. Try <span class="acc">ls</span>.`); }
     else line(`command not found: ${esc(c)}. Type <span class="acc">help</span>.`);
@@ -3468,7 +3490,7 @@ Next step: send the role and location to ${EMAIL}
 Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
     requestAnimationFrame(() => tIn.focus());
   }
-  function closeTerm() { if (term.hidden) return; term.hidden = true; lenis && lenis.start(); termFocus && termFocus.focus && termFocus.focus({ preventScroll: true }); }
+  function closeTerm() { if (term.hidden) return; term.hidden = true; if (lenis && $('#cmdk').hidden) lenis.start(); termFocus && termFocus.focus && termFocus.focus({ preventScroll: true }); }
   tIn.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); runCmd(tIn.value); tIn.value = ''; }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) tIn.value = hist[--hi]; }
@@ -3514,65 +3536,67 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
   }
   // the loop is a list of steps; the first run keeps the lines already on screen and carries on from Kafka
   const live = g => g === ttyGen;
+  // every pause inside a sequence checks it is still the current one; a stale sequence stops there
+  const STALE = {}; const gs = async (g, ms) => { await sleep(ms); if (g !== ttyGen) throw STALE; };
   const STEPS = [
     async g => {
       if (!await typeCmd('whoami', g)) return false;
-      tl('Bhanu Vejendla · Senior Data Engineer'); await sleep(160);
-      tl(OPEN_TO_ROLES ? '<span class="mu">open to senior data engineering roles</span>' : '<span class="mu">batch and streaming pipelines · Azure, AWS, GCP</span>'); await sleep(1500); return live(g);
+      tl('Bhanu Vejendla · Senior Data Engineer'); await gs(g, 160);
+      tl(OPEN_TO_ROLES ? '<span class="mu">open to senior data engineering roles</span>' : '<span class="mu">batch and streaming pipelines · Azure, AWS, GCP</span>'); await gs(g, 1500); return live(g);
     },
     async g => {
       if (!await typeCmd('airflow dags trigger customer_reporting', g)) return false;
-      tl('<span class="mu">Created &lt;DagRun customer_reporting @ manual__2026-12-01T09:00&gt;</span>'); await sleep(600);
+      tl('<span class="mu">Created &lt;DagRun customer_reporting @ manual__2026-12-01T09:00&gt;</span>'); await gs(g, 600);
       for (const t of ['ingest_adls', 'validate_schema', 'cdc_merge', 'dedupe', 'load_synapse', 'refresh_reports']) {
-        const d = tl(`  ${t.padEnd(16)} <span class="qu">queued</span>`); await sleep(300);
-        if (!live(g)) return false; d.lastElementChild.className = 'ru'; d.lastElementChild.textContent = 'running'; await sleep(750);
+        const d = tl(`  ${t.padEnd(16)} <span class="qu">queued</span>`); await gs(g, 300);
+        if (!live(g)) return false; d.lastElementChild.className = 'ru'; d.lastElementChild.textContent = 'running'; await gs(g, 750);
         if (!live(g)) return false; d.lastElementChild.className = 'ok'; d.lastElementChild.textContent = 'success';
       }
-      await sleep(1500); return live(g);
+      await gs(g, 1500); return live(g);
     },
     async g => {
       if (!await typeCmd('kcat -t weblog.events -C -c 3', g)) return false;
       const small = innerWidth < 640;
       const evs = [['4f1c9e2a', 's7c1e0b9a42', '/cart', 200], ['b83d07f1', 's7c1e0b9a42', '/checkout', 301], ['e29a6c50', 's0d94f3b1e6', '/search', 200]]
         .map(([e, ss, pa, st]) => small ? { event_id: e + '…', path: pa, status: st } : { event_id: e + '…', session_id: ss, path: pa, status: st });
-      for (const e of evs) { await sleep(750); if (!live(g)) return false; tl(json(e), 'ev'); }
-      await sleep(500); tl('<span class="mu">% Reached end of topic weblog.events [2] at offset 48109</span>'); await sleep(1700); return live(g);
+      for (const e of evs) { await gs(g, 750); if (!live(g)) return false; tl(json(e), 'ev'); }
+      await gs(g, 500); tl('<span class="mu">% Reached end of topic weblog.events [2] at offset 48109</span>'); await gs(g, 1700); return live(g);
     },
     async g => {
       if (!await typeCmd('dbt build -s +fct_daily_revenue', g)) return false;
-      tl('<span class="mu">retail-warehouse · dbt=1.9 · duckdb</span>'); await sleep(700);
-      for (const m of ['stg_orders', 'stg_order_items', 'fct_orders', 'fct_daily_revenue']) { await sleep(600); if (!live(g)) return false; tl(`<span class="ok">OK</span> ${m}`); }
-      await sleep(600); tl('<span class="ok">PASS</span> assert_daily_revenue_reconciles'); await sleep(500);
-      tl('<span class="ok">Completed successfully</span>'); await sleep(2800); return live(g);
+      tl('<span class="mu">retail-warehouse · dbt=1.9 · duckdb</span>'); await gs(g, 700);
+      for (const m of ['stg_orders', 'stg_order_items', 'fct_orders', 'fct_daily_revenue']) { await gs(g, 600); if (!live(g)) return false; tl(`<span class="ok">OK</span> ${m}`); }
+      await gs(g, 600); tl('<span class="ok">PASS</span> assert_daily_revenue_reconciles'); await gs(g, 500);
+      tl('<span class="ok">Completed successfully</span>'); await gs(g, 2800); return live(g);
     },
     async g => {
       if (!await typeCmd('clear', g)) return false;
-      await sleep(250); tty.innerHTML = ''; await sleep(400); return live(g);
+      await gs(g, 250); tty.innerHTML = ''; await gs(g, 400); return live(g);
     }
   ];
   let ttyStep = 2;
   async function ttyLoop(g) {
     const cur = tty.querySelector('.cur'); if (cur) cur.closest('.ln').remove();
-    while (live(g)) { if (!await STEPS[ttyStep](g)) return; ttyStep = (ttyStep + 1) % STEPS.length; }
+    while (live(g)) { let ok; try { ok = await STEPS[ttyStep](g); } catch (e) { if (e === STALE) return; throw e; } if (!ok) return; ttyStep = (ttyStep + 1) % STEPS.length; }
   }
 
   const STAGE_CMD = {
-    sources: async g => { if (!await typeCmd('weblog produce --source kafka --count 2000', g)) return; await sleep(700); tl('<span class="mu">INFO</span> published 2000 events to weblog.events'); await sleep(250); tl('<span class="mu">includes late, duplicate and malformed events on purpose</span>'); },
-    kafka: async g => { if (!await typeCmd('kcat -t weblog.events -C -c 2', g)) return; for (const e of [{ event_id: '4f1c9e2a…', path: '/cart', status: 200 }, { event_id: 'b83d07f1…', path: '/checkout', status: 301 }]) { await sleep(600); if (!live(g)) return; tl(json(e), 'ev'); } },
+    sources: async g => { if (!await typeCmd('weblog produce --source kafka --count 2000', g)) return; await gs(g, 700); tl('<span class="mu">INFO</span> published 2000 events to weblog.events'); await gs(g, 250); tl('<span class="mu">includes late, duplicate and malformed events on purpose</span>'); },
+    kafka: async g => { if (!await typeCmd('kcat -t weblog.events -C -c 2', g)) return; for (const e of [{ event_id: '4f1c9e2a…', path: '/cart', status: 200 }, { event_id: 'b83d07f1…', path: '/checkout', status: 301 }]) { await gs(g, 600); if (!live(g)) return; tl(json(e), 'ev'); } },
     spark: async g => {
       if (!await typeCmd('weblog ingest --source kafka', g)) return;
       const bar = (k, n) => `[${'='.repeat(Math.round(k / n * 10))}${' '.repeat(10 - Math.round(k / n * 10))}]`;
-      const l1 = tl(`Stage 0: ${bar(0, 4)} 0/4`); for (let k = 1; k <= 4; k++) { await sleep(220); if (!live(g)) return; l1.textContent = `Stage 0: ${bar(k, 4)} ${k}/4`; }
-      const l2 = tl(`Stage 1: ${bar(0, 8)} 0/8`); for (let k = 2; k <= 8; k += 2) { await sleep(200); if (!live(g)) return; l2.textContent = `Stage 1: ${bar(k, 8)} ${k}/8`; }
-      await sleep(300); tl('<span class="ok">batch=12 · 412 rows → warehouse/events/batch=12/</span>');
+      const l1 = tl(`Stage 0: ${bar(0, 4)} 0/4`); for (let k = 1; k <= 4; k++) { await gs(g, 220); if (!live(g)) return; l1.textContent = `Stage 0: ${bar(k, 4)} ${k}/4`; }
+      const l2 = tl(`Stage 1: ${bar(0, 8)} 0/8`); for (let k = 2; k <= 8; k += 2) { await gs(g, 200); if (!live(g)) return; l2.textContent = `Stage 1: ${bar(k, 8)} ${k}/8`; }
+      await gs(g, 300); tl('<span class="ok">batch=12 · 412 rows → warehouse/events/batch=12/</span>');
     },
-    warehouse: async g => { if (!await typeCmd('snowsql -q "select count(*) from web_sessions"', g)) return; await sleep(600); ['+----------+', '| COUNT(*) |', '|----------|', '|     1826 |', '+----------+'].forEach(x => tl(x)); tl('<span class="mu">1 row · generic example, sample data</span>'); },
-    dashboard: async g => { if (!await typeCmd('weblog report', g)) return; await sleep(700); for (const [n, v] of [['events', '2,967'], ['dead letters', '31'], ['sessions', '812']]) { await sleep(350); if (!live(g)) return; tl(`${n.padEnd(14)} ${v.padStart(8)} rows`); } tl('<span class="mu">sample run</span>'); },
+    warehouse: async g => { if (!await typeCmd('snowsql -q "select count(*) from web_sessions"', g)) return; await gs(g, 600); ['+----------+', '| COUNT(*) |', '|----------|', '|     1826 |', '+----------+'].forEach(x => tl(x)); tl('<span class="mu">1 row · generic example, sample data</span>'); },
+    dashboard: async g => { if (!await typeCmd('weblog report', g)) return; await gs(g, 700); for (const [n, v] of [['events', '2,967'], ['dead letters', '31'], ['sessions', '812']]) { await gs(g, 350); if (!live(g)) return; tl(`${n.padEnd(14)} ${v.padStart(8)} rows`); } tl('<span class="mu">sample run</span>'); },
     bad: async g => {
       if (!await typeCmd('kcat -t weblog.events -P < bad_event.json', g)) return;
       document.dispatchEvent(new CustomEvent('bv:bad'));
-      await sleep(400); tl('{"event_id":"c51e8d03…","session_id":"s7c1e0b9a42","event_time":null}', 'ev'); await sleep(1300); if (!live(g)) return;
-      tl('<span class="wa">WARNING</span> batch=13 1 of 412 records dead-lettered'); await sleep(350); tl('<span class="mu">rejected_by=missing_event_time → warehouse/dead_letter/ · stream keeps running</span>');
+      await gs(g, 400); tl('{"event_id":"c51e8d03…","session_id":"s7c1e0b9a42","event_time":null}', 'ev'); await gs(g, 1300); if (!live(g)) return;
+      tl('<span class="wa">WARNING</span> batch=13 1 of 412 records dead-lettered'); await gs(g, 350); tl('<span class="mu">rejected_by=missing_event_time → warehouse/dead_letter/ · stream keeps running</span>');
     }
   };
   let resumeT = 0;
@@ -3581,7 +3605,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
     clearTimeout(resumeT); ttyGen++; const g = ttyGen; fastGen = g;
     if (!from3d && key !== 'bad') document.dispatchEvent(new CustomEvent('bv:stagehl', { detail: { key } }));
     const cur = tty.querySelector('.cur'); if (cur) cur.closest('.ln').remove();
-    await STAGE_CMD[key](g);
+    try { await STAGE_CMD[key](g); } catch (e) { if (e !== STALE) throw e; return; }
     if (g !== ttyGen || reduce) return;
     resumeT = setTimeout(() => { if (g === ttyGen) { ttyGen++; ttyLoop(ttyGen); } }, 7000);
   }
@@ -3895,11 +3919,10 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
 
   // hero entrance: calm, under a second and a half
   const lines = $$('#name .line');
-  lines.forEach(l => { l.innerHTML = l.textContent.split('').map(c => `<span class="ch">${c}</span>`).join(''); });
+  lines.forEach(l => { l.innerHTML = l.textContent.split('').map(c => `<span class="ch">${BVesc(c)}</span>`).join(''); });
   // one orchestrated load sequence (about 1.6 s), first visit only; any key, click or scroll skips it
   const intro = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'transform,opacity' } })
     .fromTo('#nav', { yPercent: -100 }, { yPercent: 0, duration: .7 }, 0)
-    .fromTo('#pill', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6 }, .08)
     .fromTo('#name .ch', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .022, clearProps: 'none' }, .15)
     .fromTo(['#tagline', '#who', '#lede', '#ctas'], { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: M.st / 1000 }, .38)
     .fromTo('#tty-wrap', { scaleY: .9, opacity: 0, transformOrigin: '50% 0%' }, { scaleY: 1, opacity: 1, duration: .8 }, .52)
@@ -3966,7 +3989,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   ['#about-grid', '#bento', '#post-grid', '#skills-grid', '.exp-grid .timeline', '.sec-head'].forEach(sel => $$(sel).forEach(g => $$('.rv', g).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 6)))));
   // contact title: each word of the first line rises on its own
-  const ft = $('#finale-title'); if (ft) { const tn = ft.firstChild; if (tn && tn.nodeType === 3) { const span = document.createElement('span'); span.className = 'l1'; span.innerHTML = tn.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}"><i>${w}</i></span>`).join(' '); tn.replaceWith(span); ft.lastElementChild.style.setProperty('--i', 4); } }
+  const ft = $('#finale-title'); if (ft) { const tn = ft.firstChild; if (tn && tn.nodeType === 3) { const span = document.createElement('span'); span.className = 'l1'; span.innerHTML = tn.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}"><i>${BVesc(w)}</i></span>`).join(' '); tn.replaceWith(span); ft.lastElementChild.style.setProperty('--i', 4); } }
   $$('.rv, .shot, .frame .fimg, #finale-title, .glance, .email').forEach(el => rio.observe(el));
   // portrait: slow parallax inside its card (not on phones)
   if (!SMALLW) gsap.fromTo('.portrait-card > img', { y: 24 }, { y: -18, ease: 'none', scrollTrigger: { trigger: '.portrait-card', start: 'top bottom', end: 'bottom top', scrub: true } });

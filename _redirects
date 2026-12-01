@@ -18,6 +18,9 @@
 /notes/  /#blog  301
 
 # Old 1.0 paths
+/dist/notes/*  /blog/:splat  301
 /dist/*  /  301
+/post.html  /blog/replay-safe-streaming.html  301
+/post  /blog/replay-safe-streaming.html  301
 /assets/favicon.svg  /favicon.svg  301
 /assets/bhanu-vejendla.png  /assets/og.png  301
