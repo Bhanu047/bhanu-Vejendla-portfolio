@@ -1056,6 +1056,18 @@ footer a:hover,footer button:hover{color:var(--text)}
 .milestone .ms-ic{flex:none;width:26px;height:26px;fill:none;stroke:var(--a1);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .milestone:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 @media (max-width:640px){.milestone .tl-dot{margin-top:-5.5px}.milestone .ms-loc{display:block;margin:2px 0 0}}
+
+/* single-column experience (phones, tablets): the globe stays pinned at the top while the jobs scroll under it */
+@media (max-width:1000px) and (min-height:560px){
+  .gl body .exp-grid:not(.no3d) .career-map{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,64px));z-index:20;padding:8px 0 10px;background:linear-gradient(var(--bg) 0 calc(100% - 10px),transparent)}
+  .gl body .exp-grid:not(.no3d) .career-map .cg-root{height:clamp(200px,32vh,300px);min-height:0}
+  .gl body .exp-grid:not(.no3d) .career-map .cg-cap,.gl body .exp-grid:not(.no3d) .career-map .tryme{display:none}
+  .gl body .exp-grid:not(.no3d) .cg-card{box-shadow:0 22px 34px -14px rgba(0,0,0,.95),0 0 0 1px var(--line)}
+  .gl body .exp-grid:not(.no3d) .cg-plate-in{padding:6px 10px;gap:8px;border-radius:10px}
+  .gl body .exp-grid:not(.no3d) .cg-plate b{font-size:13px}
+  .gl body .exp-grid:not(.no3d) .cg-plate span{font-size:11px;line-height:1.35}
+  .gl body .exp-grid:not(.no3d) .cg-plate img{height:15px}
+}
 /* ---------- skills: tool card (tap a logo) ---------- */
 .sk-pop{position:absolute;z-index:900;width:min(360px,calc(100vw - 32px));border:1px solid var(--line-2);border-radius:16px;padding:16px 16px 14px;background:rgba(12,16,26,.94);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:var(--text);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
 .sk-pop.on{opacity:1;transform:none;pointer-events:auto}
@@ -3158,6 +3170,7 @@ if (OPEN_TO_ROLES) {
       if (!f.length) return; const first = f[0], last = f[f.length - 1];
       if (f.length === 1 || (e.shiftKey && document.activeElement === first)) { e.preventDefault(); (f.length === 1 ? first : last).focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }); });
+  const setNavH = () => { const n = $('#nav'); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); }; setNavH(); addEventListener('resize', setNavH);
   /* ---------- "interactive" notifier: tell visitors which parts they can play with ---------- */
   (() => {
     const hover = matchMedia('(hover:hover) and (pointer:fine)').matches;
