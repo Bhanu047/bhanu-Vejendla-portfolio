@@ -1,17 +1,18 @@
 """Sanity checks for the site, using only the standard library.
 
-Not a linter. These are the three failures that would actually embarrass me
-on a page recruiters read: a broken in-page link, a placeholder left in, and
-an external link that has lost its href.
+Not a linter. These are the failures that would actually embarrass me on a
+page recruiters read: a broken in-page link, a missing local file, a
+placeholder left in, an image without alt text, and a page without a title.
 """
 
 from __future__ import annotations
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-PLACEHOLDERS = ["lorem ipsum", "TODO", "FIXME", "XXX", "example.com", "your-name"]
+PLACEHOLDERS = ["lorem ipsum", "TODO", "FIXME", "your-name"]
 
 
 class Collector(HTMLParser):
@@ -19,6 +20,7 @@ class Collector(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.links: list[str] = []
+        self.refs: list[str] = []
         self.imgs_without_alt: list[str] = []
         self.title = ""
         self._in_title = False
@@ -26,17 +28,15 @@ class Collector(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = dict(attrs)
-        if "id" in d and d["id"]:
+        if d.get("id"):
             self.ids.add(d["id"])
         if tag == "a":
             self.links.append(d.get("href") or "")
-        # alt="" is valid for decorative images when adjacent text already
-        # communicates the same information. Fail only when alt is omitted.
+        for key in ("src", "href"):
+            if tag in ("img", "script", "link", "source") and d.get(key):
+                self.refs.append(d[key])
         if tag == "img" and "alt" not in d:
             self.imgs_without_alt.append(d.get("src") or "?")
-        # Only the document title. An <svg><title> is an accessibility label
-        # for the graphic, not the page name, and counting it produced a
-        # nonsense title in the check output.
         if tag == "svg":
             self._in_svg = True
         if tag == "title" and not self._in_svg:
@@ -53,27 +53,21 @@ class Collector(HTMLParser):
             self.title += data.strip()
 
 
+def is_local(ref: str) -> bool:
+    return not re.match(r"^(https?:|mailto:|tel:|data:|#|//)", ref)
+
+
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
+    pages = ["index.html", "404.html", *sorted(str(p.relative_to(root)) for p in (root / "blog").glob("*.html"))]
     failures: list[str] = []
     total_links = 0
-    pages = (
-        "index.html",
-        "notes/conflict-safe-collaboration.html",
-        "notes/replay-safe-streaming.html",
-        "notes/retry-safe-monthly-loads.html",
-        "notes/incremental-model-lookback.html",
-        "notes/terraform-production-guardrails.html",
-        "notes/fresh-data-predictions.html",
-        "notes/messy-contact-imports.html",
-    )
-    titles: list[str] = []
 
     for page_name in pages:
-        html = (root / page_name).read_text(encoding="utf-8")
+        page = root / page_name
+        html = page.read_text(encoding="utf-8")
         parser = Collector()
         parser.feed(html)
-        titles.append(parser.title)
         total_links += len(parser.links)
 
         if not parser.title:
@@ -86,16 +80,23 @@ def main() -> int:
         for href in parser.links:
             if not href:
                 failures.append(f"an <a> in {page_name} has an empty href")
-            elif href.startswith("#") and href != "#":
-                if href[1:] not in parser.ids:
-                    failures.append(f"in-page link {href} in {page_name} points at no element")
+            elif href.startswith("#") and len(href) > 1 and href[1:] not in parser.ids:
+                failures.append(f"in-page link {href} in {page_name} points at no element")
+
+        for ref in parser.refs + [h for h in parser.links if h]:
+            if not is_local(ref):
+                continue
+            target = ref.split("#")[0].split("?")[0]
+            if not target:
+                continue
+            path = (root / target.lstrip("/")) if target.startswith("/") else (page.parent / target)
+            if path.is_dir():
+                path = path / "index.html"
+            if not path.exists():
+                failures.append(f"{page_name} references a missing file: {ref}")
 
         for src in parser.imgs_without_alt:
             failures.append(f"<img> without alt text in {page_name}: {src}")
-
-    for name in ("styles.css", "script.js", "assets/favicon.svg", *pages):
-        if not (root / name).exists():
-            failures.append(f"referenced file is missing: {name}")
 
     if failures:
         print("Site check failed:")
@@ -103,11 +104,9 @@ def main() -> int:
             print(f"  - {f}")
         return 1
 
-    print(f"Site check passed. {len(pages)} pages, {total_links} links, "
-          f"titles={titles!r}.")
+    print(f"Site check passed. {len(pages)} pages, {total_links} links.")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

@@ -1,0 +1,23 @@
+# Netlify redirects (bhanuvejendla.com). Old note URLs moved to /blog/ in the 2.0 site.
+# "301!" forces the redirect even though a fallback page also exists at notes/<slug>.html.
+/notes/replay-safe-streaming.html  /blog/replay-safe-streaming.html  301!
+/notes/replay-safe-streaming  /blog/replay-safe-streaming.html  301!
+/notes/conflict-safe-collaboration.html  /blog/conflict-safe-collaboration.html  301!
+/notes/conflict-safe-collaboration  /blog/conflict-safe-collaboration.html  301!
+/notes/retry-safe-monthly-loads.html  /blog/retry-safe-monthly-loads.html  301!
+/notes/retry-safe-monthly-loads  /blog/retry-safe-monthly-loads.html  301!
+/notes/incremental-model-lookback.html  /blog/incremental-model-lookback.html  301!
+/notes/incremental-model-lookback  /blog/incremental-model-lookback.html  301!
+/notes/terraform-production-guardrails.html  /blog/terraform-production-guardrails.html  301!
+/notes/terraform-production-guardrails  /blog/terraform-production-guardrails.html  301!
+/notes/fresh-data-predictions.html  /blog/fresh-data-predictions.html  301!
+/notes/fresh-data-predictions  /blog/fresh-data-predictions.html  301!
+/notes/messy-contact-imports.html  /blog/messy-contact-imports.html  301!
+/notes/messy-contact-imports  /blog/messy-contact-imports.html  301!
+/notes  /#blog  301
+/notes/  /#blog  301
+
+# Old 1.0 paths
+/dist/*  /  301
+/assets/favicon.svg  /favicon.svg  301
+/assets/bhanu-vejendla.png  /assets/og.png  301

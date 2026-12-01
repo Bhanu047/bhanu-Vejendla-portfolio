@@ -1,124 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A batch is finished only after its output commits — Bhanu Vejendla</title>
-<meta name="description" content="Bhanu Vejendla on making monthly PySpark loads safe to retry, by overwriting only touched partitions and updating the manifest last.">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3">
-<meta name="theme-color" content="#172033">
-<link rel="canonical" href="https://bhanuvejendla.com/notes/retry-safe-monthly-loads.html">
-<meta property="og:title" content="A batch is finished only after its output commits — Bhanu Vejendla">
-<meta property="og:description" content="How overwriting only the touched partitions, and updating the manifest last, makes a monthly lakehouse load safe to rerun.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://bhanuvejendla.com/notes/retry-safe-monthly-loads.html">
-<meta property="og:image" content="https://bhanuvejendla.com/assets/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261111-g2">
+<title>A batch is finished only after its output commits · Bhanu Vejendla</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bhanuvejendla.com/blog/retry-safe-monthly-loads.html">
+<meta http-equiv="refresh" content="0; url=/blog/retry-safe-monthly-loads.html">
+<script>location.replace('/blog/retry-safe-monthly-loads.html' + location.hash);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05070c;color:#e9eef7;font:16px/1.5 system-ui,sans-serif}a{color:#5ad7ff}</style>
 </head>
-<body class="note-page">
-<a class="skip-link" href="#article">Skip to article</a>
-<header>
-<a class="logo" href="/">
-<img class="logo-mark" src="/assets/bv-mark.svg" alt="" aria-hidden="true">
-<span>BHANU VEJENDLA</span>
-</a>
-<nav aria-label="Article navigation">
-<a href="/#work">Projects</a>
-<a href="/#about">About</a>
-</nav>
-<div class="social">
-<a href="https://github.com/Bhanu047/nyc-taxi-lakehouse" target="_blank" rel="noreferrer">Source ↗</a>
-<a class="contact" href="/#contact">Contact me</a>
-</div>
-</header>
-<main class="note-main" id="article" tabindex="-1">
-<article>
-<div class="note-hero">
-<a class="note-back" href="/#project-nyc-taxi-lakehouse">← NYC Taxi Lakehouse case study</a>
-<p class="note-kicker">ENGINEERING NOTE · BATCH RECOVERY</p>
-<h1>A batch is finished only after its output commits.</h1>
-<p class="note-deck">A manifest lets monthly backfills pick up where they stopped, as long as it’s accurate. I set up the load so a failed month gets retried, and a successful retry replaces only that month’s partitions.</p>
-<dl class="note-facts">
-<div><dt>System</dt><dd>PySpark bronze → silver → gold</dd></div>
-<div><dt>Unit of work</dt><dd>One source month</dd></div>
-<div><dt>Validation</dt><dd>49 offline tests</dd></div>
-</dl>
-</div>
-
-<section class="note-section">
-<p class="note-section-number">01 · WHAT CAN GO WRONG</p>
-<h2>The manifest can say “done” before the data is there.</h2>
-<p>The pipeline loads one month at a time and keeps a JSON manifest so it can skip months that are already done. The risky order is marking a month complete before its gold output is safely written.</p>
-<p>If the job crashes between those two steps, the next run trusts the manifest and skips a month that never finished. The rerun looks fine, but the data has a hole in it.</p>
-<figure class="write-path" aria-labelledby="manifest-path-caption">
-<div class="write-path-danger"><small>UNSAFE ORDER</small><strong>Record month first</strong><span>A crash can leave missing output</span></div>
-<i aria-hidden="true">→</i>
-<div><small>SAFE ORDER</small><strong>Commit output first</strong><span>Record the month only afterward</span></div>
-<figcaption id="manifest-path-caption">The manifest should only record writes that have already finished.</figcaption>
-</figure>
-</section>
-
-<section class="note-section">
-<p class="note-section-number">02 · THE WRITE</p>
-<h2>Overwrite only the partitions a month touches</h2>
-<p>Each month can span several <code>pickup_date</code> partitions. With dynamic partition overwrite, only the dates in the current batch get replaced. Partitions from other months are left alone.</p>
-<p>So rerunning a month always gives the same result. It rewrites its own dates and doesn’t add duplicates or delete other months’ data.</p>
-<pre class="note-code"><code>spark.conf.set(
-    "spark.sql.sources.partitionOverwriteMode",
-    "dynamic",
-)
-
-frame.write.mode("overwrite") \
-    .partitionBy("pickup_date") \
-    .parquet(target)</code></pre>
-</section>
-
-<section class="note-section">
-<p class="note-section-number">03 · THE COMMIT</p>
-<h2>Update the manifest only after gold is written.</h2>
-<p>A month goes into the manifest only after the final gold write finishes. If anything fails before that, the month isn’t recorded and the next run picks it up again.</p>
-<p>The manifest itself is written to a temporary file and then renamed, so a crash mid-update can’t wipe out the last good version. Between the write order and the atomic rename, the next run knows exactly where to resume.</p>
-<ul class="note-checks">
-<li>Write and validate bronze, silver and gold outputs.</li>
-<li>Leave the month unrecorded if any stage raises an error.</li>
-<li>Swap in the new manifest only once it’s fully written.</li>
-<li>Skip a month only if the saved manifest says it finished.</li>
-</ul>
-</section>
-
-<section class="note-section note-tradeoff">
-<p class="note-section-number">04 · WHY PLAIN PARQUET</p>
-<h2>Why I didn’t use Delta Lake here</h2>
-<p>I left out Delta Lake and Iceberg on purpose so the recovery logic stays visible. That means the manifest and partitioning do work that a transactional table format would normally handle for you.</p>
-<p>For a monthly pipeline of this size, that keeps it easy to read and test. With more data or several writers at once, I’d switch to a transactional table format but keep the same rule: only mark a month done after its data is committed.</p>
-</section>
-
-<aside class="note-source">
-<div><small>SOURCE CODE</small><h2>The pipeline and tests are on GitHub.</h2><p>The repo documents the bronze, silver and gold stages, how retries work and how data is partitioned. The offline tests are there too.</p></div>
-<div class="note-source-links"><a href="https://github.com/Bhanu047/nyc-taxi-lakehouse" target="_blank" rel="noreferrer">Open the repository ↗</a><a href="https://github.com/Bhanu047/nyc-taxi-lakehouse/tree/main/tests" target="_blank" rel="noreferrer">Read the tests ↗</a></div>
-</aside>
-
-<nav class="note-series" aria-labelledby="note-series-title">
-<h2 id="note-series-title">More engineering notes</h2>
-<div class="note-series-list">
-<a href="/notes/conflict-safe-collaboration.html">01 · Conflict-safe collaboration</a>
-<a href="/notes/replay-safe-streaming.html">02 · Replay-safe streaming</a>
-<a href="/notes/retry-safe-monthly-loads.html" aria-current="page">03 · Retry-safe monthly loads</a>
-<a href="/notes/incremental-model-lookback.html">04 · Incremental model lookbacks</a>
-<a href="/notes/terraform-production-guardrails.html">05 · Terraform production guardrails</a>
-<a href="/notes/fresh-data-predictions.html">06 · Fresh-data predictions</a>
-<a href="/notes/messy-contact-imports.html">07 · Messy contact imports</a>
-</div>
-</nav>
-</article>
-</main>
-<footer>
-<span>© 2026 BHANU VEJENDLA</span>
-<a href="/#work">Back to projects ↑</a>
-</footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc1cd3013cbb439fb1bbdcb2f71dd5ee"}'></script>
+<body>
+<p>This note has moved to <a href="/blog/retry-safe-monthly-loads.html">A batch is finished only after its output commits</a>.</p>
 </body>
 </html>

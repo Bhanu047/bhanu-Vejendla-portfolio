@@ -1,120 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When two teammates save at the same time — Bhanu Vejendla</title>
-<meta name="description" content="Bhanu Vejendla on stopping silent overwrites when several people edit the same data in a shared portal.">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3">
-<meta name="theme-color" content="#172033">
-<link rel="canonical" href="https://bhanuvejendla.com/notes/conflict-safe-collaboration.html">
-<meta property="og:title" content="When two teammates save at the same time — Bhanu Vejendla">
-<meta property="og:description" content="How Kingdom846 catches an out-of-date save and shows a conflict the user can recover from, instead of quietly losing work.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://bhanuvejendla.com/notes/conflict-safe-collaboration.html">
-<meta property="og:image" content="https://bhanuvejendla.com/assets/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261111-g2">
+<title>When two teammates save at the same time · Bhanu Vejendla</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bhanuvejendla.com/blog/conflict-safe-collaboration.html">
+<meta http-equiv="refresh" content="0; url=/blog/conflict-safe-collaboration.html">
+<script>location.replace('/blog/conflict-safe-collaboration.html' + location.hash);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05070c;color:#e9eef7;font:16px/1.5 system-ui,sans-serif}a{color:#5ad7ff}</style>
 </head>
-<body class="note-page">
-<a class="skip-link" href="#article">Skip to article</a>
-<header>
-<a class="logo" href="/">
-<img class="logo-mark" src="/assets/bv-mark.svg" alt="" aria-hidden="true">
-<span>BHANU VEJENDLA</span>
-</a>
-<nav aria-label="Article navigation">
-<a href="/#work">Projects</a>
-<a href="/#about">About</a>
-</nav>
-<div class="social">
-<a href="https://kingdom846.com/" target="_blank" rel="noreferrer">Live platform ↗</a>
-<a class="contact" href="/#contact">Contact me</a>
-</div>
-</header>
-<main class="note-main" id="article" tabindex="-1">
-<article>
-<div class="note-hero">
-<a class="note-back" href="/#project-kingdom846">← Kingdom846 case study</a>
-<p class="note-kicker">ENGINEERING NOTE · SHARED STATE</p>
-<h1>When two teammates save at the same time.</h1>
-<p class="note-deck">When several people edit the same screen, one person’s save can quietly wipe out someone else’s. A single-user form never has that problem. Kingdom846 rejects the out-of-date save and lets the user decide what to do next.</p>
-<dl class="note-facts">
-<div><dt>System</dt><dd>React → Express → SQLite</dd></div>
-<div><dt>Risk</dt><dd>Silent last-write-wins</dd></div>
-<div><dt>Response</dt><dd>HTTP 409 Conflict</dd></div>
-</dl>
-</div>
-
-<section class="note-section">
-<p class="note-section-number">01 · THE PROBLEM</p>
-<h2>Two people with access can still overwrite each other.</h2>
-<p>Several teammates use the War Room and can have the same roster open at once. Say both load version 12. One saves, which creates version 13, while the other is still editing version 12.</p>
-<p>A plain update statement would accept both saves. The second one would look like it worked, even though it was built on old data, and the first person’s changes would be gone with no warning.</p>
-<figure class="write-path" aria-labelledby="conflict-path-caption">
-<div><small>EDITOR A</small><strong>Loaded version 12</strong><span>Edits while another user saves</span></div>
-<i aria-hidden="true">→</i>
-<div class="write-path-danger"><small>SERVER</small><strong>Current version is 13</strong><span>Reject stale save with 409</span></div>
-<figcaption id="conflict-path-caption">The server compares versions before it changes the shared record.</figcaption>
-</figure>
-</section>
-
-<section class="note-section">
-<p class="note-section-number">02 · THE FIX</p>
-<h2>Send the version with every save.</h2>
-<p>Every read returns the current version. The client sends it back with the update, and the server checks it against the stored version as part of the write.</p>
-<p>If they match, the update goes through and the version moves on. If they don’t, the server returns a conflict and leaves the record alone. This is optimistic concurrency. Editing stays fast, and an out-of-date client can’t quietly overwrite newer work.</p>
-<pre class="note-code"><code>client version == stored version
-    → save changes and increment version
-
-client version != stored version
-    → return 409; do not write</code></pre>
-</section>
-
-<section class="note-section">
-<p class="note-section-number">03 · WHAT THE USER SEES</p>
-<h2>Telling the user what happened</h2>
-<p>A 409 protects the data, but on its own it just looks like an error. So the interface says a newer version exists and shows the latest save, so the person with the old copy knows what happened.</p>
-<ul class="note-checks">
-<li>Load the latest version and carry on from the teammate’s changes.</li>
-<li>Review the difference before trying the edit again.</li>
-<li>Overwrite the current version only if the user explicitly chooses to.</li>
-<li>Never show a rejected save as if it worked.</li>
-</ul>
-</section>
-
-<section class="note-section note-tradeoff">
-<p class="note-section-number">04 · WHAT IT DOESN’T COVER</p>
-<h2>Version checks don’t replace permissions.</h2>
-<p>A version check tells you whether an edit is up to date. It says nothing about whether the user is allowed to make it. Kingdom846 checks roles on the server too, so a client can’t give itself more access by tampering with a request.</p>
-<p>So there are two separate checks: identity and role decide who can write, and the version decides whether a particular write is safe to apply.</p>
-</section>
-
-<aside class="note-source">
-<div><small>LIVE SITE</small><h2>See the live site and the case study.</h2><p>The site is live. The source code is private, so the case study covers the problem, the decision and the outcome without exposing implementation details.</p></div>
-<div class="note-source-links"><a href="https://kingdom846.com/" target="_blank" rel="noreferrer">Visit Kingdom846 ↗</a><a href="/#project-kingdom846">Read the case study</a></div>
-</aside>
-
-<nav class="note-series" aria-labelledby="note-series-title">
-<h2 id="note-series-title">More engineering notes</h2>
-<div class="note-series-list">
-<a href="/notes/conflict-safe-collaboration.html" aria-current="page">01 · Conflict-safe collaboration</a>
-<a href="/notes/replay-safe-streaming.html">02 · Replay-safe streaming</a>
-<a href="/notes/retry-safe-monthly-loads.html">03 · Retry-safe monthly loads</a>
-<a href="/notes/incremental-model-lookback.html">04 · Incremental model lookbacks</a>
-<a href="/notes/terraform-production-guardrails.html">05 · Terraform production guardrails</a>
-<a href="/notes/fresh-data-predictions.html">06 · Fresh-data predictions</a>
-<a href="/notes/messy-contact-imports.html">07 · Messy contact imports</a>
-</div>
-</nav>
-</article>
-</main>
-<footer>
-<span>© 2026 BHANU VEJENDLA</span>
-<a href="/#work">Back to projects ↑</a>
-</footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc1cd3013cbb439fb1bbdcb2f71dd5ee"}'></script>
+<body>
+<p>This note has moved to <a href="/blog/conflict-safe-collaboration.html">When two teammates save at the same time</a>.</p>
 </body>
 </html>

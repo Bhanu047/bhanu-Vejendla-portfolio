@@ -1,106 +1,42 @@
-# Bhanu Vejendla — Data Engineering Portfolio
+# Bhanu Vejendla: Data Engineering Portfolio
 
-Senior Data Engineer portfolio built with plain HTML, CSS and JavaScript.
+The personal site and blog of Bhanu Vejendla, Senior Data Engineer. Live at [bhanuvejendla.com](https://bhanuvejendla.com/).
 
-Live at [bhanuvejendla.com](https://bhanuvejendla.com/).
+It is a static site with no build step. Netlify publishes the repository root.
 
-## Content and progressive enhancement
+## Layout
 
-The HTML contains a complete Kingdom846 case study. If JavaScript is disabled
-or blocked, the flagship case study remains readable and its live link works. With
-JavaScript enabled, the selector becomes an accessible horizontal tab list with
-arrow-key, Home and End navigation. A noscript navigation links to the other
-four projects.
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole home page: about, tools, experience with the career globe, pipeline diagram, projects, writing, skills, contact |
+| `blog/` | One page per post, plus `feed.xml` (RSS) |
+| `assets/` | Styles, scripts, logos, globe textures and images |
+| `assets/vendor/` | Self-hosted libraries at fixed versions: three.js 0.149.0, GSAP 3.12.5 with ScrollTrigger, Lenis 1.1.13 |
+| `notes/` | Fallback copies of the old `/notes/` URLs |
+| `_redirects` | Netlify redirects. The old `/notes/*` URLs go to `/blog/*` |
+| `_headers` | Netlify security headers, including a Content Security Policy for each page |
+| `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Standard site files |
 
-The About section includes a lazy-loaded portrait with explicit dimensions.
-Résumés are tailored and shared separately for each job description. The public website does not offer a résumé download.
+## Security
 
-## Motion and layout
+- **Scripts:** every script is served from this domain, except the Cloudflare Web Analytics beacon. Nothing is loaded from public CDNs.
+- **Content Security Policy:** `_headers` gives each page its own policy. Scripts are allowed from this domain, from the analytics beacon, and from that page's own inline scripts, which are listed by SHA-256 hash. Any other inline script is blocked. **If you edit an inline `<script>`, recompute its hash in `_headers`, or the browser will block it.**
+- **Other headers:** `nosniff`, `X-Frame-Options: DENY` (with `frame-ancestors 'none'`), a strict referrer policy, a locked-down permissions policy, and HSTS.
+- **Visitor input:** anything typed into the terminal or the ⌘K search is escaped before it is shown.
+- **External links:** every external link opens with `rel="noreferrer"`.
 
-Motion respects reduced-motion preferences. Animation cycles pause when the tab
-is hidden. Section headings use constrained grid columns and stack at smaller
-widths to prevent collisions. Theme variables and isolated typography overrides
-are consolidated while responsive rules retain their cascade ordering.
+## Motion and accessibility
+
+All motion respects the reduced-motion setting, and animations pause when they are off screen or the tab is hidden. If WebGL is unavailable, the career globe is hidden and the job cards use the full width.
 
 ## Checks
 
-`python scripts/check_site.py` runs standard-library checks. CI installs pinned
-Playwright tooling and runs `node scripts/check_browser.cjs` in Chromium.
-Browser checks cover seven portfolio widths (360–1692px), all 47 skills as logo tiles, all seven engineering notes at
-mobile and desktop widths, heading collisions, horizontal
-overflow, project selection and keyboard navigation, portrait loading, JavaScript
-fallback, and fallback content with JavaScript disabled or blocked.
+`python scripts/check_site.py` uses only the standard library. It checks every page for a title, working in-page anchors, local files that exist, image alt text, and leftover placeholders.
 
-Run browser checks locally with:
+In CI, `node scripts/check_browser.cjs` loads every page in Chromium at six widths from 360px to 1692px, with and without reduced motion. It fails on any script error or any sideways scroll.
 
 ```bash
 npm install --no-save --ignore-scripts playwright@1.56.1
 npx playwright install chromium
 node scripts/check_browser.cjs
 ```
-
-For local preview, run `python -m http.server 8000` and open
-`http://localhost:8000`.
-
-
-
-## Recruiter experience
-
-All 47 skills are shown as logo tiles, including without JavaScript. Experience entries lead with
-an outcome line, bold the key terms and end with a one-line stack summary. They reuse
-only previously supplied claims; no new metrics have been added.
-
-Each project includes inspectable evidence with links pinned to reviewed
-repository commits. Excerpts are identified as tests, sample data or models;
-none are presented as measured performance benchmarks. The streaming case study
-matches its repository's Parquet sink. Pipeline animations are labelled as
-illustrations rather than live telemetry.
-
-The Copy email button uses the Clipboard API after an explicit click. If access
-is unavailable, it selects the visible address and provides manual-copy guidance.
-Browser checks cover both paths, visible skills and project evidence as well
-as responsive layouts and no-JavaScript content.
-
-
-Project choices use a horizontal row above a full-width case study. On smaller
-screens the selector scrolls horizontally within its own container.
-
-
-## Project sharing and flagship showcase
-
-Kingdom846 includes an optimised screenshot captured from its public homepage,
-a version-conflict case study grounded in the portal's implementation, and site-usage
-figures from the supplied analytics export. Experience copy also uses the terabyte-scale processing
-claim from the owner's existing CV, without adding throughput benchmarks.
-
-Each case study supports direct fragment URLs:
-`#project-kingdom846`, `#project-weblog-stream`, `#project-nyc-taxi-lakehouse`,
-`#project-retail-warehouse`, `#project-data-platform-terraform`,
-`#project-glucose-hud` and `#project-whos-who`.
-Opening a link selects the corresponding tab and scrolls to Projects. Tab
-selection updates the URL, and browser Back/Forward restores the selection.
-Keyboard selection replaces the current history entry. Unsupported project
-fragments fall back to the flagship, without adding visible sharing controls.
-
-
-The project-sharing controls and screenshot caption are intentionally omitted
-from the page to keep the case studies focused. Existing project URLs continue
-to work.
-
-## Personal story and engineering notes
-
-The About copy now connects Bhanu's India-to-North-Carolina career path to his
-focus on dependable data systems. Each featured project now has a standalone
-technical note grounded in its implementation: conflict-safe collaboration,
-replay-safe streaming, retry-safe monthly loads, incremental-model lookbacks,
-Terraform production guardrails, fresh-data predictions (Glucose HUD) and messy
-contact imports (Who's Who). The homepage presents the seven-note series and
-each project tab links directly to its corresponding note.
-
-## Even G2 projects
-
-Glucose HUD and Who's Who are apps for Even Realities G2 smart glasses. Their
-case studies, test excerpts and notes are based on the public repositories
-`Bhanu047/glucose-hud-g2` (28 tests) and `Bhanu047/whos-who-g2` (14 tests), with
-evidence links pinned to the reviewed commits. Projects with a `showcase` entry
-in `script.js` get the screenshot layout used by Kingdom846.

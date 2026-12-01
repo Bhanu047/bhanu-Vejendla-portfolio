@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">BV</title>
-  <desc id="desc">Bhanu Vejendla monogram</desc>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e94ff"/><stop offset="1" stop-color="#55d6c2"/></linearGradient></defs>
-  <path d="M12 3h40l9 9v40l-9 9H12l-9-9V12Z" fill="#10182b" stroke="#40506c" stroke-width="2"/>
-  <path d="M12 3h22M61 12v15M52 61H30M3 52V37" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <text x="32" y="40" text-anchor="middle" fill="#f7f9fc" font-family="IBM Plex Mono,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="-2">BV</text>
-  <circle cx="52" cy="61" r="2.5" fill="#55d6c2"/>
-</svg>

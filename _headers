@@ -1,0 +1,64 @@
+# Security headers for every response (Netlify).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Content Security Policy per page: each lists the hashes of that page's own inline scripts.
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-fS5+mlXsDbvcS2luoMIhYKNTac/pfaP+4CcO3R62nyE=' 'sha256-/kg0anKjm7MpuwMaLjZRiN7SAEoMi2ol3qjV5qRPdNU=' 'sha256-nWv0ZEzJ3AFhKXn2Imq+TlfK3iJ9ol0FSYewJxmJRIY=' 'sha256-aW201hLndOB4fSnT94B/Vm8GWVTK/su68aJo1AfzOLM=' 'sha256-WwVfLH8HOYKogl2jFwr1ZLSVjxECz5qPMwG4exWtdMQ=' 'sha256-VXCqzUMQiVTW/SF0pkE2qRdC1GSIWy05AXQi6G+H++c=' 'sha256-zxSi0xaFmEjv/uhlDjUJuBiCDh+RitsW3qCdt9q6CB4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-fS5+mlXsDbvcS2luoMIhYKNTac/pfaP+4CcO3R62nyE=' 'sha256-/kg0anKjm7MpuwMaLjZRiN7SAEoMi2ol3qjV5qRPdNU=' 'sha256-nWv0ZEzJ3AFhKXn2Imq+TlfK3iJ9ol0FSYewJxmJRIY=' 'sha256-aW201hLndOB4fSnT94B/Vm8GWVTK/su68aJo1AfzOLM=' 'sha256-WwVfLH8HOYKogl2jFwr1ZLSVjxECz5qPMwG4exWtdMQ=' 'sha256-VXCqzUMQiVTW/SF0pkE2qRdC1GSIWy05AXQi6G+H++c=' 'sha256-zxSi0xaFmEjv/uhlDjUJuBiCDh+RitsW3qCdt9q6CB4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/404.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'  https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/conflict-safe-collaboration.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vsSx+BNZfq5/Vh6lptU67lK9i+MkRrWfqIMqRyOfUJk=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/conflict-safe-collaboration
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vsSx+BNZfq5/Vh6lptU67lK9i+MkRrWfqIMqRyOfUJk=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/fresh-data-predictions.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bc2vRjwLOAeQpGdIuwPKERwrlRTg232e0jEwPvSpxU4=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/fresh-data-predictions
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bc2vRjwLOAeQpGdIuwPKERwrlRTg232e0jEwPvSpxU4=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/incremental-model-lookback.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-F3gfvaAO6+0yLTLdpJkYkO14Xqo6hvu4eQPoSodlQxg=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/incremental-model-lookback
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-F3gfvaAO6+0yLTLdpJkYkO14Xqo6hvu4eQPoSodlQxg=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/messy-contact-imports.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IRTyoqMtNJAhO9Yk6367YDi7zr4ZWGY3XMuYJwpLI0E=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/messy-contact-imports
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IRTyoqMtNJAhO9Yk6367YDi7zr4ZWGY3XMuYJwpLI0E=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/replay-safe-streaming.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Wz4iIxdmOYx0jHsT6ujjD/N0LVwL/NcXTwE1Zf7mXas=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/replay-safe-streaming
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Wz4iIxdmOYx0jHsT6ujjD/N0LVwL/NcXTwE1Zf7mXas=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/retry-safe-monthly-loads.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ipFPqv4F7vu8PtYTdwxsns8juJhKu8d7eb3+2YIku9g=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/retry-safe-monthly-loads
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ipFPqv4F7vu8PtYTdwxsns8juJhKu8d7eb3+2YIku9g=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/terraform-production-guardrails.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-05UPdvuiMxrsrKbyjSZUsFfXTxSl3lQqWceaD2ftZUA=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/blog/terraform-production-guardrails
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-05UPdvuiMxrsrKbyjSZUsFfXTxSl3lQqWceaD2ftZUA=' 'sha256-msOUIoBHJpijG/ME5Un/2Hp3isWEIZS4hMjr43da+Bk=' 'sha256-xTgQLyVVx5Po/zrgZZoFHzSeH5QpYgvJMwVxwdGYUrM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
