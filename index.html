@@ -896,6 +896,19 @@ footer a:hover,footer button:hover{color:var(--text)}
 .state[data-s="failed"]{color:#ff8d98;border-color:rgba(255,93,108,.45);background:rgba(255,93,108,.08)}
 .state[data-s="idle"]{color:var(--muted)}
 /* 3D simulator */
+.sim-toast{position:absolute;left:50%;top:12px;z-index:5;transform:translate(-50%,-6px);padding:6px 12px;border-radius:999px;font:500 12px/1 var(--mono);color:#ffd7c7;background:rgba(40,16,10,.82);border:1px solid rgba(255,138,91,.55);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.sim-toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- "interactive" notifier: a pill above each thing you can play with, and a soft pulse around it until it is used ---------- */
+.tryme{display:block;width:max-content;max-width:100%;margin:0 0 10px;padding:6px 12px 6px 10px;border-radius:999px;font:500 12px/1.2 var(--mono);color:var(--muted);background:rgba(94,225,255,.06);border:1px solid rgba(94,225,255,.28);transition:opacity .4s,border-color .4s,background .4s}
+.tryme b{color:var(--a1);font-weight:600}
+.tryme i{display:inline-block;vertical-align:1px;margin-right:8px;width:7px;height:7px;border-radius:50%;background:var(--a1);animation:tryPing 1.8s ease-out infinite}
+.tryme.done{opacity:.55;border-color:var(--line);background:transparent}
+.tryme.done i{animation:none;background:var(--ok)}
+.tryme.inrow{margin:0 0 0 auto;padding:4px 10px 4px 8px;font-size:11px}
+.try-host{outline:1px solid rgba(94,225,255,0);outline-offset:4px;animation:tryRing 2.6s ease-in-out infinite}
+@keyframes tryPing{0%{box-shadow:0 0 0 0 rgba(94,225,255,.75)}70%{box-shadow:0 0 0 9px rgba(94,225,255,0)}100%{box-shadow:0 0 0 0 rgba(94,225,255,0)}}
+@keyframes tryRing{0%,100%{outline-color:rgba(94,225,255,0)}50%{outline-color:rgba(94,225,255,.45)}}
+@media (prefers-reduced-motion:reduce){.tryme i,.try-host{animation:none}.try-host{outline-color:rgba(94,225,255,.3)}}
 .sim-3d{display:none;height:320px;margin:0 0 4px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,rgba(107,140,255,.10),transparent 70%),rgba(0,0,0,.25)}
 .gl-sim .sim:not(.no3d) .sim-3d{display:block}
 .gl-sim .sim:not(.no3d) .folders{display:none}
@@ -2616,11 +2629,13 @@ window.BVlogos = (() => {
     scene.add(new THREE.HemisphereLight(0xa8c8ff, 0x1a2234, .95));
     const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(4, 10, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); scene.add(key);
     const rim = new THREE.DirectionalLight(0x6b8cff, .4); rim.position.set(-6, 3, -5); scene.add(rim);
-    const PAL = [C.accent, C.accent2, C.ok, 0xf2b33d, 0xff7aa8, 0x3ec6e0];
+    const PAL = [C.accent, C.accent2, C.ok, 0x6b8cff, 0x3ec6e0, 0xb3e05a];   // no warm colours: orange means a lost row
     const blockGeo = rgeo(.6, .34, .6, .07);
     const slots = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) slots.push([(c - 1) * .78, (r - .5) * .78]);
     const trays = new Map(); const falling = []; const warnCol = new THREE.Color(C.warn);
     const SLb = labels(d);
+    const toastEl = document.createElement('div'); toastEl.className = 'sim-toast'; d.h.appendChild(toastEl); let toastT = 0;
+    const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2200); };
     const mkTray = keyName => {
       const g = new THREE.Group(); scene.add(g);
       const base = new THREE.Mesh(rgeo(2.7, .12, 2.1, .06), std(0x1a2438, { roughness: .6, metalness: .15 })); base.position.y = .06; base.receiveShadow = true; g.add(base);
@@ -2643,7 +2658,8 @@ window.BVlogos = (() => {
         const wp = new THREE.Vector3(); bl.m.getWorldPosition(wp); const q = new THREE.Quaternion(); bl.m.getWorldQuaternion(q);
         tr.g.remove(bl.m); scene.add(bl.m); bl.m.position.copy(wp); bl.m.quaternion.copy(q);
         const dir = Math.sign(bl.x || (Math.random() - .5)) || 1;
-        falling.push({ m: bl.m, vx: dir * (2.2 + Math.random() * 1.6), vy: 2.4 + Math.random() * 1.2, vz: (Math.random() - .5) * 2.2, ax: (Math.random() - .5) * 9, az: (Math.random() - .5) * 9, t0: t });
+        bl.m.material.color.copy(warnCol); bl.m.material.emissive.copy(warnCol); bl.m.material.emissiveIntensity = .45;
+        falling.push({ m: bl.m, vx: dir * (1.1 + Math.random() * .7), vy: 1.6 + Math.random() * .6, vz: (Math.random() - .5) * 1.2, ax: (Math.random() - .5) * 2.4, az: (Math.random() - .5) * 2.4, t0: t });
       });
       tr.blocks = [];
     };
@@ -2664,7 +2680,7 @@ window.BVlogos = (() => {
       let tr = trays.get(k);
       if (!tr) { tr = mkTray(k); layout(); tr.g.position.copy(tr.pos).add(new THREE.Vector3(0, 0, 0)); }
       if (replay && S.mode === 'after') { tr.liftT0 = t; tr.flash = 1; return; }
-      if (tr.blocks.length) knock(tr, t);
+      if (tr.blocks.length) { const n = tr.blocks.length; knock(tr, t); toast(`${n} rows from an earlier batch deleted`); }
       for (let j = 0; j < 6; j++) mkBlock(b, tr, j, t + .15, true);
       tr.flash = 1;
     });
@@ -3098,6 +3114,30 @@ if (OPEN_TO_ROLES) {
     window.BVcareer = { go: goTo, globe: g, jobs: JOBS };
   })();
 
+  /* ---------- "interactive" notifier: tell visitors which parts they can play with ---------- */
+  (() => {
+    const hover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const SPOTS = [
+      { host: '#tty-wrap .tty', row: '.tty-try', text: ['Try it', 'tap a stage'] },
+      { host: '#bench', text: ['Interactive', 'pick a tool to see it work'] },
+      { host: '.cg-card', text: ['Interactive', hover ? 'hover a job to fly there' : 'scroll the jobs to move the globe'], watch: '.card.job' },
+      { host: '.arch-panel', text: ['Interactive', 'run the pipeline, or fail a task'] },
+      { host: '#sim', text: ['Interactive', 'write a batch, then replay it'] },
+      { host: '#orbit', text: ['Interactive', hover ? 'drag the rings, or click a logo' : 'drag the rings, or tap a logo'] },
+    ];
+    SPOTS.forEach(sp => {
+      const host = $(sp.host); if (!host) return;
+      const pill = document.createElement('p'); pill.className = 'tryme'; pill.innerHTML = '<i aria-hidden="true"></i><b></b><span></span>';
+      pill.querySelector('b').textContent = sp.text[0]; pill.querySelector('span').textContent = ' · ' + sp.text[1];
+      const row = sp.row && $(sp.row, host);
+      if (row) { pill.classList.add('inrow'); pill.setAttribute('aria-hidden', 'true'); row.appendChild(pill); }
+      else host.parentNode.insertBefore(pill, host);
+      host.classList.add('try-host');
+      const done = () => { pill.classList.add('done'); host.classList.remove('try-host'); targets.forEach(t => { t.removeEventListener('pointerdown', done); t.removeEventListener('keydown', done); t.removeEventListener('mouseenter', done); }); };
+      const targets = [host, ...(sp.watch ? $$(sp.watch) : [])];
+      targets.forEach(t => { t.addEventListener('pointerdown', done, { once: true }); t.addEventListener('keydown', done, { once: true }); if (sp.watch && t !== host && hover) t.addEventListener('mouseenter', done, { once: true }); });
+    });
+  })();
   /* ---------- skills: orbit rings ---------- */
   // Four concentric rings, one per stage, data flowing inward to people at the center.
   // Logos are HTML tiles placed on projected ellipses; each ring keeps a gap that rotates with it,
