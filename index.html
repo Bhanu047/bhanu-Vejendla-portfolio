@@ -177,9 +177,15 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .chips span{font:500 12px var(--mono);color:var(--text);border:1px solid var(--line-2);background:rgba(90,215,255,.05);border-radius:7px;padding:4px 10px}
 
 /* beam border (shared) */
-.beamed::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
-  background:conic-gradient(from var(--ang),transparent 0 70%,var(--a1) 80%,var(--a2) 88%,transparent 96%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+/* No CSS masks: some phone browsers ignore mask-composite and then showed the whole rotating wedge over the panel.
+   Instead a rotating light sits behind the content and a solid inner plate, inset by 1px, covers all of it but a thin edge. */
+.beamed{isolation:isolate}
+.beamed::before,.beamed::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:inherit}
+.beamed::before{inset:0;background:conic-gradient(from var(--ang),transparent 0 70%,var(--a1) 80%,var(--a2) 88%,transparent 96%);animation:spin 6s linear infinite}
+.beamed::after{inset:1px;background:var(--beam-plate,#080a10)}
+.panel.beamed{--beam-plate:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),#06080d}
+.tty.beamed{--beam-plate:#080a10}
+@media (prefers-reduced-motion:reduce){.beamed::before{animation:none}}
 @keyframes spin{to{--ang:360deg}}
 .beamed:not(.inview)::before{animation-play-state:paused}
 

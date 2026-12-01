@@ -55,12 +55,12 @@
 .bx svg .hd{font-size:10.5px;letter-spacing:.06em;font-weight:500}
 .bx svg .big{font-size:16px;font-weight:600;font-family:Geist,system-ui,sans-serif}
 .bx svg .a{fill:var(--bx-a)}.bx svg .ok{fill:var(--bx-ok)}.bx svg .bad{fill:var(--bx-bad)}.bx svg .warn{fill:var(--bx-warn)}.bx svg .v{fill:var(--bx-v)}.bx svg .dim{fill:var(--bx-d)}
-.bx svg .c0{fill:#5ad7ff}.bx svg .c1{fill:#8f8cff}.bx svg .c2{fill:#ffb547}.bx svg .cg{fill:#4ade80}.bx svg .cr{fill:#ff6b6b}.bx svg .cn{fill:#4a5672}
+.bx svg .cn{fill:#4a5672}.bx svg .c0{fill:#5ad7ff}.bx svg .c1{fill:#8f8cff}.bx svg .c2{fill:#ffb547}.bx svg .cg{fill:#4ade80}.bx svg .cr{fill:#ff6b6b}.bx svg .lvB{fill:#c8763a}.bx svg .lvS{fill:#b9c4d6}.bx svg .lvG{fill:#f2c14e}.bx svg rect.cr{fill:#ff6b6b}.bx svg .Lb .icc,.bx svg .Lb .ic{stroke:#c8763a;stroke-width:1.5}.bx svg .Ls .icc,.bx svg .Ls .ic{stroke:#b9c4d6;stroke-width:1.5}.bx svg .Lg .icc,.bx svg .Lg .ic{stroke:#f2c14e;stroke-width:1.5}
 .bx svg .ln{stroke:#3a4a6a;stroke-width:1.4;fill:none}.bx svg .lna{stroke:var(--bx-a);stroke-width:1.6;fill:none}.bx svg .lnb{stroke:var(--bx-bad);stroke-width:1.6;fill:none}.bx svg .lng{stroke:var(--bx-ok);stroke-width:1.6;fill:none}.bx svg .lnw{stroke:var(--bx-warn);stroke-width:1.6;fill:none}
 .bx svg .dash{stroke-dasharray:4 4}.bx svg .ah{fill:#5a6b8c}
 .bx svg .ic{fill:url(#bxgf);stroke:#40527a;stroke-width:1}.bx svg .icc{fill:url(#bxgc);stroke:#40527a;stroke-width:1}.bx svg .icl{fill:none;stroke:#5b6e96;stroke-width:1.1;stroke-linecap:round}.bx svg .bdg{font:600 8.5px "Geist Mono",monospace;fill:#07101e}
 .bx svg .fdg{fill:rgba(74,222,128,.08);stroke:rgba(74,222,128,.6)}.bx svg .fdb{fill:rgba(255,107,107,.08);stroke:rgba(255,107,107,.6)}.bx svg .bkb{fill:url(#bxgf);stroke:#4a6190;stroke-width:1.1}.bx svg .bkg{fill:rgba(74,222,128,.08);stroke:rgba(74,222,128,.6);stroke-width:1.1}
-.bx svg .lens{fill:rgba(14,22,38,.92);stroke:#7a8db4;stroke-width:2.4}.bx svg .frm{fill:none;stroke:#7a8db4;stroke-width:2.4;stroke-linecap:round}.bx svg .hud{fill:#8affc1}.bx svg .tb{fill:#ffd27a}.bx svg .ts{fill:#c9d3e3}.bx svg .tg{fill:#f2c14e}
+.bx svg .lens{fill:rgba(14,22,38,.92);stroke:#7a8db4;stroke-width:2.4}.bx svg .frm{fill:none;stroke:#7a8db4;stroke-width:2.4;stroke-linecap:round}.bx svg .hud{fill:#8affc1}.bx svg .tb{fill:#e0915a}.bx svg .ts{fill:#c9d3e3}.bx svg .tg{fill:#f2c14e}
 .bx svg .hx{display:none}.bx-hero svg .hx{display:inline}
 .bx svg .pop{animation:bxpop 1s ease}
 @keyframes bxpop{0%{opacity:1}30%{opacity:.25}60%{opacity:1}80%{opacity:.5}100%{opacity:1}}
@@ -119,35 +119,39 @@
   // 2. A batch is finished only after its output commits
   X['retry-safe-monthly-loads'] = {
     label: 'A monthly load. If the manifest records the month before gold is written, a crash leaves a hole that reruns skip. If gold is written first and the manifest is renamed into place last, a rerun loads the month again.',
-    h: 230,
+    h: 236,
     svg: () => {
       let s = DEFS;
       const lane = (y, title, cls, p) => {
         let o = T('', 10, y, title, 'hd ' + cls);
-        ['bronze', 'silver', 'gold'].forEach((n, i) => { o += CYL(10 + i * 66, y + 10, 54, 50) + T('', 37 + i * 66, y + 72, n, ['tb', 'ts', 'tg'][i] + ' lb', 'middle') + G(p + 'b' + i, R(17 + i * 66, y + 38, 40, 9, 'cn', 2)); });
-        o += arrow(65, y + 36, 75, y + 36) + arrow(131, y + 36, 141, y + 36);
-        o += PAGE(232, y + 4, 162, 70) + T('', 242, y + 22, 'manifest.json', 'lb');
-        o += T('', 242, y + 40, '2024-01 ✓  2024-02 ✓', 'lb');
-        o += G(p + 'm', T('', 242, y + 58, '2024-03 ✓', p === 'u' ? 'warn' : 'ok'));
-        // the order the two writes happen in
-        o += p === 'u' ? NUM(226, y + 8, 1, '#ff6b6b') + NUM(198, y + 12, 2, '#ff6b6b') : NUM(198, y + 12, 1, '#4ade80') + NUM(226, y + 8, 2, '#4ade80');
+        ['bronze', 'silver', 'gold'].forEach((n, i) => {
+          const x = 10 + i * 64;
+          o += `<g class="${['Lb', 'Ls', 'Lg'][i]}">` + CYL(x, y + 12, 52, 52) + '</g>' + T('', x + 26, y + 76, n, ['tb', 'ts', 'tg'][i] + ' lb', 'middle');
+          o += G(p + 'b' + i, R(x + 7, y + 26, 38, 30, ['lvB', 'lvS', 'lvG'][i], 4));
+        });
+        o += arrow(63, y + 38, 73, y + 38) + arrow(127, y + 38, 137, y + 38);
+        o += PAGE(238, y + 12, 156, 58) + T('', 248, y + 29, 'manifest.json', 'lb');
+        o += T('', 248, y + 45, '2024-01 ✓  2024-02 ✓', 'lb');
+        o += G(p + 'm', T('', 248, y + 61, '2024-03 ✓', p === 'u' ? 'warn' : 'ok'));
+        // write order: a numbered badge on the object written first and second
+        const c = p === 'u' ? '#ff6b6b' : '#4ade80';
+        o += p === 'u' ? NUM(238, y + 13, 1, c) + NUM(138, y + 15, 2, c) : NUM(138, y + 15, 1, c) + NUM(238, y + 13, 2, c);
         return o;
       };
       s += lane(14, 'UNSAFE · record the month first', 'bad', 'u');
-      s += lane(130, 'SAFE · commit gold first, record it last', 'ok', 's');
-      s += G('ucr', BOLT(205, 40) + T('', 199, 76, 'crash', 'warn')) + G('scr', BOLT(205, 156) + T('', 199, 192, 'crash', 'warn'));
-      s += G('hole', T('', 150, 106, '→ gold has a hole', 'bad'));
-      s += G('skip', T('', 10, 106, 'rerun skips 2024-03', 'bad'));
-      s += G('tmp', R(232, 204, 162, 20, 'frw', 5) + T('', 242, 218, 'manifest.tmp → renamed', 'lb'));
-      s += G('again', T('', 10, 222, 'rerun loads 2024-03 again', 'ok'));
+      s += lane(132, 'SAFE · commit gold first, record it last', 'ok', 's');
+      s += G('ucr', BOLT(207, 30) + T('', 217, 66, 'crash', 'warn', 'middle')) + G('scr', BOLT(207, 148) + T('', 217, 184, 'crash', 'warn', 'middle'));
+      s += G('skip', T('', 10, 112, 'rerun skips 2024-03 → gold has a hole', 'bad'));
+      s += G('tmp', R(238, 210, 156, 20, 'frw', 5) + T('', 248, 224, 'manifest.tmp → renamed', 'lb'));
+      s += G('again', T('', 10, 228, 'rerun loads 2024-03 again', 'ok'));
       return s;
     },
-    init: S => { ['u', 's'].forEach(p => { [0, 1, 2].forEach(i => S(p + 'b' + i, { c: '-cg -cr -c2', sx: 0 })); S(p + 'm', { o: 0 }); }); ['ucr', 'scr', 'hole', 'skip', 'tmp', 'again'].forEach(k => S(k, { o: 0 })); },
+    init: S => { ['u', 's'].forEach(p => { [0, 1, 2].forEach(i => S(p + 'b' + i, { c: '-cr', sy: 0 })); S(p + 'm', { o: 0 }); }); ['ucr', 'scr', 'skip', 'tmp', 'again'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'Loading month 2024-03: bronze, then silver.', do: S => { ['u', 's'].forEach(p => { S(p + 'b0', { c: '+cg', sx: 1 }); S(p + 'b1', { c: '+cg', sx: 1 }); }); } },
-      { cap: 'UNSAFE marks 2024-03 done before gold is written.', do: S => { S('um', { o: 1 }); S('ub2', { c: '+c2', sx: .5 }); S('sb2', { c: '+c2', sx: .5 }); } },
-      { cap: 'The job crashes in the middle of the gold write.', key: true, do: S => { S('ucr', { o: 1 }); S('scr', { o: 1 }); S('ub2', { c: '-c2 +cr' }); S('sb2', { c: '-c2 +cr' }); } },
-      { cap: 'Rerun: UNSAFE trusts the manifest and skips the month. SAFE never recorded it, so it loads it again.', key: true, do: S => { S('skip', { o: 1 }); S('hole', { o: 1 }); S('scr', { o: 0 }); S('again', { o: 1 }); S('sb2', { c: '-cr +cg', sx: 1 }); } },
+      { cap: 'Loading month 2024-03: bronze, then silver fill up.', do: S => { ['u', 's'].forEach(p => { S(p + 'b0', { sy: 1 }); S(p + 'b1', { sy: 1 }); }); } },
+      { cap: 'UNSAFE marks 2024-03 done in the manifest before gold is written. Gold starts filling.', do: S => { S('um', { o: 1 }); S('ub2', { sy: .45 }); S('sb2', { sy: .45 }); } },
+      { cap: 'The job crashes halfway through the gold write.', key: true, do: S => { S('ucr', { o: 1 }); S('scr', { o: 1 }); S('ub2', { c: '+cr' }); S('sb2', { c: '+cr' }); } },
+      { cap: 'Rerun: UNSAFE trusts the manifest and skips the month, so gold keeps a hole. SAFE never recorded it, so it loads it again.', key: true, do: S => { S('skip', { o: 1 }); S('scr', { o: 0 }); S('again', { o: 1 }); S('sb2', { c: '-cr', sy: 1 }); } },
       { cap: 'SAFE writes manifest.tmp, then renames it: 2024-03 is recorded last.', final: true, do: S => { S('tmp', { o: 1 }); setTimeout(() => S('sm', { o: 1 }), reduce ? 0 : 1100); } }
     ]
   };
@@ -372,7 +376,7 @@
     h: 186,
     svg: () => {
       let s = DEFS;
-      const layer = (i, n, sub) => CYL(8 + i * 98, 34, 88, 100) + T('', 52 + i * 98, 30, n, ['tb', 'ts', 'tg'][i] + ' hd', 'middle') + T('', 52 + i * 98, 146, sub, 'lb', 'middle') + G('f' + i, `<rect x="${18 + i * 98}" y="72" width="68" height="40" rx="4" class="${['c2', 'c0', 'cg'][i]}" opacity=".8"/>`);
+      const layer = (i, n, sub) => `<g class="${['Lb', 'Ls', 'Lg'][i]}">` + CYL(8 + i * 98, 34, 88, 100) + '</g>' + T('', 52 + i * 98, 30, n, ['tb', 'ts', 'tg'][i] + ' hd', 'middle') + T('', 52 + i * 98, 146, sub, 'lb', 'middle') + G('f' + i, `<rect x="${18 + i * 98}" y="62" width="68" height="56" rx="5" class="${['lvB', 'lvS', 'lvG'][i]}" opacity=".85"/>`);
       s += layer(0, 'BRONZE', 'raw files') + layer(1, 'SILVER', 'checked') + layer(2, 'GOLD', 'zone × day');
       s += arrow(96, 86, 104, 86) + arrow(194, 86, 202, 86);
       s += PAGE(304, 36, 90, 100) + T('', 312, 58, 'manifest', 'hd') + T('', 312, 80, '2024-01 ✓', 'lb') + G('m2', T('', 312, 100, '2024-02 ✓', 'ok')) + T('', 312, 124, 'written last', 'lb');
@@ -381,11 +385,11 @@
       s += G('salt', T('', 206, 172, 'salted: skewed zones split', 'lb'));
       return s;
     },
-    init: S => { [0, 1, 2].forEach(i => S('f' + i, { sx: 0 })); ['m2', 'q', 'salt'].forEach(k => S(k, { o: 0 })); },
+    init: S => { [0, 1, 2].forEach(i => S('f' + i, { sy: 0 })); ['m2', 'q', 'salt'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'One source month lands in bronze as delivered.', do: S => S('f0', { sx: 1 }) },
-      { cap: 'Silver applies an explicit schema; bad rows go to quarantine, not the bin.', do: S => { S('f1', { sx: 1 }); S('q', { o: 1 }); } },
-      { cap: 'Gold: trips and revenue per zone per day, salted because a few zones dominate.', do: S => { S('f2', { sx: 1 }); S('salt', { o: 1 }); } },
+      { cap: 'One source month lands in bronze as delivered.', do: S => S('f0', { sy: 1 }) },
+      { cap: 'Silver applies an explicit schema; bad rows go to quarantine, not the bin.', do: S => { S('f1', { sy: 1 }); S('q', { o: 1 }); } },
+      { cap: 'Gold: trips and revenue per zone per day, salted because a few zones dominate.', do: S => { S('f2', { sy: 1 }); S('salt', { o: 1 }); } },
       { cap: 'Only after gold is written does the manifest record the month.', final: true, do: S => S('m2', { o: 1 }) }
     ]
   };
@@ -505,11 +509,12 @@
     if (!hero) host.setAttribute('aria-hidden', 'true');
     const svg = host.querySelector('svg'), capB = host.querySelector('.bx-cap b'), capS = host.querySelector('.bx-cap span');
     const els = {}; svg.querySelectorAll('[data-k]').forEach(e => { els[e.dataset.k] = e; e._x = 0; e._y = 0; e._s = 1; const t = e.getAttribute('transform'); if (t) { const m = t.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/); if (m) { e._bx = +m[1]; e._by = +m[2]; e.removeAttribute('transform'); } } });
-    const apply = e => { const bx = e._bx || 0, by = e._by || 0; e.style.transform = `translate(${bx + e._x}px,${by + e._y}px)` + (e._sx != null ? ` scaleX(${e._sx})` : ''); };
+    const apply = e => { const bx = e._bx || 0, by = e._by || 0; e.style.transform = `translate(${bx + e._x}px,${by + e._y}px)` + (e._sx != null ? ` scaleX(${e._sx})` : '') + (e._sy != null ? ` scaleY(${e._sy})` : ''); };
     Object.values(els).forEach(e => { if (e._bx != null) apply(e); });
     const S = (k, o) => {
       const e = els[k]; if (!e) return;
       if (o.o != null) e.style.opacity = o.o;
+      if (o.sy != null) { e._sy = o.sy; e.style.transformOrigin = 'center bottom'; e.style.transformBox = 'fill-box'; apply(e); }
       if (o.x != null || o.y != null || o.sx != null) { if (o.x != null) e._x = o.x; if (o.y != null) e._y = o.y; if (o.sx != null) { e._sx = o.sx; e.style.transformOrigin = 'left center'; e.style.transformBox = 'fill-box'; } apply(e); }
       if (o.t != null) e.textContent = o.t;
       if (o.c) o.c.split(' ').forEach(c => { if (!c) return; const sign = c[0], name = c.slice(1); const tgt = e.tagName === 'g' ? e.querySelectorAll('text,rect,circle,path') : [e];
