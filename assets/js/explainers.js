@@ -41,7 +41,7 @@
 
   /* ---------- styles (own colours so it works on the home page and post pages) ---------- */
   const CSS = `
-.bx{--bx-a:#5ad7ff;--bx-ok:#4ade80;--bx-bad:#ff6b6b;--bx-warn:#ffb547;--bx-v:#8f8cff;--bx-t:#d7deea;--bx-d:#8a93a6;--bx-l:#2a3550;position:relative;display:grid;gap:10px}
+.bx{--bx-a:#5ad7ff;--bx-ok:#4ade80;--bx-bad:#ff6b6b;--bx-warn:#ffb547;--bx-v:#8f8cff;--bx-t:#d7deea;--bx-d:#8a93a6;--bx-l:#2a3550;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .bx svg{display:block;width:100%;height:auto;overflow:visible;font-family:"Geist Mono",ui-monospace,monospace}
 .bx svg [data-k]{transition:opacity .5s ease,transform .85s cubic-bezier(.2,.7,.1,1);transform-box:view-box}
 .bx.instant svg [data-k],.bx.instant svg [data-k] *{transition:none!important}
@@ -58,7 +58,7 @@
 .bx svg .cn{fill:#4a5672}.bx svg .c0{fill:#5ad7ff}.bx svg .c1{fill:#8f8cff}.bx svg .c2{fill:#ffb547}.bx svg .cg{fill:#4ade80}.bx svg .cr{fill:#ff6b6b}.bx svg .lvB{fill:#c8763a}.bx svg .lvS{fill:#b9c4d6}.bx svg .lvG{fill:#f2c14e}.bx svg rect.cr{fill:#ff6b6b}.bx svg .Lb .icc,.bx svg .Lb .ic{stroke:#c8763a;stroke-width:1.5}.bx svg .Ls .icc,.bx svg .Ls .ic{stroke:#b9c4d6;stroke-width:1.5}.bx svg .Lg .icc,.bx svg .Lg .ic{stroke:#f2c14e;stroke-width:1.5}
 .bx svg .ln{stroke:#3a4a6a;stroke-width:1.4;fill:none}.bx svg .lna{stroke:var(--bx-a);stroke-width:1.6;fill:none}.bx svg .lnb{stroke:var(--bx-bad);stroke-width:1.6;fill:none}.bx svg .lng{stroke:var(--bx-ok);stroke-width:1.6;fill:none}.bx svg .lnw{stroke:var(--bx-warn);stroke-width:1.6;fill:none}
 .bx svg .dash{stroke-dasharray:4 4}.bx svg .ah{fill:#5a6b8c}
-.bx svg .ic{fill:url(#bxgf);stroke:#40527a;stroke-width:1}.bx svg .icc{fill:url(#bxgc);stroke:#40527a;stroke-width:1}.bx svg .icl{fill:none;stroke:#5b6e96;stroke-width:1.1;stroke-linecap:round}.bx svg .bdg{font:600 8.5px "Geist Mono",monospace;fill:#07101e}
+.bx svg .ic{fill:url(#bxgf);stroke:#40527a;stroke-width:1}.bx svg .icc{fill:url(#bxgc);stroke:#40527a;stroke-width:1}.bx svg .icl{fill:none;stroke:#5b6e96;stroke-width:1.1;stroke-linecap:round}.bx svg .bdg{font:600 9.5px "Geist Mono",monospace;fill:#07101e}
 .bx svg .fdg{fill:rgba(74,222,128,.08);stroke:rgba(74,222,128,.6)}.bx svg .fdb{fill:rgba(255,107,107,.08);stroke:rgba(255,107,107,.6)}.bx svg .bkb{fill:url(#bxgf);stroke:#4a6190;stroke-width:1.1}.bx svg .bkg{fill:rgba(74,222,128,.08);stroke:rgba(74,222,128,.6);stroke-width:1.1}
 .bx svg .lens{fill:rgba(14,22,38,.92);stroke:#7a8db4;stroke-width:2.4}.bx svg .frm{fill:none;stroke:#7a8db4;stroke-width:2.4;stroke-linecap:round}.bx svg .hud{fill:#8affc1}.bx svg .tb{fill:#e0915a}.bx svg .ts{fill:#c9d3e3}.bx svg .tg{fill:#f2c14e}
 .bx svg .hx{display:none}.bx-hero svg .hx{display:inline}
@@ -77,7 +77,20 @@
 .bx-steps button[aria-current="step"]{color:var(--bx-t);border-color:var(--bx-l);background:rgba(255,255,255,.03)}
 .bx-steps button[aria-current="step"] i{color:var(--bx-a);border-color:rgba(90,215,255,.5)}
 .bx-steps button:focus-visible{outline:2px solid var(--bx-a);outline-offset:1px}
-.bx-svgwrap{transition:opacity .4s}.bx.fade .bx-svgwrap{opacity:0}
+.bx-svgwrap{position:relative;min-width:0;transition:opacity .4s}.bx.fade .bx-svgwrap{opacity:0}
+.bx-scroll{min-width:0}.bx-track{display:none}
+/* phones: the diagram keeps a readable minimum width and scrolls sideways inside its frame; the caption stays put.
+   Edge fades and a thin position bar show there is more; each step pans to what changed until the visitor scrolls. */
+@media (max-width:599px){
+.bx svg{min-width:var(--bx-minw,440px)}
+.bx-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.bx-scroll::-webkit-scrollbar{display:none}
+.bx-svgwrap[data-ov="r"] .bx-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.bx-svgwrap[data-ov="l"] .bx-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}
+.bx-svgwrap[data-ov="lr"] .bx-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.bx-svgwrap[data-ov] .bx-track{display:block;position:relative;height:3px;margin:8px auto 0;width:min(46%,140px);border-radius:3px;background:rgba(138,147,166,.18);overflow:hidden}
+.bx-thumb{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:rgba(90,215,255,.6)}
+}
 @media (prefers-reduced-motion:reduce){.bx svg [data-k],.bx svg .pop{transition:none!important;animation:none!important}}
 `;
   const addCSS = () => { if (document.getElementById('bx-css')) return; const s = document.createElement('style'); s.id = 'bx-css'; s.textContent = CSS; document.head.appendChild(s); };
@@ -96,11 +109,11 @@
       s += FLD(118, 24, 168, 68, 'ic') + T('', 128, 46, 'event_date=today/', 'lb');
       ['c0', 'c1', 'c2'].forEach((c, i) => { s += batch('o' + i, c).replace('<g ', `<g transform="translate(150 62)" `); });
       s += T('', 10, 60, 'batch', 'lb') + T('bn', 10, 76, '–', 'big');
-      s += T('', 300, 50, 'rows in', 'lb') + T('in1', 300, 68, '0', 'big') + T('', 352, 50, 'on disk', 'lb') + T('d1', 352, 68, '0', 'big');
+      s += T('', 292, 50, 'rows in', 'lb') + T('in1', 292, 68, '0', 'big') + T('', 350, 50, 'on disk', 'lb') + T('d1', 350, 68, '0', 'big');
       s += T('', 10, 120, 'AFTER · one folder per batch: batch=<id>/', 'hd ok');
       [0, 1, 2].forEach(i => { s += G('f' + i, FLD(118 + i * 58, 128, 54, 66, 'ic') + T('', 145 + i * 58, 150, `batch=${i}`, 'lb', 'middle')); });
       ['c0', 'c1', 'c2'].forEach((c, i) => { s += G('a' + i, chips(0, 0, 3, c, 9, 3)).replace('<g ', `<g transform="translate(${125 + i * 58} 166)" `); });
-      s += T('', 300, 152, 'rows in', 'lb') + T('in2', 300, 170, '0', 'big') + T('', 352, 152, 'on disk', 'lb') + T('d2', 352, 170, '0', 'big');
+      s += T('', 292, 152, 'rows in', 'lb') + T('in2', 292, 170, '0', 'big') + T('', 350, 152, 'on disk', 'lb') + T('d2', 350, 170, '0', 'big');
       s += G('crash', T('', 10, 160, '⚡ crash', 'warn') + T('', 10, 176, 'replay batch 2', 'lb'));
       s += T('real', 10, 212, 'The real job: 3,091 rows in, 926 left on disk.', 'lb hx');
       return s;
@@ -108,11 +121,11 @@
     h: 218,
     init: S => { ['o0', 'o1', 'o2', 'a0', 'a1', 'a2'].forEach(k => S(k, { o: 0, x: -40 })); S('crash', { o: 0 }); S('bn', { t: '–' }); ['in1', 'd1', 'in2', 'd2'].forEach(k => S(k, { t: '0', c: '-bad -ok' })); },
     steps: [
-      { cap: 'Batch 0 arrives with 3 rows. Both sinks write it.', do: S => { S('bn', { t: '0' }); S('o0', { o: 1, x: 0 }); S('a0', { o: 1, x: 0 }); S('in1', { t: '3' }); S('d1', { t: '3' }); S('in2', { t: '3' }); S('d2', { t: '3' }); } },
-      { cap: 'Batch 1: BEFORE overwrites today’s folder and batch 0 is gone.', do: S => { S('bn', { t: '1' }); S('o0', { o: 0, y: 10 }); S('o1', { o: 1, x: 0 }); S('a1', { o: 1, x: 0 }); S('in1', { t: '6' }); S('d1', { t: '3', c: '+bad' }); S('in2', { t: '6' }); S('d2', { t: '6' }); } },
-      { cap: 'Batch 2: BEFORE keeps only the last batch. 9 rows in, 3 on disk.', key: true, do: S => { S('bn', { t: '2' }); S('o1', { o: 0, y: 10 }); S('o2', { o: 1, x: 0 }); S('a2', { o: 1, x: 0 }); S('in1', { t: '9' }); S('d1', { t: '3' }); S('in2', { t: '9' }); S('d2', { t: '9' }); } },
-      { cap: 'Crash: batch 2 replays. AFTER rewrites batch=2/ and nothing else.', do: S => { S('crash', { o: 1 }); S('f2', { c: '+pop' }); S('a2', { c: '+pop' }); } },
-      { cap: 'Same batch written twice, same data on disk: 9 in, 9 on disk.', final: true, do: S => { S('d2', { c: '+ok' }); S('f2', { c: '-pop' }); S('a2', { c: '-pop' }); } }
+      { f: [110, 290], cap: 'Batch 0 arrives with 3 rows. Both sinks write it.', do: S => { S('bn', { t: '0' }); S('o0', { o: 1, x: 0 }); S('a0', { o: 1, x: 0 }); S('in1', { t: '3' }); S('d1', { t: '3' }); S('in2', { t: '3' }); S('d2', { t: '3' }); } },
+      { f: [170, 400], cap: 'Batch 1: BEFORE overwrites today’s folder and batch 0 is gone.', do: S => { S('bn', { t: '1' }); S('o0', { o: 0, y: 10 }); S('o1', { o: 1, x: 0 }); S('a1', { o: 1, x: 0 }); S('in1', { t: '6' }); S('d1', { t: '3', c: '+bad' }); S('in2', { t: '6' }); S('d2', { t: '6' }); } },
+      { f: [170, 400], cap: 'Batch 2: BEFORE keeps only the last batch. 9 rows in, 3 on disk.', key: true, do: S => { S('bn', { t: '2' }); S('o1', { o: 0, y: 10 }); S('o2', { o: 1, x: 0 }); S('a2', { o: 1, x: 0 }); S('in1', { t: '9' }); S('d1', { t: '3' }); S('in2', { t: '9' }); S('d2', { t: '9' }); } },
+      { f: [10, 240], cap: 'Crash: batch 2 replays. AFTER rewrites batch=2/ and nothing else.', do: S => { S('crash', { o: 1 }); S('f2', { c: '+pop' }); S('a2', { c: '+pop' }); } },
+      { f: [200, 390], cap: 'Same batch written twice, same data on disk: 9 in, 9 on disk.', final: true, do: S => { S('d2', { c: '+ok' }); S('f2', { c: '-pop' }); S('a2', { c: '-pop' }); } }
     ]
   };
 
@@ -148,11 +161,11 @@
     },
     init: S => { ['u', 's'].forEach(p => { [0, 1, 2].forEach(i => S(p + 'b' + i, { c: '-cr', sy: 0 })); S(p + 'm', { o: 0 }); }); ['ucr', 'scr', 'skip', 'tmp', 'again'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'Loading month 2024-03: bronze, then silver fill up.', do: S => { ['u', 's'].forEach(p => { S(p + 'b0', { sy: 1 }); S(p + 'b1', { sy: 1 }); }); } },
-      { cap: 'UNSAFE marks 2024-03 done in the manifest before gold is written. Gold starts filling.', do: S => { S('um', { o: 1 }); S('ub2', { sy: .45 }); S('sb2', { sy: .45 }); } },
-      { cap: 'The job crashes halfway through the gold write.', key: true, do: S => { S('ucr', { o: 1 }); S('scr', { o: 1 }); S('ub2', { c: '+cr' }); S('sb2', { c: '+cr' }); } },
-      { cap: 'Rerun: UNSAFE trusts the manifest and skips the month, so gold keeps a hole. SAFE never recorded it, so it loads it again.', key: true, do: S => { S('skip', { o: 1 }); S('scr', { o: 0 }); S('again', { o: 1 }); S('sb2', { c: '-cr', sy: 1 }); } },
-      { cap: 'SAFE writes manifest.tmp, then renames it: 2024-03 is recorded last.', final: true, do: S => { S('tmp', { o: 1 }); setTimeout(() => S('sm', { o: 1 }), reduce ? 0 : 1100); } }
+      { f: [10, 190], cap: 'Loading month 2024-03: bronze, then silver fill up.', do: S => { ['u', 's'].forEach(p => { S(p + 'b0', { sy: 1 }); S(p + 'b1', { sy: 1 }); }); } },
+      { f: [130, 394], cap: 'UNSAFE marks 2024-03 done in the manifest before gold is written. Gold starts filling.', do: S => { S('um', { o: 1 }); S('ub2', { sy: .45 }); S('sb2', { sy: .45 }); } },
+      { f: [130, 260], cap: 'The job crashes halfway through the gold write.', key: true, do: S => { S('ucr', { o: 1 }); S('scr', { o: 1 }); S('ub2', { c: '+cr' }); S('sb2', { c: '+cr' }); } },
+      { f: [0, 240], cap: 'Rerun: UNSAFE trusts the manifest and skips the month, so gold keeps a hole. SAFE never recorded it, so it loads it again.', key: true, do: S => { S('skip', { o: 1 }); S('scr', { o: 0 }); S('again', { o: 1 }); S('sb2', { c: '-cr', sy: 1 }); } },
+      { f: [238, 394], cap: 'SAFE writes manifest.tmp, then renames it: 2024-03 is recorded last.', final: true, do: S => { S('tmp', { o: 1 }); S.after(reduce ? 0 : 1100, () => S('sm', { o: 1 })); } }
     ]
   };
 
@@ -166,27 +179,27 @@
       const cx = i => 96 + i * 50;
       s += T('', 10, 44, 'warehouse', 'lb') + T('', 10, 56, 'fct_orders', 'lb');
       s += T('', 10, 124, 'source', 'lb') + T('', 10, 136, 'orders', 'lb');
-      // the 3-day lookback window sits behind Tue–Sat
-      s += G('lb', `<rect x="${cx(1) - 25}" y="20" width="250" height="132" rx="10" fill="rgba(90,215,255,.07)" stroke="rgba(90,215,255,.55)" stroke-dasharray="4 4"/>` + `<path d="M${cx(1) - 20} 158 v6 h240 v-6" class="lna"/>` + T('', cx(3) + 25, 180, 'lookback: last 3 days (Tue–Sat)', 'a', 'middle'));
+      // the 3-day lookback window sits behind Thu–Sat
+      s += G('lb', `<rect x="${cx(3) - 25}" y="20" width="150" height="132" rx="10" fill="rgba(90,215,255,.07)" stroke="rgba(90,215,255,.55)" stroke-dasharray="4 4"/>` + `<path d="M${cx(3) - 20} 158 v6 h140 v-6" class="lna"/>` + T('', cx(4), 180, 'lookback: 3 days (Thu–Sat)', 'a', 'middle'));
       const tile = (x, y) => `<g filter="url(#bxsh)"><rect x="${x}" y="${y}" width="40" height="40" rx="6" class="ic"/></g><path d="M${x + 6} ${y} v-3 M${x + 34} ${y} v-3" stroke="#5b6e96" stroke-width="2" stroke-linecap="round"/><rect x="${x}" y="${y}" width="40" height="9" rx="4" fill="rgba(255,107,107,.35)"/>`;
       days.forEach((d, i) => { s += T('', cx(i), 14, d, 'lb', 'middle') + tile(cx(i) - 20, 26) + tile(cx(i) - 20, 106); });
       [0, 1, 2, 3, 4].forEach(i => { s += G('w' + i, chips(cx(i) - 13, 46, 2, 'c0')); });
       s += G('w5', chips(cx(5) - 13, 46, 2, 'c0'));
       [0, 1, 2, 3, 4, 5].forEach(i => { s += G('s' + i, chips(cx(i) - 13, 126, 2, 'cn')); });
-      s += G('late', `<rect x="${cx(3) - 5}" y="136" width="11" height="8" rx="2" class="c2"/>` + ENV(cx(3) - 52, 88) + CLK(cx(3) + 46, 93, 6) + T('', cx(3), 97, 'late order', 'warn', 'middle'));
+      s += G('late', `<rect x="${cx(3) - 5}" y="136" width="11" height="8" rx="2" class="c2"/>`) + G('lateL', ENV(cx(3) - 52, 88) + CLK(cx(3) + 46, 93, 6) + T('', cx(3), 97, 'late order', 'warn', 'middle'));
       s += G('lateUp', `<rect x="${cx(3) - 5}" y="58" width="11" height="8" rx="2" class="c2"/>`);
       s += G('miss', T('', cx(3), 182, 'missed for good', 'bad', 'middle'));
       s += G('hw', `<rect x="${cx(5) - 25}" y="100" width="50" height="52" rx="8" class="frb"/>` + T('', cx(5), 168, 'only > Fri', 'bad', 'middle'));
       s += G('one', T('', 96 + 2.5 * 50, 204, 'delete+insert on order_id → one row per order', 'ok', 'middle'));
       return s;
     },
-    init: S => { S('w5', { o: 0 }); ['late', 'lateUp', 'miss', 'hw', 'lb', 'one'].forEach(k => S(k, { o: 0 })); S('lateUp', { y: 70 }); S('lb', { x: 0 }); },
+    init: S => { S('w5', { o: 0 }); ['late', 'lateL', 'lateUp', 'miss', 'hw', 'lb', 'one'].forEach(k => S(k, { o: 0 })); S('lateUp', { y: 70 }); S('lb', { x: 0 }); },
     steps: [
-      { cap: 'The warehouse has orders up to Friday.', do: () => { } },
-      { cap: 'A late order for Thursday shows up with Saturday’s orders.', do: S => S('late', { o: 1 }) },
-      { cap: 'Strict high-water mark: only dates after Friday are read. Thursday’s late order is missed.', key: true, do: S => { S('hw', { o: 1 }); S('w5', { o: 1 }); S('miss', { o: 1 }); } },
-      { cap: 'With a 3-day lookback, each run re-reads Tue–Sat and the late order gets in.', key: true, do: S => { S('hw', { o: 0 }); S('miss', { o: 0 }); S('lb', { o: 1 }); S('lateUp', { o: 1, y: 0 }); S('late', { o: .25 }); } },
-      { cap: 'Re-read orders replace their rows (delete+insert on order_id), so nothing is duplicated.', final: true, do: S => { S('one', { o: 1 }); [1, 2, 3, 4].forEach(i => S('w' + i, { c: '+pop' })); } }
+      { f: [0, 230], cap: 'The warehouse has orders up to Friday.', do: () => { } },
+      { f: [190, 300], cap: 'A late order for Thursday shows up with Saturday’s orders.', do: S => { S('late', { o: 1 }); S('lateL', { o: 1 }); } },
+      { f: [190, 380], cap: 'Strict high-water mark: only dates after Friday are read. Thursday’s late order is missed.', key: true, do: S => { S('hw', { o: 1 }); S('w5', { o: 1 }); S('miss', { o: 1 }); } },
+      { f: [221, 371], cap: 'With a 3-day lookback, each run re-reads Thu–Sat and the late order gets in.', key: true, do: S => { S('hw', { o: 0 }); S('miss', { o: 0 }); S('lb', { o: 1 }); S('lateUp', { o: 1, y: 0 }); S('lateL', { o: 0 }); } },
+      { f: [221, 371], cap: 'Re-read orders replace their rows (delete+insert on order_id), so nothing is duplicated.', final: true, do: S => { S('one', { o: 1 }); [3, 4, 5].forEach(i => S('w' + i, { c: '+pop' })); } }
     ]
   };
 
@@ -196,22 +209,22 @@
     h: 206,
     svg: () => {
       let s = DEFS;
-      s += G('req', PAGE(6, 74, 150, 56, 'ic') + `<rect x="6" y="74" width="4" height="56" rx="2" fill="#ffb547"/>` + T('', 18, 93, 'request', 'lb') + T('', 18, 112, 'force_destroy = true', 'warn'));
+      s += G('req', PAGE(6, 74, 160, 56, 'ic') + `<rect x="6" y="74" width="4" height="56" rx="2" fill="#ffb547"/>` + T('', 18, 93, 'request', 'lb') + T('', 18, 112, 'force_destroy = true', 'warn'));
       const env = (y, name, k) => `<g filter="url(#bxsh)">${R(236, y, 158, 62, 'ic')}</g>` + STK(358, y + 12, name === 'prod' ? '#4ade80' : '#ffb547') + T('', 246, y + 18, name, 'hd') + T('', 246, y + 36, 'effective', 'lb') + T(k, 246, y + 54, '–', 'big');
       s += env(14, 'dev', 'dv') + env(126, 'prod', 'pv');
-      s += `<path d="M156 102 C 190 102, 196 45, 234 45" class="ln"/><path d="M156 102 C 190 102, 196 157, 234 157" class="ln"/>`;
-      s += G('pk1', `<circle cx="160" cy="102" r="5" class="c2"/>`) + G('pk2', `<circle cx="160" cy="102" r="5" class="c2"/>`);
+      s += `<path d="M166 102 C 196 102, 200 45, 234 45" class="ln"/><path d="M166 102 C 196 102, 200 157, 234 157" class="ln"/>`;
+      s += G('pk1', `<circle cx="168" cy="102" r="5" class="c2"/>`) + G('pk2', `<circle cx="168" cy="102" r="5" class="c2"/>`);
       s += G('shield', `<path d="M200 128 l16 -7 l16 7 v10 c0 10 -7 16 -16 19 c-9 -3 -16 -9 -16 -19z" class="frg" filter="url(#bxsh)"/>` + LOCK(208, 128));
-      s += G('test', R(6, 150, 196, 46, 'frg') + CHK(20, 173) + T('', 34, 167, 'terraform test · mocked plan', 'lb') + T('', 34, 185, 'prod + true → false', 'ok'));
+      s += G('test', R(6, 150, 184, 46, 'frg') + CHK(20, 173) + T('', 34, 167, 'terraform test, mocked', 'lb') + T('', 34, 185, 'prod + true → false', 'ok'));
       return s;
     },
     init: S => { S('req', { o: 0 }); S('pk1', { o: 0, x: 0, y: 0 }); S('pk2', { o: 0, x: 0, y: 0 }); S('shield', { o: 0 }); S('test', { o: 0 }); S('dv', { t: '–', c: '-warn' }); S('pv', { t: '–', c: '-ok' }); },
     steps: [
-      { cap: 'The caller asks for force_destroy = true.', do: S => S('req', { o: 1 }) },
-      { cap: 'Dev: the request is used as given, so dev gets true.', do: S => { S('pk1', { o: 1, x: 70, y: -57 }); S('dv', { t: 'true', c: '+warn' }); } },
-      { cap: 'Prod: the guardrail turns it into false. The environment decides.', key: true, do: S => { S('shield', { o: 1 }); S('pk2', { o: 1, x: 40, y: 40 }); S('pv', { t: 'false', c: '+ok' }); } },
-      { cap: 'A test plans prod with force_destroy = true on purpose.', do: S => S('test', { o: 1 }) },
-      { cap: 'It passes at plan time with a mocked provider. No AWS needed.', final: true, do: S => S('test', { c: '+pop' }) }
+      { f: [0, 170], cap: 'The caller asks for force_destroy = true.', do: S => S('req', { o: 1 }) },
+      { f: [150, 394], cap: 'Dev: the request is used as given, so dev gets true.', do: S => { S('pk1', { o: 1, x: 62, y: -57 }); S('dv', { t: 'true', c: '+warn' }); } },
+      { f: [190, 394], cap: 'Prod: the guardrail turns it into false. The environment decides.', key: true, do: S => { S('shield', { o: 1 }); S('pk2', { o: 1, x: 32, y: 40 }); S('pv', { t: 'false', c: '+ok' }); } },
+      { f: [0, 200], cap: 'A test plans prod with force_destroy = true on purpose.', do: S => S('test', { o: 1 }) },
+      { f: [0, 200], cap: 'It passes at plan time with a mocked provider. No AWS needed.', final: true, do: S => S('test', { c: '+pop' }) }
     ]
   };
 
@@ -221,23 +234,23 @@
     label: 'Two editors load version 12 of a roster. A saves and the server moves to 13. B saves with version 12 and gets 409 Conflict instead of silently overwriting; B then loads the latest version.',
     svg: () => {
       let s = DEFS;
-      const ed = (k, y, name) => `<g filter="url(#bxsh)">${R(10, y, 130, 64, 'ic')}</g>` + AV(32, y + 22, 12, k === 'A' ? '#5ad7ff' : '#8f8cff') + T('', 52, y + 26, name, 'hd') + T(k + 'v', 20, y + 52, '–', 'big') + G(k + 's', T('', 70, y + 52, '', 'lb'));
+      const ed = (k, y, name) => `<g filter="url(#bxsh)">${R(10, y, 130, 64, 'ic')}</g>` + AV(32, y + 22, 12, k === 'A' ? '#5ad7ff' : '#8f8cff') + T('', 52, y + 26, name, 'hd') + T(k + 'v', 20, y + 52, '–', 'big') + T(k + 's', 64, y + 52, '', 'lb');
       s += ed('A', 14, 'EDITOR A') + ed('B', 128, 'EDITOR B');
-      s += `<g filter="url(#bxsh)">${R(250, 60, 140, 76, 'fr2')}</g>` + [0, 1, 2].map(i => `<rect x="366" y="${110 + i * 7}" width="20" height="5" rx="1.5" class="icc"/><circle cx="383" cy="${112.5 + i * 7}" r="1.2" class="ok"/>`).join('') + T('', 260, 78, 'SERVER · roster', 'hd') + T('sv', 260, 102, 'version 12', 'big') + G('svs', T('', 260, 124, 'compares versions', 'lb'));
-      s += `<path d="M140 46 L250 86" class="ln dash"/><path d="M140 160 L250 112" class="ln dash"/>`;
-      s += G('pa', `<rect x="146" y="38" width="38" height="16" rx="4" class="c0"/>` + T('', 150, 50, 'v12', '', ''));
-      s += G('pb', `<rect x="146" y="152" width="38" height="16" rx="4" class="c1"/>` + T('', 150, 164, 'v12', '', ''));
-      s += G('c409', R(250, 146, 140, 26, 'frb', 6) + T('', 260, 163, '409 · not written', 'bad'));
+      s += `<g filter="url(#bxsh)">${R(244, 60, 148, 76, 'fr2')}</g>` + [0, 1, 2].map(i => `<rect x="366" y="${110 + i * 7}" width="20" height="5" rx="1.5" class="icc"/><circle cx="383" cy="${112.5 + i * 7}" r="1.2" class="ok"/>`).join('') + T('', 254, 78, 'SERVER · roster', 'hd') + T('sv', 254, 102, 'version 12', 'big') + G('svs', T('', 254, 124, 'checks versions', 'lb'));
+      s += `<path d="M140 46 L244 86" class="ln dash"/><path d="M140 160 L244 112" class="ln dash"/>`;
+      s += G('pa', `<rect x="146" y="38" width="38" height="16" rx="4" class="c0"/>` + T('', 165, 49.5, 'v12', 'bdg', 'middle'));
+      s += G('pb', `<rect x="146" y="152" width="38" height="16" rx="4" class="c1"/>` + T('', 165, 163.5, 'v12', 'bdg', 'middle'));
+      s += G('c409', R(244, 146, 148, 26, 'frb', 6) + T('', 254, 163, '409 · not written', 'bad'));
       s += G('opts', T('', 10, 210, 'B: load latest · overwrite only if chosen', 'a'));
       return s;
     },
     init: S => { S('Av', { t: '–' }); S('Bv', { t: '–' }); S('sv', { t: 'version 12', c: '-ok' }); ['pa', 'pb', 'c409', 'opts'].forEach(k => S(k, { o: 0, x: 0, y: 0 })); S('As', { t: '' }); S('Bs', { t: '' }); S('Bv', { c: '-bad' }); },
     steps: [
-      { cap: 'A and B both load version 12 of the roster.', do: S => { S('Av', { t: 'v12' }); S('Bv', { t: 'v12' }); } },
-      { cap: 'A saves first. Versions match, so the server writes and moves to 13.', do: S => { S('pa', { o: 1, x: 58, y: 22 }); S('sv', { t: 'version 13', c: '+ok' }); S('As', { t: 'saved ✓' }); } },
-      { cap: 'B saves too, still sending version 12.', do: S => { S('pa', { o: 0 }); S('pb', { o: 1, x: 58, y: -26 }); } },
-      { cap: '12 ≠ 13: the server answers 409 Conflict and writes nothing.', key: true, do: S => { S('pb', { o: 0, x: 0, y: 0 }); S('c409', { o: 1 }); S('Bs', { t: 'newer version exists' }); S('Bv', { c: '+bad' }); } },
-      { cap: 'B sees what changed and loads the latest. Overwriting needs an explicit choice.', final: true, do: S => { S('opts', { o: 1 }); S('Bv', { t: 'v13', c: '-bad' }); } }
+      { f: [10, 140], cap: 'A and B both load version 12 of the roster.', do: S => { S('Av', { t: 'v12' }); S('Bv', { t: 'v12' }); } },
+      { f: [140, 392], cap: 'A saves first. Versions match, so the server writes and moves to 13.', do: S => { S('pa', { o: 1, x: 58, y: 22 }); S('sv', { t: 'version 13', c: '+ok' }); S.after(reduce ? 0 : 700, () => { S('Av', { t: 'v13' }); S('As', { t: 'saved ✓' }); }); } },
+      { f: [140, 392], cap: 'B saves too, still sending version 12.', do: S => { S('pa', { o: 0 }); S('pb', { o: 1, x: 58, y: -26 }); } },
+      { f: [244, 392], cap: '12 ≠ 13: the server answers 409 Conflict and writes nothing.', key: true, do: S => { S('pb', { o: 0, x: 0, y: 0 }); S('c409', { o: 1 }); S('Bs', { t: 'out of date' }); S('Bv', { c: '+bad' }); } },
+      { f: [0, 240], cap: 'B sees what changed and loads the latest. Overwriting needs an explicit choice.', final: true, do: S => { S('opts', { o: 1 }); S('Bv', { t: 'v13', c: '-bad' }); S('Bs', { t: 'reloaded' }); } }
     ]
   };
 
@@ -257,16 +270,16 @@
       s += G('rl', CLK(xm(-4) - 114, ym(110) + 18, 6, '#8a93a6') + T('', xm(-4) - 6, ym(110) + 22, '110 · 4 min old', 'lb', 'end'));
       s += G('p1', `<path d="M${xm(-4)} ${ym(110)} L${xm(16)} ${ym(70)}" class="lnw dash"/>` + T('', 250, 40, 'from the reading time:', 'lb') + T('', 250, 56, 'LOW in ~20 min', 'warn'));
       s += G('p2', `<path d="M${xm(0)} ${ym(102)} L${xm(16)} ${ym(70)}" class="lng"/><circle cx="${xm(16)}" cy="${ym(70)}" r="4" class="cg"/>` + BELL(xm(16), ym(70) - 22) + T('', 250, 84, 'from now:', 'lb') + T('', 250, 100, 'LOW in ~16 min', 'ok'));
-      s += G('stale', `<g filter="url(#bxsh)">${R(236, 26, 162, 78, 'ic', 8)}</g>` + CLK(254, 48, 8, '#8a93a6') + T('', 270, 45, 'last reading', 'lb') + T('', 270, 60, '15 min old', 'lb') + `<rect x="246" y="74" width="110" height="20" rx="10" fill="rgba(138,147,166,.18)" stroke="#5b6e96"/>` + T('', 301, 88, 'no fresh data', 'dim', 'middle'));
+      s += G('stale', `<g filter="url(#bxsh)">${R(248, 32, 150, 78, 'ic', 8)}</g>` + CLK(266, 54, 8, '#8a93a6') + T('', 282, 51, 'last reading', 'lb') + T('', 282, 66, '15 min old', 'lb') + `<rect x="258" y="80" width="110" height="20" rx="10" fill="rgba(138,147,166,.18)" stroke="#5b6e96"/>` + T('', 313, 94, 'no fresh data', 'dim', 'middle'));
       return s;
     },
     init: S => { [0, 1, 2, 3].forEach(i => S('r' + i, { o: 0 })); ['rl', 'p1', 'p2', 'stale'].forEach(k => S(k, { o: 0 })); S('now', { x: 0 }); },
     steps: [
-      { cap: 'Readings fall 2 mg/dL a minute. The newest is 110, from 4 minutes ago.', do: S => { [0, 1, 2, 3].forEach(i => S('r' + i, { o: 1 })); S('rl', { o: 1 }); } },
-      { cap: 'Projected from the reading time, it says LOW in ~20 min: 4 minutes late.', do: S => S('p1', { o: 1 }) },
-      { cap: 'Projected from now, the same readings say LOW in ~16 min.', key: true, do: S => { S('p1', { o: .35 }); S('p2', { o: 1 }); } },
-      { cap: 'No new reading arrives. At 15 minutes old, the data counts as stale.', do: S => { S('now', { x: 11 * 6.4 }); [0, 1, 2, 3].forEach(i => S('r' + i, { o: .3 })); S('rl', { o: .3 }); S('p1', { o: 0 }); S('p2', { o: 0 }); } },
-      { cap: 'Stale data: it shows no warning rather than a confident guess.', final: true, do: S => S('stale', { o: 1 }) }
+      { f: [20, 180], cap: 'Readings fall 2 mg/dL a minute. The newest is 110, from 4 minutes ago.', do: S => { [0, 1, 2, 3].forEach(i => S('r' + i, { o: 1 })); S('rl', { o: 1 }); } },
+      { f: [170, 400], cap: 'Projected from the reading time, it says LOW in ~20 min: 4 minutes late.', do: S => S('p1', { o: 1 }) },
+      { f: [170, 400], cap: 'Projected from now, the same readings say LOW in ~16 min.', key: true, do: S => { S('p1', { o: .35 }); S('p2', { o: 1 }); } },
+      { f: [130, 330], cap: 'No new reading arrives. At 15 minutes old, the data counts as stale.', do: S => { S('now', { x: 11 * 6.4 }); [0, 1, 2, 3].forEach(i => S('r' + i, { o: .3 })); S('rl', { o: .3 }); S('p1', { o: 0 }); S('p2', { o: 0 }); } },
+      { f: [240, 400], cap: 'Stale data: it shows no warning rather than a confident guess.', final: true, do: S => S('stale', { o: 1 }) }
     ]
   };
 
@@ -278,7 +291,7 @@
       let s = DEFS;
       const file = (k, y, n, sub) => G(k, DOC(14, y, n.split('.').pop() === 'vcf' ? '.vcf' : '.' + n.split('.').pop(), { vcf: 'c0', csv: 'cg', ics: 'c2' }[n.split('.').pop()]) + T('', 50, y + 17, n, '') + T('', 50, y + 33, sub, 'lb'));
       s += file('f0', 8, 'card.vcf', 'vCard 2.1') + file('f1', 56, 'contacts.csv', 'Google, LinkedIn') + file('f2', 104, 'invite.ics', 'meeting invite');
-      s += arrow(152, 29, 166, 70) + arrow(152, 77, 166, 77) + arrow(152, 125, 166, 84);
+      s += arrow(158, 29, 166, 66) + arrow(158, 77, 166, 77) + arrow(158, 125, 166, 88);
       s += R(168, 54, 64, 46, 'fr2') + T('', 200, 74, 'one', 'lb', 'middle') + T('', 200, 89, 'schema', 'lb', 'middle');
       s += G('note', R(8, 160, 224, 44, 'frw', 7) + T('n1', 18, 177, '', 'lb') + T('n2', 18, 195, '', 'warn'));
       s += arrow(234, 77, 254, 77);
@@ -290,11 +303,11 @@
     },
     init: S => { ['f0', 'f1', 'f2', 'note', 'card', 'drop'].forEach(k => S(k, { o: 0 })); S('ph', { o: 0, y: -50 }); S('em', { o: 0, y: -50 }); S('n1', { t: '' }); S('n2', { t: '', c: '-ok +warn' }); },
     steps: [
-      { cap: 'Three exports describe the same person, each in its own format.', do: S => ['f0', 'f1', 'f2'].forEach(k => S(k, { o: 1 })) },
-      { cap: 'vCard 2.1 uses quoted-printable: Jos=C3=A9 is decoded to José.', key: true, do: S => { S('note', { o: 1 }); S('n1', { t: 'Jos=C3=A9 Garc=C3=ADa' }); S('n2', { t: '→ José García', c: '-warn +ok' }); } },
-      { cap: 'CSV headers are matched against aliases, so every export fills the same field.', do: S => { S('n1', { t: '“Organization 1 - Name”' }); S('n2', { t: '→ company field' }); } },
-      { cap: 'Phone numbers and emails are dropped on purpose.', key: true, do: S => { S('card', { o: 1 }); S('ph', { o: 1, y: 0 }); S('em', { o: 1, y: 0 }); S('drop', { o: 1 }); } },
-      { cap: 'One small record: name, role, company and notes.', final: true, do: S => { S('ph', { o: 0, y: 24 }); S('em', { o: 0, y: 24 }); S('drop', { o: .7 }); S('card', { c: '+pop' }); } }
+      { f: [0, 232], cap: 'Three exports describe the same person, each in its own format.', do: S => ['f0', 'f1', 'f2'].forEach(k => S(k, { o: 1 })) },
+      { f: [0, 232], cap: 'vCard 2.1 uses quoted-printable: Jos=C3=A9 is decoded to José.', key: true, do: S => { S('note', { o: 1 }); S('n1', { t: 'Jos=C3=A9 Garc=C3=ADa' }); S('n2', { t: '→ José García', c: '-warn +ok' }); } },
+      { f: [0, 232], cap: 'CSV headers are matched against aliases, so every export fills the same field.', do: S => { S('n1', { t: '“Organization 1 - Name”' }); S('n2', { t: '→ company field' }); } },
+      { f: [234, 400], cap: 'Phone numbers and emails are dropped on purpose.', key: true, do: S => { S('card', { o: 1 }); S('ph', { o: 1, y: 0 }); S('em', { o: 1, y: 0 }); S('drop', { o: 1 }); } },
+      { f: [234, 400], cap: 'One small record: name, role, company and notes.', final: true, do: S => { S('ph', { o: 0, y: 24 }); S('em', { o: 0, y: 24 }); S('drop', { o: 0 }); S('card', { c: '+pop' }); } }
     ]
   };
 
@@ -338,9 +351,9 @@
     },
     init: S => { for (let i = 0; i < 58; i++) S('d' + i, { o: 0 }); },
     steps: [
-      { cap: 'A live site people use: rosters, applications, rankings and voting.', do: S => { for (let i = 0; i < 10; i++) S('d' + i, { o: 1 }); } },
-      { cap: '1,719 visits and 5,968 page views so far, from more and more places.', do: S => { for (let i = 10; i < 34; i++) S('d' + i, { o: 1 }); } },
-      { cap: 'Visitors from 58 countries.', final: true, do: S => { for (let i = 34; i < 58; i++) S('d' + i, { o: 1 }); } }
+      { f: [80, 320], cap: 'A live site people use: rosters, applications, rankings and voting.', do: S => { for (let i = 0; i < 10; i++) S('d' + i, { o: 1 }); } },
+      { f: [80, 320], cap: '1,719 visits and 5,968 page views, from 58 countries.', do: S => { for (let i = 10; i < 34; i++) S('d' + i, { o: 1 }); } },
+      { f: [80, 320], cap: 'Visitors from 58 countries.', final: true, do: S => { for (let i = 34; i < 58; i++) S('d' + i, { o: 1 }); } }
     ]
   };
 
@@ -355,18 +368,18 @@
       s += FLD(300, 6, 96, 70, 'fdg') + T('', 310, 30, 'events/', 'ok') + T('bid', 310, 46, 'batch=12/', 'lb');
       s += FLD(300, 110, 96, 70, 'fdb') + T('', 308, 134, 'dead_letter/', 'bad') + T('', 308, 150, 'rejected_by', 'lb');
       s += arrow(100, 96, 140, 96) + arrow(266, 84, 298, 44) + arrow(266, 110, 298, 140);
-      const ev = (k, cls, lbl) => G(k, `<rect x="26" y="134" width="30" height="16" rx="4" class="${cls}"/>` + T('', 41, 146, lbl, '', 'middle'));
+      const ev = (k, cls, lbl) => G(k, `<rect x="26" y="134" width="30" height="16" rx="4" class="${cls}"/>` + T('', 41, 145.5, lbl, 'bdg', 'middle'));
       s += ev('e0', 'c0', 'ok') + ev('e1', 'c1', 'dup') + ev('e2', 'cr', 'bad') + ev('e3', 'c2', 'late');
-      s += G('t1', T('', 8, 200, 'same event_id → dropped', 'v')) + G('t2', T('', 8, 200, 'missing event_time → dead letter', 'bad')) + G('t3', T('', 8, 200, '6 min late, inside the watermark', 'warn')) + G('t4', T('', 8, 200, 'replay rewrites batch=12/ only', 'ok'));
+      s += G('t1', T('', 8, 200, 'same event_id → dropped', 'v')) + G('t2', T('', 396, 200, 'missing event_time → dead letter', 'bad', 'end')) + G('t3', T('', 396, 200, '6 min late, inside the watermark', 'warn', 'end')) + G('t4', T('', 396, 200, 'replay rewrites batch=12/ only', 'ok', 'end'));
       return s;
     },
     init: S => { ['e0', 'e1', 'e2', 'e3'].forEach(k => S(k, { o: 0, x: 0, y: 0 })); ['t1', 't2', 't3', 't4'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'Web events arrive from the weblog.events topic.', do: S => { S('e0', { o: 1, x: 284, y: -82 }); } },
-      { cap: 'A duplicate (same event_id) is dropped by the dedupe step.', do: S => { S('e1', { o: 1, x: 80, y: -68 }); S('t1', { o: 1 }); setTimeout(() => S('e1', { o: 0 }), reduce ? 0 : 1000); } },
-      { cap: 'A broken event goes to dead_letter/ with the reason, never dropped.', key: true, do: S => { S('t1', { o: 0 }); S('e2', { o: 1, x: 330, y: 22 }); S('t2', { o: 1 }); } },
-      { cap: 'A late event still counts if it is inside the 10-minute watermark.', do: S => { S('t2', { o: 0 }); S('e3', { o: 1, x: 328, y: -82 }); S('t3', { o: 1 }); } },
-      { cap: 'Each micro-batch lands in its own batch=<id>/ folder, so a replay is safe.', final: true, do: S => { S('t3', { o: 0 }); S('t4', { o: 1 }); S('bid', { c: '+pop' }); } }
+      { f: [266, 400], cap: 'Web events arrive from the weblog.events topic.', do: S => { S('e0', { o: 1, x: 284, y: -82 }); } },
+      { f: [0, 240], cap: 'A duplicate (same event_id) is dropped by the dedupe step.', do: S => { S('e1', { o: 1, x: 80, y: -68 }); S('t1', { o: 1 }); S.after(reduce ? 0 : 1000, () => S('e1', { o: 0 })); } },
+      { f: [266, 400], cap: 'A broken event goes to dead_letter/ with the reason, never dropped.', key: true, do: S => { S('t1', { o: 0 }); S('e2', { o: 1, x: 330, y: 22 }); S('t2', { o: 1 }); } },
+      { f: [266, 400], cap: 'A late event still counts if it is inside the 10-minute watermark.', do: S => { S('t2', { o: 0 }); S('e3', { o: 1, x: 328, y: -82 }); S('t3', { o: 1 }); } },
+      { f: [150, 400], cap: 'Each micro-batch lands in its own batch=<id>/ folder, so a replay is safe.', final: true, do: S => { S('t3', { o: 0 }); S('t4', { o: 1 }); S('bid', { c: '+pop' }); } }
     ]
   };
 
@@ -387,10 +400,10 @@
     },
     init: S => { [0, 1, 2].forEach(i => S('f' + i, { sy: 0 })); ['m2', 'q', 'salt'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'One source month lands in bronze as delivered.', do: S => S('f0', { sy: 1 }) },
-      { cap: 'Silver applies an explicit schema; bad rows go to quarantine, not the bin.', do: S => { S('f1', { sy: 1 }); S('q', { o: 1 }); } },
-      { cap: 'Gold: trips and revenue per zone per day, salted because a few zones dominate.', do: S => { S('f2', { sy: 1 }); S('salt', { o: 1 }); } },
-      { cap: 'Only after gold is written does the manifest record the month.', final: true, do: S => S('m2', { o: 1 }) }
+      { f: [0, 110], cap: 'One source month lands in bronze as delivered.', do: S => S('f0', { sy: 1 }) },
+      { f: [100, 200], cap: 'Silver applies an explicit schema; bad rows go to quarantine, not the bin.', do: S => { S('f1', { sy: 1 }); S('q', { o: 1 }); } },
+      { f: [200, 394], cap: 'Gold: trips and revenue per zone per day, salted because a few zones dominate.', do: S => { S('f2', { sy: 1 }); S('salt', { o: 1 }); } },
+      { f: [300, 394], cap: 'Only after gold is written does the manifest record the month.', final: true, do: S => S('m2', { o: 1 }) }
     ]
   };
 
@@ -413,10 +426,10 @@
     },
     init: S => { ['e1', 'e2', 'e3', 'ok'].forEach(k => S(k, { o: 0 })); ['dc', 'dp', 'fd'].forEach(k => S(k, { o: .35 })); },
     steps: [
-      { cap: 'fct_orders: one row per order, money kept in integer cents.', do: S => S('fo', { c: '+pop' }) },
-      { cap: 'Dimensions: customers, and products with SCD Type 2 history.', do: S => { S('dc', { o: 1 }); S('dp', { o: 1 }); S('e1', { o: 1 }); S('e2', { o: 1 }); } },
-      { cap: 'fct_daily_revenue is built from fct_orders, so revenue is defined once.', do: S => { S('fd', { o: 1 }); S('e3', { o: 1 }); } },
-      { cap: 'A test checks daily revenue matches order revenue to the cent.', final: true, do: S => S('ok', { o: 1 }) }
+      { f: [150, 262], cap: 'fct_orders: one row per order, money kept in integer cents.', do: S => S('fo', { c: '+pop' }) },
+      { f: [0, 262], cap: 'Dimensions: customers, and products with SCD Type 2 history.', do: S => { S('dc', { o: 1 }); S('dp', { o: 1 }); S('e1', { o: 1 }); S('e2', { o: 1 }); } },
+      { f: [262, 444], cap: 'fct_daily_revenue is built from fct_orders, so revenue is defined once.', do: S => { S('fd', { o: 1 }); S('e3', { o: 1 }); } },
+      { f: [250, 444], cap: 'A test checks daily revenue matches order revenue to the cent.', final: true, do: S => S('ok', { o: 1 }) }
     ]
   };
 
@@ -436,11 +449,11 @@
     },
     init: S => { ['lake', 'cat', 'id', 'deny', 'lock', 'note'].forEach(k => S(k, { o: 0, y: 10 })); },
     steps: [
-      { cap: 'data_lake: one bucket per layer, encrypted and private.', do: S => S('lake', { o: 1, y: 0 }) },
-      { cap: 'catalog: a Glue database for each layer.', do: S => S('cat', { o: 1, y: 0 }) },
-      { cap: 'pipeline_identity: reads raw and staging, writes staging and curated.', do: S => S('id', { o: 1, y: 0 }) },
-      { cap: 'The pipeline can’t write to raw; a plan-time test checks it.', key: true, do: S => { S('deny', { o: 1, y: 0 }); S('note', { o: 1, y: 0 }); } },
-      { cap: 'Prod buckets can’t be force-destroyed, even when asked.', final: true, do: S => { S('note', { o: 0 }); S('lock', { o: 1, y: 0 }); } }
+      { f: [0, 260], cap: 'data_lake: one bucket per layer, encrypted and private.', do: S => S('lake', { o: 1, y: 0 }) },
+      { f: [262, 394], cap: 'catalog: a Glue database for each layer.', do: S => S('cat', { o: 1, y: 0 }) },
+      { f: [0, 190], cap: 'pipeline_identity: reads raw and staging, writes staging and curated.', do: S => S('id', { o: 1, y: 0 }) },
+      { f: [0, 240], cap: 'The pipeline can’t write to raw; a plan-time test checks it.', key: true, do: S => { S('deny', { o: 1, y: 0 }); S('note', { o: 1, y: 0 }); } },
+      { f: [194, 394], cap: 'Prod buckets can’t be force-destroyed, even when asked.', final: true, do: S => { S('note', { o: 0 }); S('lock', { o: 1, y: 0 }); } }
     ]
   };
 
@@ -450,22 +463,23 @@
     h: 190,
     svg: () => {
       let s = DEFS + GLS(26, 10, 348);
-      s += T('val', 50, 56, '118', 'big hud') + T('arr', 94, 56, '↘', 'hud') + T('', 50, 74, 'mg/dL', 'lb');
+      s += T('val', 50, 48, '118', 'big hud') + T('arr', 94, 48, '↘', 'hud') + T('', 50, 64, 'mg/dL', 'lb');
       const pts = [[240, 38], [262, 46], [284, 54], [306, 62], [328, 70]];
-      s += `<path d="M232 94 L360 94" class="lnb dash"/>` + T('', 360, 88, 'low 70', 'bad', 'end');
+      s += `<path d="M232 94 L360 94" class="lnb dash"/>` + T('', 238, 88, 'low 70', 'bad');
       pts.forEach(([x, y], i) => { s += G('p' + i, `<circle cx="${x}" cy="${y}" r="3.5" class="hud"/>`); });
       s += G('proj', `<path d="M328 70 L352 94" class="lnw dash"/>`);
-      s += G('warn', R(42, 84, 118, 24, 'frw', 6) + T('', 51, 100, 'LOW in ~16 min', 'warn'));
-      s += G('stale', R(42, 84, 118, 24, 'fr', 6) + T('', 51, 100, 'data 15 min old', 'dim'));
+      // status pill kept inside the rounded lens
+      s += G('warn', R(44, 73, 118, 23, 'frw', 6) + T('', 53, 88.5, 'LOW in ~16 min', 'warn'));
+      s += G('stale', R(44, 73, 118, 23, 'fr', 6) + T('', 53, 88.5, 'data 15 min old', 'dim'));
       s += T('', 8, 156, 'source', 'lb') + T('', 8, 174, 'Libre · Dexcom · Nightscout', '') + T('', 392, 174, 'shown on G2 glasses', 'lb', 'end');
       return s;
     },
     init: S => { [0, 1, 2, 3, 4].forEach(i => S('p' + i, { o: 0 })); ['proj', 'warn', 'stale'].forEach(k => S(k, { o: 0 })); S('val', { t: '126', c: '-dim' }); },
     steps: [
-      { cap: 'Readings arrive every few minutes from Libre, Dexcom or Nightscout.', do: S => { [0, 1, 2].forEach(i => S('p' + i, { o: 1 })); S('val', { t: '118' }); } },
-      { cap: 'Falling 2 mg/dL a minute: the newest reading is 110.', do: S => { [3, 4].forEach(i => S('p' + i, { o: 1 })); S('val', { t: '110' }); } },
-      { cap: 'Projected from now, it warns before the low: LOW in ~16 min.', key: true, do: S => { S('proj', { o: 1 }); S('warn', { o: 1 }); } },
-      { cap: 'No new reading for 15 minutes: the data is stale and the warning goes quiet.', final: true, do: S => { S('proj', { o: 0 }); S('warn', { o: 0 }); S('stale', { o: 1 }); [0, 1, 2, 3, 4].forEach(i => S('p' + i, { o: .3 })); S('val', { c: '+dim' }); } }
+      { f: [224, 374], cap: 'Readings arrive every few minutes from Libre, Dexcom or Nightscout.', do: S => { [0, 1, 2].forEach(i => S('p' + i, { o: 1 })); S('val', { t: '118' }); } },
+      { f: [224, 374], cap: 'Falling 2 mg/dL a minute: the newest reading is 110.', do: S => { [3, 4].forEach(i => S('p' + i, { o: 1 })); S('val', { t: '110' }); } },
+      { f: [40, 170], cap: 'Projected from now, it warns before the low: LOW in ~16 min.', key: true, do: S => { S('proj', { o: 1 }); S('warn', { o: 1 }); } },
+      { f: [40, 170], cap: 'No new reading for 15 minutes: the data is stale and the warning goes quiet.', final: true, do: S => { S('proj', { o: 0 }); S('warn', { o: 0 }); S('stale', { o: 1 }); [0, 1, 2, 3, 4].forEach(i => S('p' + i, { o: .3 })); S('val', { c: '+dim' }); } }
     ]
   };
 
@@ -481,14 +495,14 @@
       s += card('c0', 'Person A', 'role · company', 'where you met');
       s += card('c1', 'Person B', 'role · company', 'where you met');
       s += G('ph', R(296, 30, 92, 22, 'frb', 5) + T('', 306, 46, 'phone ✗', 'bad')) + G('em', R(296, 60, 92, 22, 'frb', 5) + T('', 306, 76, 'email ✗', 'bad'));
-      s += T('', 296, 112, 'dropped', 'lb') + T('', 8, 182, 'stays on the phone · shown on G2 glasses', 'lb') + GLS(300, 146, 84);
+      s += G('drop', T('', 296, 104, 'dropped', 'lb')) + T('', 8, 182, 'stays on the phone · shown on G2 glasses', 'lb') + GLS(300, 146, 84);
       return s;
     },
-    init: S => { S('c0', { o: 0, y: 10 }); S('c1', { o: 0, x: 30 }); S('ph', { o: 0 }); S('em', { o: 0 }); },
+    init: S => { S('c0', { o: 0, x: 0, y: 10 }); S('c1', { o: 0, x: 0, y: 12 }); ['ph', 'em', 'drop'].forEach(k => S(k, { o: 0 })); },
     steps: [
-      { cap: 'Import contact cards, CSVs or meeting invites.', do: S => S('c0', { o: 1, y: 0 }) },
-      { cap: 'Phone numbers and emails are dropped; only what helps in a conversation stays.', key: true, do: S => { S('ph', { o: 1 }); S('em', { o: 1 }); } },
-      { cap: 'Before a meeting, flip through one card per person.', final: true, do: S => { S('c0', { o: 0, x: -30 }); S('c1', { o: 1, x: 0 }); } }
+      { f: [0, 280], cap: 'Import contact cards, CSVs or meeting invites.', do: S => S('c0', { o: 1, y: 0 }) },
+      { f: [280, 400], cap: 'Phone numbers and emails are dropped; only what helps in a conversation stays.', key: true, do: S => { ['ph', 'em', 'drop'].forEach(k => S(k, { o: 1 })); } },
+      { f: [100, 280], cap: 'Before a meeting, flip through one card per person.', final: true, do: S => { S('c0', { o: 0, y: -12 }); S('c1', { o: 1, y: 0 }); } }
     ]
   };
 
@@ -503,7 +517,7 @@
     const steps = def.steps;
     const id = 'bx' + Math.random().toString(36).slice(2, 8);
     host.classList.add('bx', hero ? 'bx-hero' : 'bx-card');
-    host.innerHTML = `<div class="bx-svgwrap"><svg viewBox="0 0 ${w} ${h}" ${hero ? `role="img" aria-label="${esc(def.label)}"` : 'aria-hidden="true" focusable="false"'}>${def.svg(mode).replace(/bxa/g, id + 'a')}</svg></div>` +
+    host.innerHTML = `<div class="bx-svgwrap"><div class="bx-scroll"><svg viewBox="0 0 ${w} ${h}" style="--bx-minw:${Math.round(w * 1.1)}px" ${hero ? `role="img" aria-label="${esc(def.label)}"` : 'aria-hidden="true" focusable="false"'}>${def.svg(mode).replace(/bxa/g, id + 'a')}</svg></div><div class="bx-track" aria-hidden="true"><i class="bx-thumb"></i></div></div>` +
       `<p class="bx-cap"${hero ? ` id="${id}-cap" aria-live="polite"` : ''}><b>1</b><span></span></p>` +
       (hero ? `<div class="bx-ctl"><button type="button" data-a="play">Pause</button><button type="button" data-a="replay">Replay</button></div><ol class="bx-steps" aria-label="Steps">${steps.map((s, i) => `<li><button type="button" data-i="${i}"><i>${i + 1}</i><span>${esc(s.cap)}</span></button></li>`).join('')}</ol>` : '');
     if (!hero) host.setAttribute('aria-hidden', 'true');
@@ -511,8 +525,28 @@
     const els = {}; svg.querySelectorAll('[data-k]').forEach(e => { els[e.dataset.k] = e; e._x = 0; e._y = 0; e._s = 1; const t = e.getAttribute('transform'); if (t) { const m = t.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/); if (m) { e._bx = +m[1]; e._by = +m[2]; e.removeAttribute('transform'); } } });
     const apply = e => { const bx = e._bx || 0, by = e._by || 0; e.style.transform = `translate(${bx + e._x}px,${by + e._y}px)` + (e._sx != null ? ` scaleX(${e._sx})` : '') + (e._sy != null ? ` scaleY(${e._sy})` : ''); };
     Object.values(els).forEach(e => { if (e._bx != null) apply(e); });
+    // narrow screens: the svg scrolls sideways in .bx-scroll; keep the fades and position bar in sync, and pan to what each step changed
+    const wrap = host.querySelector('.bx-svgwrap'), scr = host.querySelector('.bx-scroll'), thumb = host.querySelector('.bx-thumb');
+    let userT = 0, touched = null;
+    const ov = () => { const sw = scr.scrollWidth, cw = scr.clientWidth, sl = scr.scrollLeft; if (sw <= cw + 1) { wrap.removeAttribute('data-ov'); return; }
+      wrap.dataset.ov = (sl > 2 ? 'l' : '') + (sl < sw - cw - 2 ? 'r' : ''); thumb.style.width = (cw / sw * 100) + '%'; thumb.style.transform = `translateX(${sl / cw * 100}%)`; };
+    scr.addEventListener('scroll', ov, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => scr.addEventListener(ev, () => { userT = Date.now(); }, { passive: true }));
+    if (window.ResizeObserver) new ResizeObserver(ov).observe(scr); else addEventListener('resize', ov);
+    const pan = (keys, f) => {
+      if (scr.scrollWidth <= scr.clientWidth + 2 || Date.now() - userT < 8000) return;
+      let x0 = Infinity, x1 = -Infinity;
+      if (f) [x0, x1] = f;
+      else if (keys) keys.forEach(k => { const e = els[k]; if (!e || (e.style.opacity !== '' && +e.style.opacity < .5)) return; let b; try { b = e.getBBox(); } catch (_) { return; } if (!b.width) return;
+        const ox = (e._bx || 0) + e._x; x0 = Math.min(x0, b.x + ox); x1 = Math.max(x1, b.x + b.width + ox); });
+      if (!(x1 > x0)) return;
+      const k = svg.getBoundingClientRect().width / w, cw = scr.clientWidth, max = scr.scrollWidth - cw;
+      scr.scrollTo({ left: Math.max(0, Math.min(max, (x0 + x1) / 2 * k - cw / 2)), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const track = (fn, f) => { touched = new Set(); try { fn(); } finally { const t = touched; touched = null; requestAnimationFrame(() => pan(t, f)); } };
     const S = (k, o) => {
       const e = els[k]; if (!e) return;
+      if (touched) touched.add(k);
       if (o.o != null) e.style.opacity = o.o;
       if (o.sy != null) { e._sy = o.sy; e.style.transformOrigin = 'center bottom'; e.style.transformBox = 'fill-box'; apply(e); }
       if (o.x != null || o.y != null || o.sx != null) { if (o.x != null) e._x = o.x; if (o.y != null) e._y = o.y; if (o.sx != null) { e._sx = o.sx; e.style.transformOrigin = 'left center'; e.style.transformBox = 'fill-box'; } apply(e); }
@@ -526,8 +560,9 @@
     const playBtn = hero ? host.querySelector('[data-a="play"]') : null;
     const setCap = k => { capB.textContent = k + 1; capS.textContent = steps[k].cap; stepBtns.forEach((b, j) => { if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
     const instant = fn => { host.classList.add('instant'); fn(); void svg.getBoundingClientRect(); requestAnimationFrame(() => host.classList.remove('instant')); };
-    const reset = () => instant(() => def.init(S));
-    const goto = k => { clearTimeout(timer); instant(() => { def.init(S); for (let j = 0; j <= k; j++) steps[j].do(S); }); i = k; setCap(k); };
+    let tgen = 0; S.after = (ms, fn) => { const g = tgen; setTimeout(() => { if (g === tgen) fn(); }, ms); };  // delayed changes don't pan: the step already framed its subject
+    const reset = () => { tgen++; instant(() => def.init(S)); };
+    const goto = k => { clearTimeout(timer); tgen++; instant(() => { def.init(S); for (let j = 0; j < k; j++) steps[j].do(S); track(() => steps[k].do(S), steps[k].f); }); i = k; setCap(k); };
     const dur = s => (s.final ? 4200 : s.key ? 3600 : 2600) * (hero ? 1.1 : 1);
     const next = () => {
       clearTimeout(timer);
@@ -536,9 +571,9 @@
         if (hero) { done = true; playing = false; if (playBtn) playBtn.textContent = 'Play'; return; }
         host.classList.add('fade'); timer = setTimeout(() => { reset(); i = -1; host.classList.remove('fade'); timer = setTimeout(next, 500); }, 450); return;
       }
-      i++; steps[i].do(S); setCap(i); timer = setTimeout(next, dur(steps[i]));
+      i++; track(() => steps[i].do(S), steps[i].f); setCap(i); timer = setTimeout(next, dur(steps[i]));
     };
-    reset(); setCap(0);
+    reset(); setCap(0); ov();
     if (reduce) goto(steps.length - 1);
     if (hero) {
       playBtn.addEventListener('click', () => {

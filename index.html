@@ -1044,6 +1044,18 @@ footer a:hover,footer button:hover{color:var(--text)}
   body .orbit.phone .o-core-l{display:none}
   body .folders{min-height:0}
 }
+
+/* career route milestone (not a job): the move to the US for the Master's */
+.milestone{position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;border:1px dashed var(--line-2);border-radius:14px;background:rgba(255,255,255,.015);color:#c3c9d4;font-size:15px;line-height:1.5;scroll-margin:30vh}
+.milestone .tl-dot{top:50%;margin-top:-6.5px}
+.milestone.lit .tl-dot{border-color:var(--a1);background:var(--a1);box-shadow:0 0 0 5px rgba(90,215,255,.14),0 0 18px var(--a1)}
+.milestone p{margin:0}
+.milestone .when{font:500 12.5px var(--mono);color:var(--a1);margin-right:10px}
+.milestone b{color:var(--text);font-weight:600}
+.milestone .ms-loc{font:400 12.5px var(--mono);color:var(--dim);margin-left:10px;white-space:nowrap}
+.milestone .ms-ic{flex:none;width:26px;height:26px;fill:none;stroke:var(--a1);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.milestone:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+@media (max-width:640px){.milestone .tl-dot{margin-top:-5.5px}.milestone .ms-loc{display:block;margin:2px 0 0}}
 /* ---------- skills: tool card (tap a logo) ---------- */
 .sk-pop{position:absolute;z-index:900;width:min(360px,calc(100vw - 32px));border:1px solid var(--line-2);border-radius:16px;padding:16px 16px 14px;background:rgba(12,16,26,.94);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:var(--text);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
 .sk-pop.on{opacity:1;transform:none;pointer-events:auto}
@@ -1620,7 +1632,7 @@ body:not(.open-roles) .roles-only{display:none!important}
       <div class="exp-grid" data-host3d>
       <div class="timeline" id="timeline">
         <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
-        <article class="card job" data-co="metlife" data-job-index="3" tabindex="0">
+        <article class="card job" data-co="metlife" data-job-index="4" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">Apr 2024 – present</span><div class="co-row"><span class="co" data-logo="metlife" aria-hidden="true">M</span><h3>MetLife<span class="now">now</span></h3></div><p class="role">Azure Data Engineer</p><span class="loc">Cary, NC</span></div>
           <div>
@@ -1630,10 +1642,10 @@ body:not(.open-roles) .roles-only{display:none!important}
               <li>Write reusable Python for change data capture, deduplication and incremental loads.</li>
               <li>Protect sensitive data with masking and role-based access, and triage freshness issues and failed loads.</li>
             </ul>
-            <div class="chips"><span>ADF</span><span>Databricks</span><span>Synapse</span><span>Spark SQL</span></div>
+            <div class="chips"><span>ADF</span><span>Databricks</span><span>Synapse</span><span>Spark SQL</span><span>Delta Lake</span><span>GitHub Actions</span></div>
           </div>
         </article>
-        <article class="card job" data-co="epic" data-job-index="2" tabindex="0">
+        <article class="card job" data-co="epic" data-job-index="3" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">May 2023 – Mar 2024</span><div class="co-row"><span class="co" data-logo="epic" aria-hidden="true">EG</span><h3>Epic Games</h3></div><p class="role">AWS Data Engineer</p><span class="loc">Cary, NC</span></div>
           <div>
@@ -1642,9 +1654,14 @@ body:not(.open-roles) .roles-only{display:none!important}
               <li>Kept reports accurate with validation, reconciliation and error handling.</li>
               <li>Tuned Snowflake queries and set up Elasticsearch and Kibana monitoring for transactions.</li>
             </ul>
-            <div class="chips"><span>Glue</span><span>Redshift</span><span>Snowflake</span><span>Terraform</span></div>
+            <div class="chips"><span>Glue</span><span>Redshift</span><span>Snowflake</span><span>Terraform</span><span>DynamoDB</span><span>Grafana</span><span>Docker</span></div>
           </div>
         </article>
+        <div class="milestone" data-job-index="2" tabindex="0">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <svg class="ms-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3V11"/><path d="M22 9v5"/></svg>
+          <p><span class="when">Dec 2022</span><b>Moved to the US</b> for a Master’s in Information Systems at Dakota State University<span class="ms-loc">Madison, SD</span></p>
+        </div>
         <article class="card job" data-co="incred" data-job-index="1" tabindex="0">
           <span class="tl-dot" aria-hidden="true"></span>
           <div><span class="when">Nov 2020 – Nov 2022</span><div class="co-row"><span class="co" data-logo="incred" aria-hidden="true">IC</span><h3>InCred Financial Services</h3></div><p class="role">GCP Data Engineer</p><span class="loc">Maharashtra, India</span></div>
@@ -1654,7 +1671,7 @@ body:not(.open-roles) .roles-only{display:none!important}
               <li>Ran and monitored workloads on BigQuery, Dataproc and Dataflow.</li>
               <li>Created billing and usage reports that guided query tuning and spend.</li>
             </ul>
-            <div class="chips"><span>BigQuery</span><span>Airflow</span><span>PySpark</span><span>Dataproc</span></div>
+            <div class="chips"><span>BigQuery</span><span>Airflow</span><span>PySpark</span><span>Dataproc</span><span>Apache Beam</span><span>Kubernetes</span></div>
           </div>
         </article>
         <article class="card job" data-co="siemens" data-job-index="0" tabindex="0">
@@ -1666,13 +1683,13 @@ body:not(.open-roles) .roles-only{display:none!important}
               <li>Wrote warehouse ETL with Python, Snowflake and SnowSQL.</li>
               <li>Scheduled validation, anomaly detection and profiling with Airflow and ADF.</li>
             </ul>
-            <div class="chips"><span>Kafka</span><span>Spark Streaming</span><span>Snowflake</span><span>Airflow</span></div>
+            <div class="chips"><span>Kafka</span><span>Spark Streaming</span><span>Snowflake</span><span>Airflow</span><span>Hadoop</span><span>Java</span><span>NiFi</span><span>PostgreSQL</span><span>Jenkins</span></div>
           </div>
         </article>
       </div>
       <aside class="career-map">
         <div class="cg-card">
-          <div id="career-globe" role="img" aria-label="Career globe: Siemens Healthineers and InCred in Maharashtra, India, then Epic Games and MetLife in Cary, North Carolina."></div>
+          <div id="career-globe" role="img" aria-label="Career globe: Siemens Healthineers and InCred in Maharashtra, India; in December 2022 a move to Madison, South Dakota, for a Master’s at Dakota State University; then Epic Games and MetLife in Cary, North Carolina."></div>
           <p class="cg-cap" id="cg-cap" aria-live="polite"></p>
         </div>
       </aside>
@@ -3112,6 +3129,7 @@ if (OPEN_TO_ROLES) {
     const JOBS = [
       { company: 'Siemens Healthineers', short: 'Siemens Healthineers', role: 'Data Engineer', start: 'Oct 2018', end: 'Oct 2020', place: 'Maharashtra, India', country: 'India', lat: 19.0, lon: 73.6, logo: 'siemens-healthineers-mark.svg' },
       { company: 'InCred Financial Services', short: 'InCred', role: 'GCP Data Engineer', start: 'Nov 2020', end: 'Nov 2022', place: 'Maharashtra, India', country: 'India', lat: 19.0, lon: 73.6, logo: 'incred-mark.svg' },
+      { company: 'Dakota State University', short: 'Dakota State', role: 'Master’s in Information Systems', start: 'Dec 2022', when: 'moved to the US, Dec 2022', place: 'Madison, SD', country: 'US', lat: 44.01, lon: -97.11, logo: '../dsu-logo.webp' },
       { company: 'Epic Games', short: 'Epic Games', role: 'AWS Data Engineer', start: 'May 2023', end: 'Mar 2024', place: 'Cary, NC', country: 'US', lat: 35.79, lon: -78.78, logo: 'epicgames.svg' },
       { company: 'MetLife', short: 'MetLife', role: 'Azure Data Engineer', start: 'Apr 2024', end: 'present', place: 'Cary, NC', country: 'US', lat: 35.79, lon: -78.78, logo: 'metlife-mark.svg', current: true }
     ];
@@ -3120,11 +3138,11 @@ if (OPEN_TO_ROLES) {
     let g;
     try { g = CareerGlobe.mount(host, JOBS, { texturePath: 'assets/img/', logoPath: 'assets/logos/', ripple: true, autoplayOnView: false, startIndex: JOBS.length - 1, reducedMotion: reduce }); }
     catch (e) { console.warn('career globe failed', e); if (grid) grid.classList.add('no3d'); return; }
-    const show = i => { const j = JOBS[i]; if (j && cap) cap.innerHTML = `<b>${esc(j.company)}</b> · ${esc(j.role)} · ${j.start} – ${j.end} · ${esc(j.place)}`; };
+    const show = i => { const j = JOBS[i]; if (j && cap) cap.innerHTML = `<b>${esc(j.company)}</b> · ${esc(j.role)} · ${esc(j.when || `${j.start} – ${j.end}`)} · ${esc(j.place)}`; };
     g.on('step', d => show(d.index)); show(JOBS.length - 1);
     let want = -1;
     const goTo = i => { if (i === want || !(i >= 0 && i < JOBS.length)) return; want = i; g.go(i); };
-    const cards = $$('.card.job[data-job-index]');
+    const cards = $$('#experience [data-job-index]');
     cards.forEach(c => { const i = +c.dataset.jobIndex; c.addEventListener('mouseenter', () => goTo(i)); c.addEventListener('focusin', () => goTo(i)); });
     // the card crossing the middle of the screen drives the globe
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) goTo(+e.target.dataset.jobIndex); }), { rootMargin: '-45% 0px -45% 0px' });
@@ -3285,11 +3303,11 @@ if (OPEN_TO_ROLES) {
     const rx = a => new RegExp('(^|[^A-Za-z0-9])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])');
     const sentences = t => t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/).filter(Boolean);
     const SRC = [
-      ...$$('.card.job').map(c => ({ name: ($('h3', c).firstChild || $('h3', c)).textContent.trim(), sub: ($('.when', c) || {}).textContent || '', lines: $$('li', c).map(li => li.textContent.trim()), extra: $$('.chips span', c).map(x => x.textContent.trim()).join(' ') })),
+      ...$$('.card.job').map(c => ({ name: ($('h3', c).firstChild || $('h3', c)).textContent.trim(), sub: ($('.when', c) || {}).textContent || '', lines: $$('li', c).map(li => li.textContent.trim()), extra: $$('.chips span', c).map(x => x.textContent.trim()).join(', ') })),
       ...$$('#work article').filter(a => $('h3', a)).map(a => ({ name: $('h3', a).textContent.trim(), sub: 'Project', lines: $$('p', a).flatMap(x => sentences(x.textContent)), extra: (($('.label', a) || {}).textContent || '') }))
     ];
     const usesOf = n => { const al = (TOOL[n] || ['', [n]])[1].map(rx), out = [];
-      SRC.forEach(s => { const line = s.lines.find(l => al.some(r => r.test(l))); if (line) out.push({ s, line }); else if (al.some(r => r.test(s.extra))) { const [cat, stack] = s.extra.trim().split(/\s*·\s*/); out.push({ s, line: s.sub === 'Project' ? (stack ? `${cat} project built with ${stack}.` : `Built with ${cat}.`) : `Part of the stack there: ${s.extra}.` }); } });
+      SRC.forEach(s => { const line = s.lines.find(l => al.some(r => r.test(l))); if (line) out.push({ s, line }); else if (al.some(r => r.test(s.extra))) { const [cat, stack] = s.extra.trim().split(/\s*·\s*/); out.push({ s, line: s.sub === 'Project' ? (stack ? `${cat} project built with ${stack}.` : `Built with ${cat}.`) : `Part of the stack there, alongside ${s.extra.split(', ').filter(x => !al.some(r => r.test(x))).slice(0, 4).join(', ')}.` }); } });
       return out.slice(0, 3); };
     const pop = document.createElement('div'); pop.className = 'sk-pop'; pop.id = 'sk-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-labelledby', 'sk-pop-t'); pop.hidden = true; document.body.appendChild(pop);
     let popFor = null, lastFocus = null;
@@ -3518,7 +3536,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
     const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { dio.unobserve(e.target); scramble(e.target, 1500); } }), { threshold: .8 });
     $$('.decode').forEach(el => dio.observe(el));
   }
-  if (!animate) $$('.job').forEach(j => j.classList.add('lit'));
+  if (!animate) $$('.job, .milestone').forEach(j => j.classList.add('lit'));
 
   /* ---------- hero terminal ---------- */
   const tty = $('#tty');
@@ -3980,7 +3998,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
 
   // experience timeline: the line fills and each dot lights as you reach it
   gsap.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
-  $$('.job').forEach(j => ScrollTrigger.create({ trigger: j, start: 'top 62%', onEnter: () => j.classList.add('lit'), onLeaveBack: () => j.classList.remove('lit') }));
+  $$('.job, .milestone').forEach(j => ScrollTrigger.create({ trigger: j, start: 'top 62%', onEnter: () => j.classList.add('lit'), onLeaveBack: () => j.classList.remove('lit') }));
   // Kingdom846 screenshot drifts inside its frame
   gsap.fromTo('.frame .fimg img', { yPercent: -5 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#kingdom', start: 'top bottom', end: 'bottom top', scrub: true } });
 

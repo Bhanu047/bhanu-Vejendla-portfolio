@@ -148,7 +148,7 @@
     /* labels */
     const plate = document.createElement('div'); plate.className = 'cg-plate'; const plateIn = document.createElement('div'); plateIn.className = 'cg-plate-in'; plate.appendChild(plateIn); layer.appendChild(plate);
     const logoSrc = l => !l ? '' : /^(https?:|data:|\/)|\//.test(l) ? l : o.logoPath.replace(/\/?$/, '/') + l;
-    const plateHTML = (i, kicker) => { const j = jobs[i], now = j.current || /present/i.test(j.end || ''); return `${j.logo ? `<img src="${esc(logoSrc(j.logo))}" alt="">` : ''}<div>${kicker ? `<em>${esc(kicker)}</em>` : ''}<b>${esc(j.company)}</b><span>${esc(j.role)} · ${esc(j.start)} – ${esc(j.end || 'present')}${now ? ' · <span class="cg-now">now</span>' : ''}</span></div>`; };
+    const plateHTML = (i, kicker) => { const j = jobs[i], now = j.current || /present/i.test(j.end || ''); return `${j.logo ? `<img src="${esc(logoSrc(j.logo))}" alt="">` : ''}<div>${kicker ? `<em>${esc(kicker)}</em>` : ''}<b>${esc(j.company)}</b><span>${esc(j.role)} · ${esc(j.when || `${j.start} – ${j.end || 'present'}`)}${now ? ' · <span class="cg-now">now</span>' : ''}</span></div>`; };
     let plateKey = '';
     const setPlate = (i, flip) => {
       const kicker = i > 0 && moves[i] && moves[i].type === 'same' ? 'Same place · new role' : '', key = i + kicker; if (key === plateKey) return; plateKey = key;
