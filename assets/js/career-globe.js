@@ -98,7 +98,7 @@
       m.mat = new THREE.ShaderMaterial({ vertexShader: LINE_VS, fragmentShader: LINE_FS, transparent: true, depthWrite: false, uniforms: { uColor: { value: new THREE.Color(0xffffff) }, uProg: { value: 1 }, uAlpha: { value: 0 } } });
       m.mesh = keep(new THREE.Mesh(new THREE.TubeGeometry(m.curve, 200, c.type === 'flight' ? .003 : .0022, 6, false), m.mat)); globe.add(m.mesh);
       m.al = 0; m.target = 0;
-      if (c.type === 'flight') { m.tag = document.createElement('div'); m.tag.className = 'cg-tag cg-year'; m.tag.textContent = `${yearOf(j)} · ${a.country || a.name} → ${b.country || b.name}`; layer.appendChild(m.tag); }
+      if (c.type === 'flight') { m.tag = document.createElement('div'); m.tag.className = 'cg-tag cg-year'; m.tag.textContent = (o.routeYear === false ? '' : `${yearOf(j)} · `) + `${a.country || a.name} → ${b.country || b.name}`; layer.appendChild(m.tag); }
       return m;
     });
 
