@@ -1013,6 +1013,28 @@ footer a:hover,footer button:hover{color:var(--text)}
 .skills-wrap{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:28px}
 .skills-wrap{grid-template-columns:1fr;gap:18px}
 .sk-legend{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;align-items:start}.sk-legend > *{grid-column:1}.sk-legend .sk-card{grid-column:2;grid-row:1 / span 4;margin-top:0}
+/* ---------- skills: tool card (tap a logo) ---------- */
+.sk-pop{position:absolute;z-index:900;width:min(360px,calc(100vw - 32px));border:1px solid var(--line-2);border-radius:16px;padding:16px 16px 14px;background:rgba(12,16,26,.94);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:var(--text);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
+.sk-pop.on{opacity:1;transform:none;pointer-events:auto}
+.sk-pop[hidden]{display:block;visibility:hidden}
+.sk-pop::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:16px 16px 0 0;background:var(--c,var(--a1));opacity:.85}
+.sk-pop .pp-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sk-pop .pp-h img{width:40px;height:40px;padding:6px;border-radius:10px;background:linear-gradient(180deg,#fff,#e8ecf3);box-sizing:border-box;flex:none}
+.sk-pop h3{font:600 18px/1.2 var(--display);margin:0 0 3px;letter-spacing:-.01em}
+.sk-pop .pp-st{font:500 11.5px/1 var(--mono);color:var(--c,var(--a1));letter-spacing:.02em}
+.sk-pop .pp-x{margin-left:auto;align-self:flex-start;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+.sk-pop .pp-x:hover{color:var(--text);border-color:var(--line-2)}
+.sk-pop .pp-k{font:500 11px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 6px}
+.sk-pop .pp-what{margin:0;font-size:14.5px;line-height:1.5;color:#d9dde6}
+.sk-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sk-pop li{font-size:13.5px;line-height:1.45;color:#c9ced9;padding-left:12px;border-left:2px solid var(--c,var(--a1))}
+.sk-pop li b{display:block;font:600 12.5px/1.3 var(--sans);color:var(--text);margin-bottom:2px}
+.sk-pop li b span{font:400 11.5px/1 var(--mono);color:var(--dim);margin-left:6px}
+.sk-pop .pp-none{font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:600px){.sk-pop{position:fixed;left:12px !important;right:12px;bottom:12px;top:auto !important;width:auto;max-height:70vh;overflow:auto;border-radius:18px}}
+#skills-grid li{cursor:pointer}
+#skills-grid li:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+#skills-grid li.hl{border-color:var(--c,var(--a1));color:var(--text)}
 /* ---------- skills: orbit rings (2D canvas + HTML logo tiles) ---------- */
 .orbit{position:relative;height:560px;touch-action:pan-y;--s:38px;cursor:grab;user-select:none;-webkit-user-select:none}
 .orbit:active{cursor:grabbing}
@@ -1820,7 +1842,7 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
       <div class="orbit" id="orbit" aria-hidden="true"><canvas></canvas><div class="o-core"></div><div class="o-core-l">people</div></div>
       <div class="sk-legend rv">
         <p class="sk-explain">Data flows inward: tools that ingest data on the outer ring, then process, store, and deliver to people at the center.</p>
-        <p class="sk-hint">Drag to turn the rings; names show on the front half. Pick a stage, or click a logo to find it in the list.</p>
+        <p class="sk-hint">Drag to turn the rings; names show on the front half. Pick a stage, or tap a logo to see what it is and where I’ve used it.</p>
         <div class="sk-stages" role="group" aria-label="Highlight a stage">
           <button type="button" data-g="0" aria-pressed="false"><i style="--c:#5ee1ff"></i><b class="sk-n">1</b><span>Ingest</span><em>8</em></button>
           <button type="button" data-g="1" aria-pressed="false"><i style="--c:#a78bfa"></i><b class="sk-n">2</b><span>Process</span><em>9</em></button>
@@ -3152,13 +3174,94 @@ if (OPEN_TO_ROLES) {
       if (reduce) { for (let k = 0; k < 40; k++) place(false); draw(0, 0); place(true); }
     };
     if (allBtn) allBtn.addEventListener('click', () => { showStage(-1); selEl.textContent = ''; });
-    const pick = i => { const o = items[i]; if (!o) return; $$('#skills-grid li.hl').forEach(x => x.classList.remove('hl')); o.li.classList.add('hl'); showStage(o.g); selEl.textContent = `${o.n} · ${ST[o.g].k}`; (window.BVscroll || (x => x.scrollIntoView({ block: 'center' })))(o.li); };
+    // tapping a logo opens a card beside it: what the tool is, and where I've used it (read from the experience and project cards)
+    const TOOL = {
+      'Kafka': ['A pipe for live events: apps publish messages and other systems read them in real time.', ['Kafka']],
+      'Airflow': ['A scheduler that runs data pipelines step by step, in the right order, with retries when something fails.', ['Airflow']],
+      'Azure Data Factory': ['Microsoft Azure’s service for copying and moving data between systems on a schedule.', ['Azure Data Factory', 'ADF']],
+      'AWS Glue': ['Amazon’s serverless service for preparing and loading data (ETL), built on Spark.', ['AWS Glue', 'Glue']],
+      'Dataflow': ['Google Cloud’s managed service for running batch and streaming pipelines.', ['Dataflow']],
+      'Apache Beam': ['One way to write both batch and streaming pipelines; Google Dataflow runs it.', ['Apache Beam', 'Beam']],
+      'NiFi': ['A visual tool for routing and moving data between systems.', ['NiFi']],
+      'REST APIs': ['The standard way apps exchange data over the web, and a common source to pull data from.', ['REST', 'API']],
+      'Python': ['The main language of data work: pipelines, scripts and tests.', ['Python']],
+      'PySpark': ['Spark written in Python, for processing very large datasets across many machines.', ['PySpark']],
+      'Spark': ['An engine that splits big data jobs across many machines so they finish fast.', ['Spark']],
+      'Databricks': ['A cloud platform for running Spark and building lakehouses.', ['Databricks']],
+      'dbt': ['Turns SQL into tested, version-controlled data models inside the warehouse.', ['dbt']],
+      'SQL': ['The language for asking questions of data in databases and warehouses.', ['SQL', 'SnowSQL']],
+      'Dataproc': ['Google Cloud’s managed Spark and Hadoop clusters.', ['Dataproc']],
+      'Hadoop': ['The original open-source system for storing and processing big data across many machines.', ['Hadoop']],
+      'Java': ['A general-purpose language behind many big-data systems, such as Kafka and Hadoop.', ['Java']],
+      'Snowflake': ['A cloud data warehouse where companies keep and query their data for reporting.', ['Snowflake', 'SnowSQL']],
+      'BigQuery': ['Google Cloud’s serverless data warehouse for fast SQL over huge tables.', ['BigQuery']],
+      'Redshift': ['Amazon’s cloud data warehouse.', ['Redshift']],
+      'Synapse': ['Microsoft Azure’s analytics warehouse.', ['Synapse']],
+      'Azure SQL': ['Microsoft’s managed SQL Server database in the cloud.', ['Azure SQL']],
+      'Delta Lake': ['Adds reliable transactions and version history to the data files in a lake.', ['Delta Lake', 'Delta']],
+      'Parquet': ['A compact, column-based file format that makes big data fast to read.', ['Parquet']],
+      'ADLS': ['Azure Data Lake Storage: large, low-cost storage for raw and processed data files.', ['ADLS']],
+      'S3': ['Amazon’s object storage, where most AWS data lakes live.', ['S3']],
+      'PostgreSQL': ['A popular open-source relational database.', ['PostgreSQL', 'Postgres']],
+      'DynamoDB': ['Amazon’s fast key-value database for applications.', ['DynamoDB']],
+      'Azure': ['Microsoft’s cloud platform.', ['Azure']],
+      'AWS': ['Amazon Web Services, the largest cloud platform.', ['AWS', 'S3', 'Redshift', 'Glue']],
+      'GCP': ['Google Cloud Platform.', ['GCP', 'BigQuery', 'Dataproc', 'Dataflow']],
+      'Terraform': ['Describes cloud infrastructure as code, so it can be reviewed, repeated and rebuilt safely.', ['Terraform']],
+      'Docker': ['Packages an app with everything it needs so it runs the same anywhere.', ['Docker']],
+      'Kubernetes': ['Runs and scales containers across a cluster of machines.', ['Kubernetes']],
+      'GitHub Actions': ['Runs tests and deployments automatically whenever code changes.', ['GitHub Actions']],
+      'Jenkins': ['An automation server for building, testing and deploying code.', ['Jenkins']],
+      'Grafana': ['Dashboards and alerts for watching systems.', ['Grafana']],
+      'Kibana': ['Dashboards for searching and charting logs stored in Elasticsearch.', ['Kibana']],
+    };
+    const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rx = a => new RegExp('(^|[^A-Za-z0-9])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])');
+    const sentences = t => t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/).filter(Boolean);
+    const SRC = [
+      ...$$('.card.job').map(c => ({ name: ($('h3', c).firstChild || $('h3', c)).textContent.trim(), sub: ($('.when', c) || {}).textContent || '', lines: $$('li', c).map(li => li.textContent.trim()), extra: $$('.chips span', c).map(x => x.textContent.trim()).join(' ') })),
+      ...$$('#work article').filter(a => $('h3', a)).map(a => ({ name: $('h3', a).textContent.trim(), sub: 'Project', lines: $$('p', a).flatMap(x => sentences(x.textContent)), extra: (($('.label', a) || {}).textContent || '') }))
+    ];
+    const usesOf = n => { const al = (TOOL[n] || ['', [n]])[1].map(rx), out = [];
+      SRC.forEach(s => { const line = s.lines.find(l => al.some(r => r.test(l))); if (line) out.push({ s, line }); else if (al.some(r => r.test(s.extra))) { const [cat, stack] = s.extra.trim().split(/\s*·\s*/); out.push({ s, line: s.sub === 'Project' ? (stack ? `${cat} project built with ${stack}.` : `Built with ${cat}.`) : `Part of the stack there: ${s.extra}.` }); } });
+      return out.slice(0, 3); };
+    const pop = document.createElement('div'); pop.className = 'sk-pop'; pop.id = 'sk-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-labelledby', 'sk-pop-t'); pop.hidden = true; document.body.appendChild(pop);
+    let popFor = null, lastFocus = null;
+    const closePop = () => { if (pop.hidden) return; pop.classList.remove('on'); pop.hidden = true; popFor = null; hold = false; $$('#skills-grid li.hl').forEach(x => x.classList.remove('hl')); selEl.textContent = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); lastFocus = null; };
+    const openPop = (o, anchor, viaKey) => {
+      const st = ST[o.g], info = TOOL[o.n] || ['', [o.n]], uses = usesOf(o.n), f = o.li.querySelector('img').getAttribute('src');
+      pop.style.setProperty('--c', st.c);
+      pop.innerHTML = `<div class="pp-h"><img src="${escH(f)}" alt="" width="40" height="40"><div><h3 id="sk-pop-t">${escH(o.n)}</h3><span class="pp-st">${o.g + 1} · ${escH(st.k)}</span></div><button type="button" class="pp-x" aria-label="Close">✕</button></div>`
+        + (info[0] ? `<p class="pp-k">What it is</p><p class="pp-what">${escH(info[0])}</p>` : '')
+        + `<p class="pp-k">Where I’ve used it</p>` + (uses.length ? `<ul>${uses.map(u => `<li><b>${escH(u.s.name)}<span>${escH(u.s.sub)}</span></b>${escH(u.line)}</li>`).join('')}</ul>` : `<p class="pp-none">One of the tools I work with at the ${escH(st.k.toLowerCase())} stage. Happy to talk through how I’ve used it.</p>`);
+      $('.pp-x', pop).addEventListener('click', closePop);
+      $$('#skills-grid li.hl').forEach(x => x.classList.remove('hl')); o.li.classList.add('hl'); o.li.style.setProperty('--c', st.c);
+      selEl.textContent = `${o.n} · ${st.k}`; hold = true; popFor = o; lastFocus = viaKey ? document.activeElement : null;
+      pop.hidden = false; pop.style.left = pop.style.top = '0px';
+      if (innerWidth > 600) {
+        const a = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 14, sx = scrollX, sy = scrollY;
+        let x = a.right + gap; if (x + pw > innerWidth - 16) x = a.left - gap - pw; if (x < 16) x = Math.min(innerWidth - 16 - pw, Math.max(16, a.left + a.width / 2 - pw / 2));
+        let y = a.top + a.height / 2 - ph / 2; y = Math.max(76, Math.min(innerHeight - 16 - ph, y));
+        if (x < a.right && x + pw > a.left && y < a.bottom && y + ph > a.top) y = a.bottom + gap + ph < innerHeight - 16 ? a.bottom + gap : Math.max(76, a.top - gap - ph);
+        pop.style.left = (x + sx) + 'px'; pop.style.top = (y + sy) + 'px';
+      }
+      requestAnimationFrame(() => pop.classList.add('on'));
+      if (viaKey) $('.pp-x', pop).focus({ preventScroll: true });
+    };
+    const pick = (i, anchor, viaKey) => { const o = items[i]; if (!o) return; if (popFor === o) { closePop(); return; } openPop(o, anchor || o.it.querySelector('.o-tile') || o.it, viaKey); };
+    document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.o-item') && !e.target.closest('#skills-grid li')) closePop(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
+    let popW = innerWidth; addEventListener('resize', () => { if (innerWidth !== popW) { popW = innerWidth; closePop(); } });
+    // the list under the orbit opens the same card, beside the item
+    items.forEach((o, i) => { o.li.tabIndex = 0; o.li.setAttribute('role', 'button'); o.li.setAttribute('aria-haspopup', 'dialog');
+      o.li.addEventListener('click', () => pick(i, o.li, false));
+      o.li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, o.li, true); } }); });
     window.BVskills = { showStage, count: items.length };
     // drag to turn (inertia); a short tap on a logo finds it in the list
     let downIt = null, moved = 0;
     root.addEventListener('pointerdown', e => { if (e.target.closest('.o-lab')) return; dragging = true; lx = e.clientX; moved = 0; downIt = e.target.closest('.o-item'); if (e.pointerType === 'mouse') root.setPointerCapture(e.pointerId); });
     root.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); if (moved > 6) settle = false; vel = dx * .006; drag += vel; if (reduce) { draw(0, 0); place(true); } });
-    root.addEventListener('pointerup', () => { dragging = false; if (downIt && moved < 6) pick(+downIt.dataset.i); downIt = null; });
+    root.addEventListener('pointerup', () => { dragging = false; if (downIt && moved < 6) pick(+downIt.dataset.i); else if (moved >= 6) closePop(); downIt = null; });
     root.addEventListener('pointercancel', () => { dragging = false; downIt = null; });
     const pk = Array.from({ length: 22 }, () => ({ a: Math.random() * TAU, t: Math.random(), v: .12 + Math.random() * .08 }));
     const gapAt = g => Math.min(2.4, ((labs[g].len || 110) + 30 + (focusG === g ? 56 : 0)) / (rc[g] * T));   // the label gap follows the ring's current radius
