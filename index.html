@@ -1057,6 +1057,14 @@ footer a:hover,footer button:hover{color:var(--text)}
   .gl body .exp-grid:not(.no3d) .cg-plate span{font-size:11px;line-height:1.35}
   .gl body .exp-grid:not(.no3d) .cg-plate img{height:15px}
 }
+
+/* career globe: play the journey */
+.cg-play{position:absolute;top:12px;left:12px;z-index:6;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1px solid rgba(94,225,255,.4);background:rgba(8,14,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#e8f7ff;font:500 12px var(--mono);cursor:pointer;transition:background .2s,border-color .2s}
+.cg-play:hover{background:rgba(94,225,255,.16);border-color:var(--a1)}
+.cg-play:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.cg-play .i{font-size:10px;color:var(--a1)}
+.cg-play.on .i{color:#ffb547}
+@media (max-width:640px){.cg-play{left:auto;right:10px;top:10px;width:34px;height:34px;padding:0;justify-content:center}.cg-play .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 /* ---------- skills: tool card (tap a logo) ---------- */
 .sk-pop{position:absolute;z-index:900;width:min(360px,calc(100vw - 32px));border:1px solid var(--line-2);border-radius:16px;padding:16px 16px 14px;background:rgba(12,16,26,.94);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:var(--text);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
 .sk-pop.on{opacity:1;transform:none;pointer-events:auto}
@@ -3136,7 +3144,19 @@ if (OPEN_TO_ROLES) {
     const show = i => { const j = JOBS[i]; if (j && cap) cap.innerHTML = `<b>${esc(j.company)}</b> · ${esc(j.role)} · ${esc(j.when || `${j.start} – ${j.end}`)} · ${esc(j.place)}`; };
     g.on('step', d => show(d.index)); show(JOBS.length - 1);
     let want = -1;
-    const goTo = i => { if (i === want || !(i >= 0 && i < JOBS.length)) return; want = i; g.go(i); };
+    // the journey plays forward (Siemens to MetLife, with the India to US flight) once when the globe first shows, and on the button
+    const cgCard = host.closest('.cg-card'), playBtn = document.createElement('button');
+    playBtn.type = 'button'; playBtn.className = 'cg-play'; cgCard.appendChild(playBtn);
+    let journeyOn = false;
+    const setJourney = v => { journeyOn = v; playBtn.classList.toggle('on', v); playBtn.setAttribute('aria-label', v ? 'Stop the career journey' : 'Play my career journey, from first job to now');
+      playBtn.innerHTML = v ? '<span class="i" aria-hidden="true">■</span><span class="t">Stop</span>' : '<span class="i" aria-hidden="true">▶</span><span class="t">Play my journey</span>'; };
+    setJourney(false);
+    const journey = () => { want = JOBS.length - 1; setJourney(true); g.play(); };
+    playBtn.addEventListener('click', () => { if (journeyOn) { g.stop(); setJourney(false); } else journey(); });
+    g.on('step', d => { if (d.move === 'end') setJourney(false); });
+    if (!reduce && 'IntersectionObserver' in window) { const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); setTimeout(() => { if (want === JOBS.length - 1 || want === -1) journey(); }, 500); } }, { threshold: .6 }); ob.observe(host); }
+    // a visitor moving to another job takes over from the journey
+    const goTo = i => { if (i === want || !(i >= 0 && i < JOBS.length)) return; want = i; if (journeyOn) { g.stop(); setJourney(false); } g.go(i); };
     const cards = $$('#experience [data-job-index]');
     cards.forEach(c => { const i = +c.dataset.jobIndex; c.addEventListener('mouseenter', () => goTo(i)); c.addEventListener('focusin', () => goTo(i)); });
     // the card crossing the middle of the screen drives the globe
