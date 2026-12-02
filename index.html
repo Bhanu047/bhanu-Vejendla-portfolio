@@ -2081,7 +2081,6 @@ window.BVlogos = (() => {
 </script>
 
 <script src="assets/vendor/three-0.149.0.min.js"></script>
-<script src="assets/data/us-states.js"></script>
 <script src="assets/js/career-globe.js"></script>
 <script>
 (() => {
@@ -3147,6 +3146,7 @@ if (OPEN_TO_ROLES) {
     ];
     const grid = host.closest('.exp-grid');
     if (!document.documentElement.classList.contains('gl') || !window.CareerGlobe || !window.THREE) { if (grid) grid.classList.add('no3d'); return; }
+    const start = () => {
     let g;
     try { g = CareerGlobe.mount(host, JOBS, { texturePath: 'assets/img/', logoPath: 'assets/logos/', ripple: true, routeYear: false, autoplayOnView: false, startIndex: JOBS.length - 1, reducedMotion: reduce }); }
     catch (e) { console.warn('career globe failed', e); if (grid) grid.classList.add('no3d'); return; }
@@ -3172,6 +3172,10 @@ if (OPEN_TO_ROLES) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) goTo(+e.target.dataset.jobIndex); }), { rootMargin: '-45% 0px -45% 0px' });
     cards.forEach(c => io.observe(c));
     window.BVcareer = { go: goTo, globe: g, jobs: JOBS };
+    };
+    // the globe, its textures and the state outlines load only when Experience is about a screen away
+    const load = () => { if (window.CAREER_GLOBE_US_STATES) return start(); const sc = document.createElement('script'); sc.src = 'assets/data/us-states.js'; sc.onload = sc.onerror = start; document.head.appendChild(sc); };
+    if ('IntersectionObserver' in window) { const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '1200px 0px' }); near.observe(host); } else load();
   })();
 
 

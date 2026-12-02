@@ -82,8 +82,9 @@
     const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-3, 1.6, 3.5); scene.add(sun);
     const geos = [], mats = [];
     const keep = m => { if (m.geometry) geos.push(m.geometry); if (m.material) mats.push(m.material); return m; };
-    globe.add(keep(new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshPhongMaterial({ map: texture(tp + 'earth-day.webp', true), bumpMap: texture(tp + 'earth-bump.webp'), bumpScale: .03, specularMap: texture(tp + 'earth-water.webp'), specular: new THREE.Color(0x24344a), shininess: 26 }))));
-    const clouds = keep(new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 72), new THREE.MeshPhongMaterial({ map: texture(tp + 'clouds.webp', true), transparent: true, depthWrite: false, opacity: .9 }))); globe.add(clouds);
+    const SMALLG = Math.min(root.screen ? root.screen.width || 9999 : 9999, root.innerWidth || 9999) < 760;   // phones: 2K earth map and 1K cloud mask
+    globe.add(keep(new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshPhongMaterial({ map: texture(tp + (SMALLG ? 'earth-day-2k.webp' : 'earth-day.webp'), true), bumpMap: texture(tp + 'earth-bump.webp'), bumpScale: .03, specularMap: texture(tp + 'earth-water.webp'), specular: new THREE.Color(0x24344a), shininess: 26 }))));
+    const clouds = keep(new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 72), new THREE.MeshPhongMaterial({ color: 0xffffff, alphaMap: texture(tp + (SMALLG ? 'clouds-a-1k.jpg' : 'clouds-a.jpg')), transparent: true, depthWrite: false, opacity: .9 }))); globe.add(clouds);
     scene.add(keep(new THREE.Mesh(new THREE.SphereGeometry(1.16, 64, 48), new THREE.ShaderMaterial({ vertexShader: ATMO_VS, fragmentShader: ATMO_FS, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, uniforms: { uColor: { value: new THREE.Color(0x7cc8ff) }, uK: { value: 1.05 } } }))));
 
     /* places, moves */
