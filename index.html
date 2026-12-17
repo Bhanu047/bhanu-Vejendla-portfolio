@@ -1421,6 +1421,7 @@ body:not(.open-roles) .roles-only{display:none!important}
       <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
     </nav>
     <div class="right">
+      <a class="nav-status roles-only" href="#contact" data-scroll><span class="dot"></span>Open to senior roles</a>
       <button class="search" id="open-cmdk" type="button"><span class="lbl">Search…</span><kbd class="kbd">⌘K</kbd><span class="sr">command menu</span></button>
       <a class="btn btn-white magnetic" href="#contact" data-scroll>Let’s talk <span class="ar">↗</span></a>
     </div>
@@ -1448,6 +1449,7 @@ body:not(.open-roles) .roles-only{display:none!important}
     <div class="wrap hero-grid">
       <div class="hero-inner">
         
+        <span class="pill roles-only" id="pill"><span class="av"><img src="assets/bhanu-portrait-full.webp" alt="" width="640" height="962"></span><span class="dot"></span><b>Open to senior data engineering roles</b></span>
         <h1 id="name"><span class="line">Bhanu</span><span class="line">Vejendla</span></h1>
         <p class="who" id="who"><span>Senior Data Engineer</span> · Azure, AWS, GCP</p>
         <p class="tagline" id="tagline">I build batch and streaming data pipelines that <em>hold up</em> in production.</p>
@@ -1465,7 +1467,7 @@ body:not(.open-roles) .roles-only{display:none!important}
         <p class="h3d-flow"><b>How data moves</b><span class="fl">apps → Kafka → Spark → warehouse → dashboard</span></p>
         <div class="tty beamed">
           <div class="tty-h"><span class="lights"><i></i><i></i><i></i></span><span class="ttabs"><span class="ttab on">pipelines</span><span class="ttab">kafka</span><span class="ttab">dbt</span></span><span class="ttitle">bhanu@dev: ~/pipelines</span><em>illustration</em></div>
-          <div class="tty-b" id="tty" role="log" aria-live="off" aria-label="Terminal output (illustration)"><div class="ln"><span class="pr">❯</span> <span class="cm">whoami</span></div><div class="ln">Bhanu Vejendla · Senior Data Engineer</div><div class="ln"><span class="pr">❯</span> <span class="cm">airflow dags trigger customer_reporting</span></div><div class="ln">  ingest_adls → validate_schema → cdc_merge</div><div class="ln">  → dedupe → load_synapse → refresh_reports</div><div class="ln">  <span class="ok">6 of 6 tasks success</span></div><div class="ln"><span class="pr">❯</span> <span class="cur"></span></div></div>
+          <div class="tty-b" id="tty" role="log" aria-live="off" aria-label="Terminal output (illustration)"><div class="ln"><span class="pr">❯</span> <span class="cm">whoami</span></div><div class="ln">Bhanu Vejendla · Senior Data Engineer</div><div class="ln mu roles-only">open to senior data engineering roles</div><div class="ln"><span class="pr">❯</span> <span class="cm">airflow dags trigger customer_reporting</span></div><div class="ln">  ingest_adls → validate_schema → cdc_merge</div><div class="ln">  → dedupe → load_synapse → refresh_reports</div><div class="ln">  <span class="ok">6 of 6 tasks success</span></div><div class="ln"><span class="pr">❯</span> <span class="cur"></span></div></div>
           <div class="tty-s"><span><i class="dot"></i> main</span><span>✓ clean</span><span class="gap"></span><span>env <b>prod</b></span><span>zsh</span><span>utf-8</span></div>
           <div class="tty-try" role="group" aria-label="Run a pipeline stage in the terminal"><span>run</span><button type="button" data-stage="sources">sources</button><button type="button" data-stage="kafka">kafka</button><button type="button" data-stage="spark">spark</button><button type="button" data-stage="warehouse">warehouse</button><button type="button" data-stage="dashboard">dashboard</button><button type="button" data-stage="bad" class="bad">Send a bad record</button></div>
         </div>
@@ -2833,12 +2835,12 @@ window.BVlogos = (() => {
 <script>
 /* One switch for every "open to roles" signal: the hero and nav pills, the terminal lines,
    the contact heading and the ⌘K wording. false = neutral copy for a public, while-employed site. */
-const OPEN_TO_ROLES = false;
+const OPEN_TO_ROLES = true;
 document.body.classList.toggle('open-roles', OPEN_TO_ROLES);
 if (OPEN_TO_ROLES) {
   const ft = document.getElementById('finale-title'), fl = document.getElementById('finale-lede');
   if (ft) ft.innerHTML = 'Hiring a data engineer?<span>Let’s talk.</span>';
-  if (fl) fl.textContent = 'Send me the role, the location and a bit about what the team is working on.';
+  if (fl) fl.textContent = 'Send me the role, the location and the job description. I tailor my résumé to every role, so I’ll reply with one written for yours.';
 }
 </script>
 <script>
@@ -3970,6 +3972,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
   // one orchestrated load sequence (about 1.6 s), first visit only; any key, click or scroll skips it
   const intro = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'transform,opacity' } })
     .fromTo('#nav', { yPercent: -100 }, { yPercent: 0, duration: .7 }, 0)
+    .fromTo('#pill', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6 }, .08)
     .fromTo('#name .ch', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .022, clearProps: 'none' }, .15)
     .fromTo(['#tagline', '#who', '#lede', '#ctas'], { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: M.st / 1000 }, .38)
     .fromTo('#tty-wrap', { scaleY: .9, opacity: 0, transformOrigin: '50% 0%' }, { scaleY: 1, opacity: 1, duration: .8 }, .52)
