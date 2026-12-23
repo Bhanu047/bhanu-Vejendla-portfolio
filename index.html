@@ -228,6 +228,17 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .job .chips{margin-top:16px}
 .timeline:hover .card::before,.timeline:hover .card::after{opacity:1}
 
+/* ---------- Sagi showcase: the frame leads, two smaller screens sit below ---------- */
+.card.showcase.sagi{row-gap:26px;background:radial-gradient(ellipse 60% 80% at 0% 0%,rgba(236,201,106,.13),transparent 60%),radial-gradient(ellipse 50% 70% at 100% 100%,rgba(143,140,255,.12),transparent 60%),rgba(12,16,26,.55)}
+.sagi-shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sagi-shots figure{margin:0;min-width:0}
+.sagi-shots .fimg{overflow:hidden;aspect-ratio:1280/699;border-radius:14px;border:1px solid var(--line-2)}
+.sagi-shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.sagi-shots figcaption{margin-top:10px;font:400 12px var(--mono);color:var(--dim)}
+@media (min-width:1101px){.card.showcase.sagi{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media (max-width:1100px){.card.showcase.sagi{grid-template-columns:minmax(0,1fr)}.sagi .sc-text{order:-1}}
+@media (max-width:640px){.sagi-shots{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px){.post-grid .pcard:not(.feat):last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:34px}}
 /* ---------- Kingdom846 showcase ---------- */
 .card.showcase{grid-column:span 12;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center;padding:40px;background:radial-gradient(ellipse 60% 90% at 100% 0%,rgba(143,140,255,.16),transparent 60%),radial-gradient(ellipse 50% 70% at 0% 100%,rgba(90,215,255,.08),transparent 60%),rgba(12,15,23,.78)}
 .showcase .sc-text{display:flex;flex-direction:column;min-width:0}
@@ -1792,7 +1803,7 @@ body:not(.open-roles) .roles-only{display:none!important}
       <div class="wrap">
         <div class="sec-head">
           <div><span class="eyebrow">// projects</span><h2 class="h2 rv">Projects</h2></div>
-          <p class="sub rv">A live site with real users, four data engineering projects and two smart-glasses apps, each with a write-up, and tests wherever the code is public.</p>
+          <p class="sub rv">A live site with real users, four data engineering projects, two smart-glasses apps and a private AI assistant, each with a write-up, and tests wherever the code is public.</p>
         </div>
         <div class="bento" id="bento">
           <article class="card showcase rv" id="kingdom">
@@ -1868,6 +1879,23 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
             <div class="card-links"><a class="btn btn-white" href="https://github.com/Bhanu047/whos-who-g2" target="_blank" rel="noreferrer">Code <span class="ar">↗</span></a><a class="btn" href="blog/messy-contact-imports.html">Write-up →</a></div>
             <a class="shot" href="https://github.com/Bhanu047/whos-who-g2" target="_blank" rel="noreferrer" data-cursor="view"><img src="assets/whos-who-showcase.webp" alt="Who’s Who name cards on G2 glasses" width="1182" height="600" loading="lazy"></a>
           </article>
+          <article class="card showcase sagi rv" id="sagi">
+            <a class="frame tilt" href="https://github.com/Bhanu047/sagi-ai" target="_blank" rel="noreferrer" data-cursor="view" aria-label="Open Sagi AI on GitHub">
+              <div class="fbar"><i></i><i></i><i></i><span>Sagi AI</span></div>
+              <div class="fimg"><img src="assets/sagi-conversation.webp" alt="Sagi speaking an answer in conversation mode, with a glowing lotus on a night-blue screen" width="1280" height="699" loading="lazy"></div>
+            </a>
+            <div class="sc-text">
+              <div class="label"><i style="background:var(--warn)"></i>Local AI · JavaScript, PowerShell, C#</div>
+              <h3>Sagi AI</h3>
+              <p>I wanted an assistant that keeps my chats to itself, so this one runs on my own Windows PC. Talk to it hands-free, ask about a file, set a reminder or practice a job interview. Web search stays off until you turn it on.</p>
+              <div class="pviz pviz-p" data-bx="proj-sagi"></div>
+              <div class="card-links"><a class="btn btn-white magnetic" href="https://github.com/Bhanu047/sagi-ai" target="_blank" rel="noreferrer">Code <span class="ar">↗</span></a><a class="btn magnetic" href="blog/warm-speech-engine.html">Write-up →</a></div>
+            </div>
+            <div class="sagi-shots">
+              <figure><div class="fimg"><img src="assets/sagi-home.webp" alt="Sagi home screen with the lotus logo and four ways to start" width="1280" height="699" loading="lazy"></div><figcaption>Home</figcaption></figure>
+              <figure><div class="fimg"><img src="assets/sagi-job-helper.webp" alt="Sagi comparing a job post with a sample resume" width="1280" height="699" loading="lazy"></div><figcaption>Job helper, with a sample resume</figcaption></figure>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1877,7 +1905,7 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
     <div class="wrap">
       <div class="sec-head">
         <div><span class="eyebrow">// writing</span><h2 class="h2 rv">Writing</h2></div>
-        <p class="sub rv">Seven engineering notes: what broke in my projects, what I changed and how I tested it.</p>
+        <p class="sub rv">Eight engineering notes: what broke in my projects, what I changed and how I tested it.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter posts by topic"></div>
       <div class="post-grid" id="post-grid">
@@ -1888,6 +1916,7 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
           <a class="pcard rv" href="blog/conflict-safe-collaboration.html" data-tag="APIs"><div class="pviz" data-bx="conflict-safe-collaboration"></div><div class="pbody"><span class="ptag"><b>APIs</b>2 min read</span><h3>When two teammates save at the same time</h3><p>Turning a silent overwrite into a conflict the editor can sort out.</p><span class="pread">Read the post <span>→</span></span></div></a>
           <a class="pcard rv" href="blog/fresh-data-predictions.html" data-tag="Time series"><div class="pviz" data-bx="fresh-data-predictions"></div><div class="pbody"><span class="ptag"><b>Time series</b>3 min read</span><h3>A prediction is only as good as its last reading</h3><p>Warning before a low, and staying quiet when the data is stale.</p><span class="pread">Read the post <span>→</span></span></div></a>
           <a class="pcard rv" href="blog/messy-contact-imports.html" data-tag="Parsing"><div class="pviz" data-bx="messy-contact-imports"></div><div class="pbody"><span class="ptag"><b>Parsing</b>3 min read</span><h3>Every contact export is its own file format</h3><p>Contact cards, CSVs and meeting invites turned into one small, private record.</p><span class="pread">Read the post <span>→</span></span></div></a>
+          <a class="pcard rv" href="blog/warm-speech-engine.html" data-tag="Local AI"><div class="pviz" data-bx="warm-speech-engine"></div><div class="pbody"><span class="ptag"><b>Local AI</b>3 min read</span><h3>The model was fast. Starting it was slow.</h3><p>Every spoken question reloaded the speech model. Keeping it ready cut the wait from 2.8 seconds to 0.7.</p><span class="pread">Read the post <span>→</span></span></div></a>
       </div>
       <p class="blog-empty" id="blog-empty" hidden></p>
     </div>
@@ -3024,7 +3053,7 @@ if (OPEN_TO_ROLES) {
     { g: 'Navigate', ic: '→', t: 'Experience', k: 'metlife epic incred siemens jobs query', run: go('query') },
     { g: 'Navigate', ic: '→', t: 'How I build pipelines', k: 'architecture dag pipeline diagram airflow', run: go('architecture') },
     { g: 'Navigate', ic: '→', t: 'Replay incident', k: 'incident streaming bug simulator', run: go('replay') },
-    { g: 'Navigate', ic: '→', t: 'Projects', k: 'work kingdom846 weblog taxi retail terraform glucose whos who', run: go('work') },
+    { g: 'Navigate', ic: '→', t: 'Projects', k: 'work kingdom846 weblog taxi retail terraform glucose whos who sagi ai assistant', run: go('work') },
     { g: 'Navigate', ic: '→', t: 'Writing', k: 'blog notes posts', run: go('blog') },
     { g: 'Navigate', ic: '→', t: 'Skills', k: 'tech tools stack', run: go('tech') },
     { g: 'Navigate', ic: '→', t: 'Contact', k: 'email message talk', run: go('contact') },
@@ -3100,9 +3129,10 @@ if (OPEN_TO_ROLES) {
     { slug: 'terraform-production-guardrails', title: 'Asking for force-destroy is not the same as receiving it', summary: 'Blocking risky settings in production and proving it at plan time.', tags: ['Terraform'], minutes: 2 },
     { slug: 'conflict-safe-collaboration', title: 'When two teammates save at the same time', summary: 'Turning a silent overwrite into a conflict the editor can sort out.', tags: ['APIs'], minutes: 2 },
     { slug: 'fresh-data-predictions', title: 'A prediction is only as good as its last reading', summary: 'Warning before a low, and staying quiet when the data is stale.', tags: ['Time series'], minutes: 3 },
-    { slug: 'messy-contact-imports', title: 'Every contact export is its own file format', summary: 'Contact cards, CSVs and meeting invites turned into one small, private record.', tags: ['Parsing'], minutes: 3 }
+    { slug: 'messy-contact-imports', title: 'Every contact export is its own file format', summary: 'Contact cards, CSVs and meeting invites turned into one small, private record.', tags: ['Parsing'], minutes: 3 },
+    { slug: 'warm-speech-engine', title: 'The model was fast. Starting it was slow.', summary: 'Every spoken question reloaded the speech model. Keeping it ready cut the wait from 2.8 seconds to 0.7.', tags: ['Local AI'], minutes: 3 }
   ].map(p => ({ ...p, url: `blog/${p.slug}.html` }));
-  const TOPICS = ['Streaming', 'Batch', 'dbt', 'Terraform', 'APIs', 'Time series', 'Parsing'];
+  const TOPICS = ['Streaming', 'Batch', 'dbt', 'Terraform', 'APIs', 'Time series', 'Parsing', 'Local AI'];
   const filtersEl = $('#filters'), gridEl = $('#post-grid'), emptyEl = $('#blog-empty');
   const cards = $$('.pcard', gridEl);
   let topic = 'All';
@@ -3499,7 +3529,8 @@ Siemens Healthineers        Data Engineer         2018 – 2020
       ['retail-warehouse', 'https://github.com/Bhanu047/retail-warehouse', 'dbt, lookback, SCD Type 2'],
       ['data-platform-terraform', 'https://github.com/Bhanu047/data-platform-terraform', 'least privilege, plan-time guardrails'],
       ['glucose-hud-g2', 'https://github.com/Bhanu047/glucose-hud-g2', 'glucose on smart glasses'],
-      ['whos-who-g2', 'https://github.com/Bhanu047/whos-who-g2', 'private name cards on smart glasses']
+      ['whos-who-g2', 'https://github.com/Bhanu047/whos-who-g2', 'private name cards on smart glasses'],
+      ['sagi-ai', 'https://github.com/Bhanu047/sagi-ai', 'private AI assistant that runs on your own PC']
     ].map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noreferrer">${n}</a>  <span class="dim">${d}</span>`).join('\n')),
     skills: () => line(`<span class="acc">ingest</span>   Kafka, Airflow, Data Factory, Glue, Dataflow, Beam, NiFi
 <span class="acc">process</span>  Python, PySpark, Spark, Databricks, dbt, SQL, Dataproc
@@ -4032,7 +4063,7 @@ Welcome. Type <span class="acc">help</span> to see what you can do here.`); }
   gsap.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
   $$('.job').forEach(j => ScrollTrigger.create({ trigger: j, start: 'top 62%', onEnter: () => j.classList.add('lit'), onLeaveBack: () => j.classList.remove('lit') }));
   // Kingdom846 screenshot drifts inside its frame
-  gsap.fromTo('.frame .fimg img', { yPercent: -5 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#kingdom', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('#kingdom .fimg img', { yPercent: -5 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#kingdom', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // reveals, screenshot openings and the finale title share one IntersectionObserver and plain CSS transitions
   root.classList.add('io-rv');

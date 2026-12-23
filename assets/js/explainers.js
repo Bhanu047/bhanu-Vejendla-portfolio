@@ -311,9 +311,60 @@
     ]
   };
 
+  // Sagi: load the speech model once, not once per question (bars are to scale: 88 units = 1 second)
+  X['warm-speech-engine'] = {
+    label: 'Before, every question loaded the speech model and then wrote down the words, 2.8 seconds in the test. After, the model loads once when the app opens, and each question takes about 0.7 seconds.',
+    h: 212,
+    svg: () => {
+      let s = DEFS;
+      const load = (k, x, y) => G(k, R(x, y, 184, 24, 'frw', 5) + T('', x + 10, y + 16, 'load the model', 'warn'));
+      const work = (k, x, y, w) => G(k, R(x, y, w, 24, 'frg', 5) + T('', x + 8, y + 16, 'listen', 'ok'));
+      s += T('', 8, 16, 'BEFORE: a new program for every question', 'hd dim');
+      s += load('l1', 8, 26) + work('w1', 194, 26, 64) + T('t1', 268, 42, '', 'warn');
+      s += load('l2', 8, 56) + work('w2', 194, 56, 64) + T('t2', 268, 72, '', 'warn');
+      s += `<path d="M8 96 H392" class="ln dash"/>`;
+      s += T('', 8, 118, 'AFTER: one engine, kept ready', 'hd dim');
+      s += load('l3', 8, 128) + T('t3', 202, 144, '', 'lb');
+      s += work('w3', 8, 158, 66) + T('t4', 84, 174, '', 'ok') + work('w4', 194, 158, 62) + T('t5', 266, 174, '', 'ok');
+      s += T('', 8, 205, 'same 1.8-second recording each time', 'lb');
+      return s;
+    },
+    init: S => { ['l1', 'l2', 'l3', 'w1', 'w2', 'w3', 'w4'].forEach(k => S(k, { o: 0 })); ['t1', 't2', 't3', 't4', 't5'].forEach(k => S(k, { t: '' })); },
+    steps: [
+      { f: [0, 330], cap: 'A question arrives. The program starts and loads the speech model first.', do: S => S('l1', { o: 1 }) },
+      { f: [0, 330], cap: 'Only then does it listen: 2.8 seconds in total.', key: true, do: S => { S('w1', { o: 1 }); S('t1', { t: '2.8 s' }); } },
+      { f: [0, 330], cap: 'The program closes, so the next question pays for loading again.', do: S => { S('l2', { o: 1 }); S('w2', { o: 1 }); S('t2', { t: 'and again' }); } },
+      { f: [0, 330], cap: 'Now the model loads once, in the background, when the app opens.', key: true, do: S => { S('l3', { o: 1 }); S('t3', { t: 'when the app opens' }); } },
+      { f: [0, 330], cap: 'Every question after that takes about 0.7 seconds.', final: true, do: S => { S('w3', { o: 1 }); S('t4', { t: '0.76 s' }); S('w4', { o: 1 }); S('t5', { t: '0.68 s' }); } }
+    ]
+  };
+
   /* =====================================================================
      PROJECT EXPLAINERS (home page project cards)
      ===================================================================== */
+
+  // Sagi: everything happens on the PC
+  X['proj-sagi'] = {
+    label: 'You speak, type or add a file. Speech to text, the AI model and the voice all run on your own PC, and the answer comes back. Web search is off until you turn it on.',
+    h: 190,
+    svg: () => {
+      let s = DEFS;
+      s += R(120, 8, 160, 146, 'fr2', 12) + T('', 200, 28, 'your PC', 'lb', 'middle') + LOCK(256, 12);
+      const box = (k, y, t) => G(k, `<g filter="url(#bxsh)">${R(136, y, 128, 28, 'frg', 7)}</g>` + T('', 200, y + 18, t, '', 'middle'));
+      s += box('b0', 38, 'speech to text') + box('b1', 76, 'AI model') + box('b2', 114, 'natural voice');
+      s += G('you', AV(32, 58, 17) + T('', 8, 94, 'speak, type', 'lb') + T('', 8, 109, 'or add a file', 'lb')) + arrow(66, 58, 114, 58);
+      s += G('ans', arrow(284, 90, 314, 90) + R(318, 70, 74, 40, 'frg', 8) + T('', 355, 94, 'answer', 'ok', 'middle'));
+      s += G('web', R(318, 14, 74, 32, 'fr', 7) + T('', 355, 34, 'web: off', 'dim', 'middle'));
+      s += T('', 8, 182, 'chats, files and voice stay on the computer', 'lb');
+      return s;
+    },
+    init: S => { ['b0', 'b1', 'b2', 'web'].forEach(k => S(k, { o: .25 })); S('you', { o: 0 }); S('ans', { o: 0, x: -8 }); },
+    steps: [
+      { f: [0, 280], cap: 'Speak, type or add a file.', do: S => { S('you', { o: 1 }); S('b0', { o: 1 }); } },
+      { f: [110, 400], cap: 'The AI model and the voice run on the same PC.', key: true, do: S => { S('b1', { o: 1 }); S.after(700, () => S('b2', { o: 1 })); } },
+      { f: [110, 400], cap: 'The answer comes back. Web search stays off until you turn it on.', final: true, do: S => { S('b2', { o: 1 }); S('ans', { o: 1, x: 0 }); S('web', { o: 1 }); } }
+    ]
+  };
 
   // Kingdom846: a live site with real visitors
   const WORLD = [
