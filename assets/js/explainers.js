@@ -345,7 +345,7 @@
 
   // Sagi: everything happens on the PC
   X['proj-sagi'] = {
-    label: 'You speak, type or add a file. Speech to text, the AI model and the voice all run on your own PC, and the answer comes back. Web search is off until you turn it on.',
+    label: 'You speak, type or add a file. Speech to text, the AI model and the voice all run on your own PC, and the answer comes back. It asks before it goes online.',
     h: 190,
     svg: () => {
       let s = DEFS;
@@ -354,7 +354,7 @@
       s += box('b0', 38, 'speech to text') + box('b1', 76, 'AI model') + box('b2', 114, 'natural voice');
       s += G('you', AV(32, 58, 17) + T('', 8, 94, 'speak, type', 'lb') + T('', 8, 109, 'or add a file', 'lb')) + arrow(66, 58, 114, 58);
       s += G('ans', arrow(284, 90, 314, 90) + R(318, 70, 74, 40, 'frg', 8) + T('', 355, 94, 'answer', 'ok', 'middle'));
-      s += G('web', R(318, 14, 74, 32, 'fr', 7) + T('', 355, 34, 'web: off', 'dim', 'middle'));
+      s += G('web', R(318, 14, 74, 32, 'fr', 7) + T('', 355, 34, 'web: asks', 'dim', 'middle'));
       s += T('', 8, 182, 'chats, files and voice stay on the computer', 'lb');
       return s;
     },
@@ -362,7 +362,7 @@
     steps: [
       { f: [0, 280], cap: 'Speak, type or add a file.', do: S => { S('you', { o: 1 }); S('b0', { o: 1 }); } },
       { f: [110, 400], cap: 'The AI model and the voice run on the same PC.', key: true, do: S => { S('b1', { o: 1 }); S.after(700, () => S('b2', { o: 1 })); } },
-      { f: [110, 400], cap: 'The answer comes back. Web search stays off until you turn it on.', final: true, do: S => { S('b2', { o: 1 }); S('ans', { o: 1, x: 0 }); S('web', { o: 1 }); } }
+      { f: [110, 400], cap: 'The answer comes back. Sagi asks before it goes online.', final: true, do: S => { S('b2', { o: 1 }); S('ans', { o: 1, x: 0 }); S('web', { o: 1 }); } }
     ]
   };
 

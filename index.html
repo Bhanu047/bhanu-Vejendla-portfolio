@@ -230,7 +230,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 
 /* ---------- Sagi showcase: the frame leads, two smaller screens sit below ---------- */
 .card.showcase.sagi{row-gap:26px;background:radial-gradient(ellipse 60% 80% at 0% 0%,rgba(236,201,106,.13),transparent 60%),radial-gradient(ellipse 50% 70% at 100% 100%,rgba(143,140,255,.12),transparent 60%),rgba(12,16,26,.55)}
-.sagi-shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sagi-shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .sagi-shots figure{margin:0;min-width:0}
 .sagi-shots .fimg{overflow:hidden;aspect-ratio:1280/699;border-radius:14px;border:1px solid var(--line-2)}
 .sagi-shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -1887,12 +1887,13 @@ condition = output.force_destroy_effective == <span class="k">false</span></pre>
             <div class="sc-text">
               <div class="label"><i style="background:var(--warn)"></i>Local AI · JavaScript, PowerShell, C#, Go</div>
               <h3>Sagi AI</h3>
-              <p>I wanted an assistant that keeps my chats to itself, so this one runs on my own computer, Windows or Mac. Talk to it hands-free, ask about a file, set a reminder or practice a job interview. Web search stays off until you turn it on.</p>
+              <p>I wanted an assistant that keeps my chats to itself, so this one runs on my own computer, Windows or Mac. Say “Hey Sagi” to talk, ask it to find a file, read your email or draft a reply, or practice a job interview. It asks for a yes before it sends, changes or deletes anything.</p>
               <div class="pviz pviz-p" data-bx="proj-sagi"></div>
               <div class="card-links"><a class="btn btn-white magnetic" href="https://github.com/Bhanu047/sagi-ai" target="_blank" rel="noreferrer">Code <span class="ar">↗</span></a><a class="btn magnetic" href="blog/warm-speech-engine.html">Write-up →</a></div>
             </div>
             <div class="sagi-shots">
-              <figure><div class="fimg"><img src="assets/sagi-home.webp" alt="Sagi home screen with the lotus logo and four ways to start" width="1280" height="699" loading="lazy"></div><figcaption>Home</figcaption></figure>
+              <figure><div class="fimg"><img src="assets/sagi-home.webp" alt="Sagi home screen with the lotus logo, and email, files and writing help in the sidebar" width="1280" height="699" loading="lazy"></div><figcaption>Home</figcaption></figure>
+              <figure><div class="fimg"><img src="assets/sagi-email.webp" alt="Sagi showing a finished email with Yes and No buttons before it is sent" width="1280" height="699" loading="lazy"></div><figcaption>Nothing is sent without a yes</figcaption></figure>
               <figure><div class="fimg"><img src="assets/sagi-job-helper.webp" alt="Sagi comparing a job post with a sample resume" width="1280" height="699" loading="lazy"></div><figcaption>Job helper, with a sample resume</figcaption></figure>
             </div>
           </article>
