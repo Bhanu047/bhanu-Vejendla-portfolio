@@ -302,12 +302,12 @@ if (-not $script:earsBad) {
       <section class="sec rise" id="what-it-doesn-t-cover">
         <p class="eyebrow">What it doesn’t cover</p>
         <h2>Fast costs memory</h2>
-        <p>A model that is always ready is always in memory. On a PC with 32 GB that is an easy trade. On a small laptop it might not be. These numbers also come from a two-core Linux test machine, not from the Windows PCs Sagi is made for, so the ratio matters more than the seconds.</p>
+        <p>A model that is always ready is always in memory. On a PC with 32 GB that is an easy trade. On a small laptop it might not be. The seconds also depend on the machine. My numbers above come from a two-core Linux test box. On a GitHub Windows machine the same clip took 3.48 seconds first and 0.47 after that, and on an Apple chip Mac 3.11 and 0.93.</p>
         <p>Data pipelines have the same trap. A short job on a new cluster can spend most of its time starting up, and tuning the query won’t help. Before making the work faster, measure how long it takes to begin.</p>
       </section>
 
       <aside class="source rise" aria-label="Source code">
-        <div><h3>Sagi is free and open source</h3><p>The repo has the app, the speech engine bridge, the tests and the install steps for Windows.</p></div>
+        <div><h3>Sagi is free and open source</h3><p>The repo has the app, the speech engine bridge, the tests and the install steps for Windows and Mac.</p></div>
         <div class="links"><a class="btn btn-white" href="https://github.com/Bhanu047/sagi-ai" target="_blank" rel="noreferrer">Open Sagi ↗</a><a class="btn" href="https://github.com/Bhanu047/sagi-ai/blob/main/tests/sagi.test.mjs" target="_blank" rel="noreferrer">Read the tests ↗</a></div>
       </aside>
 
