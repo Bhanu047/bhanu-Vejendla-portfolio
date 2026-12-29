@@ -63,5 +63,12 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
       <description>Bhanu Vejendla on finding a hidden cold start in a voice assistant, and keeping the speech model loaded between questions.</description>
     </item>
+    <item>
+      <title>The laptop would not install it, so the phone became a keyboard</title>
+      <link>https://bhanuvejendla.com/blog/phone-control-deck.html</link>
+      <guid isPermaLink="true">https://bhanuvejendla.com/blog/phone-control-deck.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Bhanu Vejendla on turning an old phone into a control deck, and what to do when the work laptop allows no new software.</description>
+    </item>
   </channel>
 </rss>
